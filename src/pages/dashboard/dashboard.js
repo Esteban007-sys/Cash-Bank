@@ -1,5 +1,4 @@
-// Lógica de esta página. Importar las peticiones desde ../../api/.
-// Las peticiones fetch se implementarán en los módulos API.
+// Lógica del Dashboard: saludo, saldo consolidado, tarjetas de cuentas y últimos 5 movimientos.
 
 import { getCurrentUserId } from "../../auth/session.js";
 import { getUserById } from "../../api/users.api.js";
@@ -7,16 +6,179 @@ import {
   getAccountsByUserId,
   calculateTotalBalance,
 } from "../../api/accounts.api.js";
-import { formatCurrency } from "../../utils/formatters.js";
+import { formatCurrency, maskAccountNumber } from "../../utils/formatters.js";
 import { getRecentTransactions } from '../../api/transactions.api.js';
+
+const HIDDEN_BALANCE_MASK = '••••••••';
 
 const greetingEl = document.querySelector("#user-greeting");
 const subtitleEl = document.querySelector("#user-subtitle");
 const totalBalanceEl = document.querySelector("#total-balance");
 const accountsCountEl = document.querySelector("#accounts-count");
+const activeAccountsTextEl = document.querySelector("#active-accounts-text");
+const toggleBalanceBtn = document.querySelector("#toggle-balance-btn");
+const toggleBalanceIcon = document.querySelector("#toggle-balance-icon");
+const toggleBalanceLabel = document.querySelector("#toggle-balance-label");
+const accountsCountBadgeEl = document.querySelector("#accounts-count-badge");
+const accountsStatusEl = document.querySelector("#accounts-status");
+const accountsListEl = document.querySelector("#accounts-list");
 const listaMovimientos = document.getElementById('ultimos-movimientos');
 const estadoMovimientos = document.getElementById('estado-movimientos');
 const botonReintentar = document.getElementById('reintentar');
+
+let isBalanceHidden = false;
+let currentTotalBalance = null;
+
+const ACCOUNT_TYPE_LABELS = {
+  savings: 'Cuenta de ahorros',
+  checking: 'Cuenta corriente',
+};
+
+function createElement(tagName, className, text) {
+  const element = document.createElement(tagName);
+  element.className = className;
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function getAccountTypeLabel(type) {
+  return ACCOUNT_TYPE_LABELS[type] || type || 'Cuenta bancaria';
+}
+
+function getAccountStatusInfo(status) {
+  if (status === 'active') {
+    return {
+      label: 'Activa',
+      badgeClass: 'status-badge-active',
+      dotClass: 'bg-bdb-verde',
+    };
+  }
+  if (status === 'blocked') {
+    return {
+      label: 'Bloqueada',
+      badgeClass: 'status-badge-muted',
+      dotClass: 'bg-slate-400',
+    };
+  }
+  return {
+    label: status || 'Sin estado',
+    badgeClass: 'status-badge-muted',
+    dotClass: 'bg-slate-400',
+  };
+}
+
+function applyBalanceVisibility() {
+  if (totalBalanceEl && currentTotalBalance !== null) {
+    totalBalanceEl.textContent = isBalanceHidden
+      ? HIDDEN_BALANCE_MASK
+      : formatCurrency(currentTotalBalance);
+  }
+
+  if (accountsListEl) {
+    const cardBalanceNodes = accountsListEl.querySelectorAll('[data-balance-value]');
+    cardBalanceNodes.forEach((node) => {
+      const rawValue = node.getAttribute('data-balance-value');
+      node.textContent = isBalanceHidden ? HIDDEN_BALANCE_MASK : formatCurrency(rawValue);
+    });
+  }
+
+  if (toggleBalanceBtn && toggleBalanceLabel && toggleBalanceIcon) {
+    const actionLabel = isBalanceHidden ? 'Mostrar saldo' : 'Ocultar saldo';
+    toggleBalanceBtn.setAttribute('aria-pressed', String(isBalanceHidden));
+    toggleBalanceBtn.setAttribute('aria-label', actionLabel);
+    toggleBalanceLabel.textContent = actionLabel;
+    toggleBalanceIcon.textContent = isBalanceHidden ? '◎' : '◉';
+  }
+}
+
+function createAccountCard(account) {
+  const card = createElement(
+    'article',
+    'account-card item-card dashboard-account-card'
+  );
+
+  const top = createElement('div', 'flex items-start justify-between gap-3 p-5 pb-4');
+  const identity = createElement('div', 'flex items-center gap-3 min-w-0');
+  const icon = createElement('span', 'icon-box bg-blue-50 text-bdb-azul', '▣');
+  icon.setAttribute('aria-hidden', 'true');
+
+  const typeLabel = getAccountTypeLabel(account.type);
+  const titleGroup = createElement('div', 'min-w-0');
+  titleGroup.append(
+    createElement('h3', 'dashboard-account-title text-sm font-extrabold text-bdb-negro', typeLabel),
+    createElement('p', 'mt-1 text-xs text-slate-400', `Cuenta #${account.id}`)
+  );
+  identity.append(icon, titleGroup);
+
+  const statusInfo = getAccountStatusInfo(account.status);
+  const badge = createElement('span', `status-badge dashboard-account-badge ${statusInfo.badgeClass}`);
+  const dot = createElement('span', `status-dot ${statusInfo.dotClass}`);
+  dot.setAttribute('aria-hidden', 'true');
+  badge.append(dot, document.createTextNode(statusInfo.label));
+  top.append(identity, badge);
+
+  const details = createElement('div', 'mx-5 border-t border-dashed border-slate-200 py-4');
+  details.append(
+    createElement('p', 'text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400', 'Número de cuenta'),
+    createElement(
+      'p',
+      'mt-2 font-mono text-sm font-bold tracking-wider text-slate-700',
+      maskAccountNumber(account.accountNumber)
+    )
+  );
+
+  const bottom = createElement('div', 'flex items-end justify-between bg-slate-50/80 px-5 py-4');
+  const balanceText = isBalanceHidden ? HIDDEN_BALANCE_MASK : formatCurrency(account.balance);
+  const balanceEl = createElement('span', 'text-lg font-extrabold tracking-tight text-bdb-negro', balanceText);
+  balanceEl.setAttribute('data-balance-value', String(Number(account.balance) || 0));
+
+  bottom.append(
+    createElement('span', 'text-xs font-semibold text-slate-500', 'Saldo disponible'),
+    balanceEl
+  );
+
+  const link = createElement('a', 'dashboard-account-link');
+  link.href = `../detalle-cuenta/detalle-cuenta.html?id=${encodeURIComponent(account.id)}`;
+  link.setAttribute('aria-label', `Ver detalle de ${typeLabel} #${account.id}`);
+  link.append(top, details, bottom);
+
+  card.append(link);
+  return card;
+}
+
+function renderAccountsSection(accounts) {
+  if (!accountsListEl || !accountsStatusEl) return;
+
+  accountsStatusEl.replaceChildren();
+  accountsListEl.replaceChildren();
+
+  if (accountsCountBadgeEl) {
+    accountsCountBadgeEl.textContent = `${accounts.length} ${accounts.length === 1 ? 'cuenta' : 'cuentas'}`;
+  }
+
+  if (accounts.length === 0) {
+    const emptyPanel = createElement('div', 'empty-state col-span-full');
+    const icon = createElement('span', 'icon-box-lg mx-auto bg-blue-50 text-bdb-azul', '▣');
+    icon.setAttribute('aria-hidden', 'true');
+    const title = createElement('p', 'mt-4 text-base font-extrabold text-bdb-negro', 'Aún no tienes cuentas registradas');
+    const description = createElement('p', 'mt-1 text-sm text-slate-500', 'Abre tu primera cuenta en segundos para comenzar a operar.');
+    const action = createElement('a', 'btn-primary-compact mt-5', 'Abrir una cuenta');
+    action.href = '../abrir-cuenta/abrir-cuenta.html';
+    emptyPanel.append(icon, title, description, action);
+    accountsListEl.append(emptyPanel);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  accounts.forEach((account) => {
+    fragment.append(createAccountCard(account));
+  });
+  accountsListEl.replaceChildren(fragment);
+}
 
 const MOVIMIENTO_META = {
   deposit: {
@@ -157,6 +319,16 @@ async function loadDashboardSummary() {
   if (botonReintentar.disabled) return;
   botonReintentar.disabled = true;
   botonReintentar.hidden = true;
+  currentTotalBalance = null;
+  if (accountsStatusEl) {
+    accountsStatusEl.replaceChildren(
+      createElement('p', 'status-text-loading', 'Cargando tus cuentas...')
+    );
+  }
+  if (accountsListEl) {
+    accountsListEl.replaceChildren();
+  }
+
   try {
     const userId = getCurrentUserId();
     const [user, accounts] = await Promise.all([
@@ -176,18 +348,52 @@ async function loadDashboardSummary() {
     }
 
     const totalBalance = calculateTotalBalance(accounts);
-    if (totalBalanceEl) {
-      totalBalanceEl.textContent = formatCurrency(totalBalance);
-    }
+    currentTotalBalance = totalBalance;
+
     if (accountsCountEl) {
       accountsCountEl.textContent = `${accounts.length} ${
         accounts.length === 1 ? "cuenta asociada" : "cuentas asociadas"
       }`;
     }
+
+    if (activeAccountsTextEl) {
+      const activeCount = accounts.filter((account) => account.status === 'active').length;
+      const activeLabel = `${activeCount} ${activeCount === 1 ? 'cuenta activa' : 'cuentas activas'}`;
+      activeAccountsTextEl.textContent =
+        accounts.length > 0
+          ? `${activeLabel} de ${accounts.length} disponibles para operar.`
+          : 'Aún no registras productos bancarios en tu perfil.';
+    }
+
+    renderAccountsSection(accounts);
+    applyBalanceVisibility();
     await cargarMovimientos(accounts);
   } catch (error) {
-    totalBalanceEl.textContent = 'No disponible';
-    accountsCountEl.textContent = 'No disponible';
+    currentTotalBalance = null;
+    if (totalBalanceEl) {
+      totalBalanceEl.textContent = 'No disponible';
+    }
+    if (accountsCountEl) {
+      accountsCountEl.textContent = 'No disponible';
+    }
+    if (activeAccountsTextEl) {
+      activeAccountsTextEl.textContent = 'No se pudo consultar el estado de tus productos.';
+    }
+    if (accountsCountBadgeEl) {
+      accountsCountBadgeEl.textContent = '';
+    }
+    if (accountsListEl) {
+      accountsListEl.replaceChildren();
+    }
+    if (accountsStatusEl) {
+      accountsStatusEl.replaceChildren(
+        createElement(
+          'p',
+          'status-text-error',
+          'No pudimos cargar tus cuentas. Verifica tu conexión e inténtalo de nuevo.'
+        )
+      );
+    }
     listaMovimientos.replaceChildren();
     estadoMovimientos.textContent = 'No se pudieron consultar las cuentas para cargar los movimientos.';
     botonReintentar.hidden = false;
@@ -202,6 +408,13 @@ async function loadDashboardSummary() {
   } finally {
     botonReintentar.disabled = false;
   }
+}
+
+if (toggleBalanceBtn) {
+  toggleBalanceBtn.addEventListener('click', () => {
+    isBalanceHidden = !isBalanceHidden;
+    applyBalanceVisibility();
+  });
 }
 
 botonReintentar.addEventListener('click', loadDashboardSummary);

@@ -1,1 +1,131 @@
-/* Estilos exclusivos de esta página. */
+/* Estilos exclusivos del Dashboard (BANK-15: accesos rápidos, tarjetas y toggle de saldo). */
+
+.dashboard-section {
+  margin-bottom: 2rem;
+}
+
+.toggle-balance-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 0.375rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+  transition: background-color 150ms ease;
+}
+
+.toggle-balance-btn:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.toggle-balance-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+.quick-actions-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .quick-actions-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.quick-action-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  text-decoration: none;
+}
+
+.quick-action-card:hover {
+  transform: translateY(-0.25rem);
+  border-color: #dbeafe;
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+}
+
+.quick-action-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px #bfdbfe;
+}
+
+.quick-action-card .icon-box {
+  transition: transform 150ms ease;
+}
+
+.quick-action-card:hover .icon-box {
+  transform: scale(1.05);
+}
+
+.quick-action-icon-lila {
+  background-color: #faf5ff;
+  color: var(--color-bdb-lila, #9b72cf);
+}
+
+.quick-action-icon-amber {
+  background-color: #fffbeb;
+  color: #b45309;
+}
+
+.dashboard-accounts-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .dashboard-accounts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .dashboard-accounts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dashboard-account-card {
+  overflow: hidden;
+}
+
+.dashboard-account-card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+}
+
+.dashboard-account-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.dashboard-account-link:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 4px #bfdbfe;
+}
+
+.dashboard-account-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-account-badge {
+  flex-shrink: 0;
+}

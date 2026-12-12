@@ -1,6 +1,6 @@
 ## API de desarrollo
 
-Requiere Node.js y npm. Desde la ra?z del proyecto:
+Requiere Node.js y npm. Desde la raíz del proyecto:
 
 ```bash
 npm install
