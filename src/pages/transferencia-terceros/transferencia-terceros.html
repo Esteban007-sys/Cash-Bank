@@ -8,8 +8,136 @@
   <link rel="stylesheet" href="./transferencia-terceros.css">
   <script type="module" src="./transferencia-terceros.js"></script>
 </head>
-<body>
-  <!-- Pendiente: interfaz de Transferencia a terceros. -->
-  <main></main>
+<body class="nu-body">
+  <header class="nu-topbar">
+    <div class="nu-topbar-inner">
+      <a href="../dashboard/dashboard.html" class="nu-brand" aria-label="Ir al inicio de Neo Nu">
+        <span class="nu-brand-mark" aria-hidden="true">◈</span>
+        <span class="nu-brand-name">Neo Nu</span>
+      </a>
+
+      <div class="nu-user-chip">
+        <div class="nu-user-meta">
+          <span class="nu-user-title">Mi espacio</span>
+          <span class="nu-user-sub">Banca personal</span>
+        </div>
+        <span class="nu-avatar" aria-hidden="true">U</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="nu-main">
+    <section class="nu-hero">
+      <div class="nu-hero-copy">
+        <p class="nu-eyebrow">TU BANCA DIGITAL</p>
+        <h1 class="nu-title">Transferencia a terceros</h1>
+        <p id="transfer-user-info" class="nu-subtitle">Cargando tus cuentas...</p>
+      </div>
+      <a href="../transferencia-propia/transferencia-propia.html" class="nu-secondary-btn">
+        Cuentas propias
+      </a>
+    </section>
+
+    <section class="nu-layout" aria-label="Transferencia a terceros y comprobante">
+      <form id="third-party-transfer-form" class="nu-card">
+        <div class="nu-card-head">
+          <span class="nu-card-kicker">ENVÍO A TERCEROS</span>
+          <h2 class="nu-card-title">Datos de envío</h2>
+        </div>
+
+        <div class="nu-field">
+          <label for="source-account" class="nu-label">Cuenta de origen</label>
+          <select id="source-account" name="sourceAccountId" class="nu-control" required>
+            <option value="">Selecciona cuenta de origen</option>
+          </select>
+        </div>
+
+        <div class="nu-field">
+          <label for="target-account-number" class="nu-label">Número de cuenta destino</label>
+          <input
+            id="target-account-number"
+            name="targetAccountNumber"
+            type="text"
+            placeholder="Ej. 102938475612"
+            class="nu-control"
+            required
+          >
+        </div>
+
+        <div class="nu-field">
+          <label for="transfer-amount" class="nu-label">Monto (COP)</label>
+          <input
+            id="transfer-amount"
+            name="amount"
+            type="number"
+            step="0.01"
+            min="0.01"
+            placeholder="0"
+            class="nu-control"
+            required
+          >
+        </div>
+
+        <div class="nu-field">
+          <label for="transfer-description" class="nu-label">Descripción (opcional)</label>
+          <input
+            id="transfer-description"
+            name="description"
+            type="text"
+            placeholder="Ej. Pago de servicio o arriendo"
+            class="nu-control"
+          >
+        </div>
+
+        <button type="submit" id="submit-transfer-btn" class="nu-primary-btn">
+          Enviar transferencia
+        </button>
+
+        <p id="transfer-feedback" class="nu-feedback" role="alert"></p>
+      </form>
+
+      <section id="receipt-section" class="nu-receipt-card" aria-label="Comprobante de transferencia" hidden>
+        <div class="nu-receipt-banner">
+          <span class="nu-receipt-badge">Comprobante generado</span>
+          <p class="nu-receipt-label">Monto enviado</p>
+          <p class="nu-receipt-amount"><span id="receipt-amount"></span></p>
+          <p class="nu-receipt-sub">Transferencia a tercero exitosa</p>
+        </div>
+
+        <dl class="nu-receipt-list">
+          <div class="nu-receipt-item">
+            <dt>Referencia</dt>
+            <dd><span id="receipt-ref"></span></dd>
+          </div>
+          <div class="nu-receipt-item">
+            <dt>Fecha</dt>
+            <dd><span id="receipt-date"></span></dd>
+          </div>
+          <div class="nu-receipt-item">
+            <dt>Cuenta origen</dt>
+            <dd><span id="receipt-source"></span></dd>
+          </div>
+          <div class="nu-receipt-item">
+            <dt>Cuenta destino</dt>
+            <dd><span id="receipt-target"></span></dd>
+          </div>
+          <div class="nu-receipt-item">
+            <dt>Descripción</dt>
+            <dd><span id="receipt-description"></span></dd>
+          </div>
+          <div class="nu-receipt-item">
+            <dt>Nuevo saldo origen</dt>
+            <dd><span id="receipt-source-balance"></span></dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+  </main>
+
+  <nav class="nu-bottom-nav" aria-label="Navegación principal">
+    <a href="../dashboard/dashboard.html" class="nu-nav-item">Inicio</a>
+    <a href="../cuentas/cuentas.html" class="nu-nav-item is-active">Cuentas</a>
+    <a href="../historial/historial.html" class="nu-nav-item">Movimientos</a>
+  </nav>
 </body>
 </html>
