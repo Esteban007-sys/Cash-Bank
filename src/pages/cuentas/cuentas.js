@@ -120,7 +120,10 @@ function createAccountCard(account) {
   const card = createElement('article', 'account-card');
   const top = createElement('div', 'account-card-heading');
   const titleGroup = createElement('div', '');
-  titleGroup.append(createElement('h3', 'account-card-title', getAccountType(account.type)));
+  titleGroup.append(
+    createElement('p', 'account-number-label', 'Número de cuenta'),
+    createElement('h3', 'account-card-title', account.accountNumber || `No. ${account.id}`)
+  );
   const isActive = account.status === 'active';
   const badge = createElement(
     'span',
@@ -130,10 +133,7 @@ function createAccountCard(account) {
   top.append(titleGroup, badge);
 
   const details = createElement('div', 'account-card-details');
-  details.append(
-    createElement('p', 'account-number-label', 'Número de cuenta'),
-    createElement('p', 'account-number', account.accountNumber || `No. ${account.id}`)
-  );
+  details.append(createElement('p', 'account-type', getAccountType(account.type)));
 
   const balance = createElement('div', 'account-balance');
   const balanceLabel = createElement('span', 'account-balance-label', 'Saldo disponible');
@@ -143,9 +143,17 @@ function createAccountCard(account) {
   balance.append(balanceLabel, balanceAmount);
 
   const actions = createElement('div', 'account-card-actions');
+  // TODO: Vincular este botón al HTML de transferencia cuando el equipo defina la ruta.
+  const transferButton = createElement('button', 'account-transfer-button');
+  transferButton.type = 'button';
+  transferButton.setAttribute('aria-label', 'Transferir');
+  const transferIcon = createElement('span', 'account-transfer-icon', '$');
+  transferIcon.setAttribute('aria-hidden', 'true');
+  transferButton.append(transferIcon, createElement('span', '', 'Transferir'));
+
   const detailLink = createElement('a', 'account-detail-link', 'Ver detalle');
   detailLink.href = `../detalle-cuenta/detalle-cuenta.html?id=${encodeURIComponent(account.id)}`;
-  actions.append(detailLink);
+  actions.append(transferButton, detailLink);
 
   if (account.status === 'active' || account.status === 'blocked') {
     const button = createElement('button', 'btn-outline-sm', isActive ? 'Congelar Cuenta' : 'Descongelar Cuenta');

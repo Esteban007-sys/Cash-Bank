@@ -2,7 +2,6 @@
 import { getAccountById } from '../../api/accounts.api.js';
 import { getTransactionsByAccount } from '../../api/transactions.api.js';
 import { getCurrentUserId } from '../../auth/session.js';
-import { maskAccountNumber } from '../../utils/formatters.js';
 
 const ACCOUNTS_LIST_URL = '../cuentas/cuentas.html';
 
@@ -12,8 +11,9 @@ const accountContent = document.querySelector('#account-content');
 const accountTitle = document.querySelector('#account-title');
 const accountSubtitle = document.querySelector('#account-subtitle');
 const accountBalance = document.querySelector('#account-balance');
+const balanceVisibilityToggle = document.querySelector('#balance-visibility-toggle');
 const accountHeroStatus = document.querySelector('#account-hero-status');
-const accountMaskedNumber = document.querySelector('#account-masked-number');
+const accountFullNumber = document.querySelector('#account-full-number');
 const accountHeroType = document.querySelector('#account-hero-type');
 const accountIdLabel = document.querySelector('#account-id-label');
 const accountStatusBadge = document.querySelector('#account-status-badge');
@@ -23,6 +23,7 @@ const accountCreatedAt = document.querySelector('#account-created-at');
 const transactionsCountBadge = document.querySelector('#transactions-count-badge');
 const transactionsStatus = document.querySelector('#transactions-status');
 const transactionsList = document.querySelector('#transactions-list');
+let balanceVisible = true;
 
 // Formateadores locales (COP, fecha de apertura y fecha/hora de movimientos).
 const currencyFormatter = new Intl.NumberFormat('es-CO', {
@@ -117,6 +118,28 @@ function formatCurrency(value) {
   const amount = Number(value);
   return currencyFormatter.format(Number.isFinite(amount) ? amount : 0);
 }
+
+function updateBalanceVisibility() {
+  accountBalance.textContent = balanceVisible
+    ? accountBalance.dataset.visibleBalance
+    : '••••••';
+
+  const [eyeIcon, eyeOffIcon] = balanceVisibilityToggle.querySelectorAll(
+    '.balance-visibility-icon'
+  );
+  eyeIcon.hidden = !balanceVisible;
+  eyeOffIcon.hidden = balanceVisible;
+
+  const label = balanceVisible ? 'Ocultar saldo' : 'Mostrar saldo';
+  balanceVisibilityToggle.setAttribute('aria-label', label);
+  balanceVisibilityToggle.setAttribute('title', label);
+  balanceVisibilityToggle.setAttribute('aria-pressed', String(!balanceVisible));
+}
+
+balanceVisibilityToggle.addEventListener('click', () => {
+  balanceVisible = !balanceVisible;
+  updateBalanceVisibility();
+});
 
 function formatDate(rawDate) {
   if (!rawDate) {
@@ -282,19 +305,20 @@ function showLoadError(error, retryHandler) {
 // Pinta los datos generales de la cuenta validada.
 function renderAccountDetail(account) {
   const typeLabel = getAccountTypeLabel(account.type);
-  const maskedNumber = maskAccountNumber(account.accountNumber);
+  const accountNumber = account.accountNumber || 'No disponible';
   const statusInfo = getAccountStatusInfo(account.status);
 
   document.title = `${typeLabel} | Neo Nu`;
   accountTitle.textContent = typeLabel;
   accountSubtitle.textContent = `Consulta el saldo disponible, los datos principales y los movimientos de tu ${typeLabel.toLowerCase()}.`;
 
-  accountBalance.textContent = formatCurrency(account.balance);
-  accountMaskedNumber.textContent = maskedNumber;
+  accountBalance.dataset.visibleBalance = formatCurrency(account.balance);
+  updateBalanceVisibility();
+  accountFullNumber.textContent = accountNumber;
   accountHeroType.textContent = typeLabel;
   accountIdLabel.textContent = `Cuenta #${account.id}`;
   accountType.textContent = typeLabel;
-  accountNumberDetail.textContent = maskedNumber;
+  accountNumberDetail.textContent = accountNumber;
   accountCreatedAt.textContent = formatDate(account.createdAt);
 
   buildStatusBadgeContent(accountHeroStatus, statusInfo.label, statusInfo.heroDotClass);

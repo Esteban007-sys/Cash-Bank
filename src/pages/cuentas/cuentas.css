@@ -108,8 +108,10 @@
 }
 
 .account-card-title {
-	margin: 0;
-	font-size: 1rem;
+	margin: 0.2rem 0 0;
+	overflow-wrap: anywhere;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.9375rem;
 	font-weight: 700;
 	line-height: 1.5;
 }
@@ -143,11 +145,9 @@
 	color: #616975;
 }
 
-.account-number {
-	margin: 0.35rem 0 0;
-	overflow-wrap: anywhere;
-	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-	font-size: 0.875rem;
+.account-type {
+	margin: 0;
+	font-size: 0.8125rem;
 	font-weight: 600;
 	color: #414852;
 }
@@ -186,6 +186,38 @@
 
 .account-detail-link:hover {
 	text-decoration: underline;
+}
+
+.account-transfer-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	padding: 0.25rem 0;
+	color: #0040a8;
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.account-transfer-button:hover {
+	color: #002f7c;
+}
+
+.account-transfer-icon {
+	display: grid;
+	width: 2rem;
+	height: 2rem;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 0.65rem;
+	background: #dcecff;
+	color: #0040a8;
+	font-size: 1.125rem;
+	font-weight: 700;
 }
 
 .more-products {
