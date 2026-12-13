@@ -1,15 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Historial de movimientos | Neo Nu</title>
-  <link rel="stylesheet" href="../../../styles/output.css">
-  <link rel="stylesheet" href="./historial.css">
-  <script type="module" src="./historial.js"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historial de movimientos | Neo Nu</title>
+<!-- Componentes y colores globales compilados con Tailwind. -->
+<link rel="stylesheet" href="../../../styles/output.css">
+<script type="module" src="./historial.js"></script>
 </head>
-<body>
-  <!-- Pendiente: interfaz de Historial de movimientos. -->
-  <main></main>
-</body>
-</html>
+<body class="app-body focus-ring-naranja">
+<!-- Navegación a las vistas existentes. -->
+<header class="app-header"><a class="brand-link" href="../dashboard/dashboard.html">Neo Nu</a><a class="btn-secondary-compact" href="../cuentas/cuentas.html">Mis cuentas</a></header>
+<main class="app-main">
+<div class="page-header"><div><p class="page-eyebrow">Tus transacciones</p><h1 class="page-title">Historial de movimientos</h1><p class="page-subtitle">Consulta depósitos, retiros y transferencias de tus cuentas.</p></div><a class="btn-secondary" href="../dashboard/dashboard.html">Volver al inicio</a></div>
+<!-- Los rangos de fecha utilizan días UTC, como la API existente. -->
+<form id="filters" class="surface-card grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<label>Cuenta<select name="accountId" id="account-filter" class="simple-select"><option value="">Todas mis cuentas</option></select></label>
+<label>Tipo<select name="type" class="simple-select"><option value="">Todos los tipos</option><option value="deposit">Depósito</option><option value="withdrawal">Retiro</option><option value="transfer_in">Transferencia recibida</option><option value="transfer_out">Transferencia enviada</option></select></label>
+<label>Desde (UTC)<input type="date" name="startDate" class="simple-select"></label>
+<label>Hasta (UTC)<input type="date" name="endDate" class="simple-select"></label>
+<button type="submit" class="btn-primary">Filtrar</button><button type="reset" class="btn-secondary">Limpiar filtros</button>
+</form>
+<!-- Estados accesibles de carga, error y lista de resultados. -->
+<section class="mt-8" aria-labelledby="movements-title"><div class="section-header"><h2 id="movements-title" class="section-title">Movimientos</h2><span id="count" class="count-badge"></span></div>
+<p id="status" role="status" aria-live="polite"></p><button id="retry" type="button" class="btn-retry mt-4" hidden>Reintentar</button><ul id="movements" class="space-y-3 mt-4"></ul></section>
+</main></body></html>
