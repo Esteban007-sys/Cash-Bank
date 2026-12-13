@@ -92,7 +92,19 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p class="text-sm font-semibold text-blue-100">Saldo disponible</p>
-                    <p id="account-balance" class="hero-balance" aria-live="polite">—</p>
+                    <div class="detail-balance-row">
+                      <p id="account-balance" class="hero-balance" aria-live="polite">—</p>
+                      <button id="balance-visibility-toggle" class="balance-visibility-toggle" type="button" aria-label="Ocultar saldo" aria-pressed="false" title="Ocultar saldo">
+                        <svg class="balance-visibility-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                          <circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7" />
+                        </svg>
+                        <svg class="balance-visibility-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden>
+                          <path d="m3 3 18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.1 0 9.5 6 9.5 6a17 17 0 0 1-3.1 3.7M6.2 6.2C3.8 7.8 2.5 12 2.5 12s3.4 6 9.5 6c1 0 1.9-.2 2.7-.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                   <span id="account-hero-status" class="hero-status-badge"></span>
                 </div>
@@ -100,12 +112,20 @@
                 <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
                   <div>
                     <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-200">Número de cuenta</p>
-                    <p id="account-masked-number" class="mt-1 font-mono text-base font-bold tracking-wider text-white">—</p>
+                    <p id="account-full-number" class="mt-1 font-mono text-base font-bold tracking-wider text-white">—</p>
                   </div>
                   <div class="text-left sm:text-right">
                     <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-200">Producto</p>
                     <p id="account-hero-type" class="mt-1 text-sm font-bold text-white">—</p>
                   </div>
+                </div>
+
+                <div class="detail-account-actions">
+                  <!-- TODO: Vincular este botón al HTML de transferencia cuando el equipo defina la ruta. -->
+                  <button id="account-transfer-button" class="detail-transfer-action" type="button" aria-label="Transferir">
+                    <span class="detail-transfer-icon" aria-hidden="true">$</span>
+                    <span>Transferir</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -128,7 +148,7 @@
                   <dd id="account-type" class="text-right font-bold text-bdb-negro">—</dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-xs font-semibold text-slate-500">Número enmascarado</dt>
+                  <dt class="text-xs font-semibold text-slate-500">Número de cuenta</dt>
                   <dd id="account-number-detail" class="text-right font-mono font-bold tracking-wider text-slate-700">—</dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
