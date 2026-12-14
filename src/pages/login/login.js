@@ -1,2 +1,81 @@
-// Lógica de esta página. Importar las peticiones desde ../../api/.
-// Las peticiones fetch se implementarán en los módulos API.
+import { getUserByDocument } from '../../api/users.api.js';
+import { saveSession } from '../../auth/session.js';
+
+const loginForm = document.querySelector('#login-form');
+const documentInput = document.querySelector('#login-document');
+const passwordInput = document.querySelector('#login-password');
+const passwordToggle = document.querySelector('#toggle-password');
+const submitButton = document.querySelector('#login-submit');
+
+async function showLoginAlert(icon, title, text) {
+  if (window.Swal && typeof window.Swal.fire === 'function') {
+    await window.Swal.fire({
+      icon,
+      title,
+      text,
+      confirmButtonText: 'Entendido',
+      confirmButtonColor: '#0647ad',
+    });
+    return;
+  }
+
+  console.error('SweetAlert2 no está disponible para mostrar el mensaje de login.');
+  window.alert(`${title}\n${text}`);
+}
+
+passwordToggle.addEventListener('click', () => {
+  const isPasswordVisible = passwordInput.type === 'text';
+  passwordInput.type = isPasswordVisible ? 'password' : 'text';
+
+  const label = isPasswordVisible ? 'Mostrar clave segura' : 'Ocultar clave segura';
+  passwordToggle.setAttribute('aria-label', label);
+  passwordToggle.setAttribute('title', label);
+});
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const documentNumber = documentInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!documentNumber || !password) {
+    await showLoginAlert(
+      'warning',
+      'Datos incompletos',
+      'Ingresa tu documento y tu clave segura para continuar.'
+    );
+    if (!documentNumber) documentInput.focus();
+    else passwordInput.focus();
+    return;
+  }
+
+  submitButton.disabled = true;
+
+  try {
+    const user = await getUserByDocument(documentNumber);
+    if (!user || user.password !== password) {
+      await showLoginAlert(
+        'error',
+        'No pudimos iniciar sesión',
+        'El documento o la clave segura no son correctos.'
+      );
+      return;
+    }
+
+    if (user.id === undefined || user.id === null || String(user.id).trim() === '') {
+      throw new Error('El usuario autenticado no tiene un identificador válido.');
+    }
+
+    saveSession(user.id);
+    window.location.assign('../detalle-cuenta/detalle-cuenta.html');
+  } catch (error) {
+    console.error('Error al validar las credenciales:', error);
+    await showLoginAlert(
+      'error',
+      'No fue posible iniciar sesión',
+      'Ocurrió un problema al validar tus datos. Inténtalo de nuevo.'
+    );
+  } finally {
+    submitButton.disabled = false;
+  }
+});

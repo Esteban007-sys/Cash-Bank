@@ -3,13 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio de sesión | Cash Bank</title>
+  <meta name="theme-color" content="#f4f8ff">
+  <title>Iniciar sesión | Cash Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../styles/output.css">
   <link rel="stylesheet" href="./login.css">
+  <script defer src="../../../node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
   <script type="module" src="./login.js"></script>
 </head>
-<body>
-  <!-- Pendiente: interfaz de Inicio de sesión. -->
-  <main></main>
+<body class="login-page">
+  <main class="login-layout">
+    <section class="login-panel" aria-labelledby="login-heading">
+      <div class="login-content">
+        <div class="login-brand">
+          <img class="login-brand-logo" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo de Cash Bank">
+          <span>Cash Bank</span>
+        </div>
+
+        <h1 id="login-heading" class="login-heading">Bienvenido a tu banca virtual</h1>
+        <p class="login-intro">Ingresa tus datos para continuar de forma segura.</p>
+
+        <div class="login-security-note">
+          <span class="login-security-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <p>Accede con tu documento y tu clave segura de Cash Bank.</p>
+        </div>
+
+        <section class="login-card" aria-label="Ingreso con clave segura">
+          <div class="login-card-heading">
+            <span class="login-card-tab" aria-current="true">Clave segura</span>
+          </div>
+
+          <form id="login-form" class="login-form" novalidate>
+            <label class="login-field" for="login-document">
+              <span>Documento</span>
+              <input
+                id="login-document"
+                name="document"
+                type="text"
+                inputmode="numeric"
+                autocomplete="username"
+                maxlength="30"
+                placeholder="Ingresa tu documento"
+                required
+              >
+            </label>
+
+            <label class="login-field" for="login-password">
+              <span>Clave segura</span>
+              <span class="login-password-wrap">
+                <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Ingresa tu clave segura"
+                  required
+                >
+                <button id="toggle-password" class="password-toggle" type="button" aria-label="Mostrar clave segura" title="Mostrar clave segura">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                </button>
+              </span>
+            </label>
+
+            <button id="login-submit" class="login-submit" type="submit">Ingresar</button>
+          </form>
+
+          <div class="login-card-footer">
+            <button class="login-text-button" type="button">Registrarme <span aria-hidden="true">›</span></button>
+            <button class="login-text-button" type="button">Olvidé mi clave <span aria-hidden="true">›</span></button>
+          </div>
+        </section>
+
+        <p class="login-privacy-note">Nunca compartas tu clave segura. Cash Bank no te la solicitará por correo ni por teléfono.</p>
+      </div>
+    </section>
+
+    <aside class="login-aside" aria-label="Cash Bank, tu banca digital">
+      <div class="login-aside-content">
+        <span class="login-aside-eyebrow">TU BANCA DIGITAL</span>
+        <h2>Tu banco, siempre cerca.</h2>
+        <p>Consulta y administra tus productos desde un espacio pensado para ti.</p>
+
+        <div class="login-aside-visual" aria-hidden="true">
+          <span class="visual-orbit visual-orbit-one"></span>
+          <span class="visual-orbit visual-orbit-two"></span>
+          <div class="visual-bank-card">
+            <img src="../../assets/images/logo-cash-bank.jpeg" alt="">
+            <span class="visual-card-label">CASH BANK</span>
+            <span class="visual-card-title">Tu banca, más simple.</span>
+            <span class="visual-card-mark">✦</span>
+          </div>
+        </div>
+
+        <ul class="login-benefits">
+          <li>
+            <span aria-hidden="true">✓</span>
+            <span>Acceso con clave segura</span>
+          </li>
+          <li>
+            <span aria-hidden="true">✓</span>
+            <span>Tus productos en un solo lugar</span>
+          </li>
+          <li>
+            <span aria-hidden="true">✓</span>
+            <span>Disponible cuando lo necesites</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </main>
 </body>
 </html>
