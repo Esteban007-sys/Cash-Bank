@@ -83,6 +83,9 @@ const serviceNameInput = document.querySelector('#service-name');
 const serviceReferenceInput = document.querySelector('#service-reference');
 const serviceAmountInput = document.querySelector('#service-amount');
 const simulatedBills = document.querySelector('#simulated-bills');
+const transferTypeDialog = document.querySelector('#transfer-type-dialog');
+const transferOwnLink = document.querySelector('#transfer-own-link');
+const transferThirdPartyLink = document.querySelector('#transfer-third-party-link');
 let balancesVisible = true;
 
 const currencyFormatter = new Intl.NumberFormat('es-CO', {
@@ -143,13 +146,18 @@ function createAccountCard(account) {
   balance.append(balanceLabel, balanceAmount);
 
   const actions = createElement('div', 'account-card-actions');
-  // TODO: Vincular este botón al HTML de transferencia cuando el equipo defina la ruta.
   const transferButton = createElement('button', 'account-transfer-button');
   transferButton.type = 'button';
   transferButton.setAttribute('aria-label', 'Transferir');
   const transferIcon = createElement('span', 'account-transfer-icon', '$');
   transferIcon.setAttribute('aria-hidden', 'true');
   transferButton.append(transferIcon, createElement('span', '', 'Transferir'));
+  transferButton.addEventListener('click', () => {
+    const sourceAccountQuery = `?sourceAccountId=${encodeURIComponent(account.id)}`;
+    transferOwnLink.href = `../transferencia-propia/transferencia-propia.html${sourceAccountQuery}`;
+    transferThirdPartyLink.href = `../transferencia-terceros/transferencia-terceros.html${sourceAccountQuery}`;
+    transferTypeDialog.showModal();
+  });
 
   const detailLink = createElement('a', 'account-detail-link', 'Ver detalle');
   detailLink.href = `../detalle-cuenta/detalle-cuenta.html?id=${encodeURIComponent(account.id)}`;
@@ -176,6 +184,14 @@ function createAccountCard(account) {
   card.append(top, details, balance, actions);
   return card;
 }
+
+document.querySelector('#close-transfer-dialog').addEventListener('click', () => {
+  transferTypeDialog.close();
+});
+
+transferTypeDialog.addEventListener('click', (event) => {
+  if (event.target === transferTypeDialog) transferTypeDialog.close();
+});
 
 function updateBalanceVisibility() {
   document.querySelectorAll('[data-account-balance]').forEach((balance) => {

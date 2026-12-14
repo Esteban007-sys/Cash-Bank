@@ -157,5 +157,36 @@
       </nav>
     </div>
   </div>
+
+  <dialog id="transfer-type-dialog" class="transfer-dialog" aria-label="Selecciona el tipo de transferencia">
+    <div class="transfer-dialog-header">
+      <button id="close-transfer-dialog" class="transfer-dialog-close" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <div class="transfer-dialog-options">
+      <a id="transfer-own-link" class="transfer-dialog-option" href="../transferencia-propia/transferencia-propia.html">
+        <svg class="transfer-dialog-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h15l-3-3m4 13H5l3 3M5 7l-3 3 3 3m14-2 3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Transferir entre cuentas propias</span>
+        <svg class="transfer-dialog-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+      <a id="transfer-third-party-link" class="transfer-dialog-option" href="../transferencia-terceros/transferencia-terceros.html">
+        <svg class="transfer-dialog-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v18m5-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Transferir a terceros</span>
+        <svg class="transfer-dialog-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </dialog>
+
 </body>
 </html>
