@@ -48,7 +48,7 @@
       "accountNumber": "10000000001",
       "type": "savings",
       "balance": 1250000.5,
-      "status": "blocked",
+      "status": "active",
       "createdAt": "2026-12-01T13:00:00.000Z"
     },
     {
@@ -56,7 +56,7 @@
       "userId": 1,
       "accountNumber": "10000000002",
       "type": "checking",
-      "balance": 675000,
+      "balance": 525000,
       "status": "active",
       "createdAt": "2026-12-01T13:01:00.000Z"
     },
@@ -318,6 +318,28 @@
       "balanceAfter": 1250000.5,
       "transferId": null,
       "relatedAccountId": null
+    },
+    {
+      "accountId": "2",
+      "type": "withdrawal",
+      "amount": 50000,
+      "description": "si",
+      "balanceAfter": 625000,
+      "transferId": null,
+      "relatedAccountId": null,
+      "date": "2026-12-13T19:15:45.320Z",
+      "id": "554bAEMJ-Fs"
+    },
+    {
+      "accountId": "2",
+      "type": "withdrawal",
+      "amount": 100000,
+      "description": "si",
+      "balanceAfter": 525000,
+      "transferId": null,
+      "relatedAccountId": null,
+      "date": "2026-12-13T19:16:09.977Z",
+      "id": "YluahFjcVVQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

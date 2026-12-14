@@ -88,13 +88,16 @@
     @apply mr-5 flex items-center gap-3 text-xl font-extrabold tracking-tight text-white;
   }
 
+  .app-header .brand-link {
+    color: var(--color-bdb-azul);
+  }
+
   .brand-mark {
-    @apply grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl;
+    @apply grid h-[50px] w-[50px] shrink-0 place-items-center overflow-hidden rounded-full;
   }
 
   .brand-logo {
     @apply h-full w-full object-cover;
-    mix-blend-mode: lighten;
   }
 
   .brand-link-mobile {
@@ -102,8 +105,8 @@
   }
 
   .brand-mark-mobile {
-    @apply grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl;
-    background-color: #0139a8;
+    @apply grid h-[38px] w-[38px] shrink-0 place-items-center overflow-hidden rounded-full;
+    background-color: #0238a4;
   }
 
   .brand-logo-mobile {

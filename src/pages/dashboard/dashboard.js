@@ -60,7 +60,7 @@ function getAccountStatusInfo(status) {
   }
   if (status === 'blocked') {
     return {
-      label: 'Bloqueada',
+      label: 'Congelada',
       badgeClass: 'status-badge-muted',
       dotClass: 'bg-slate-400',
     };
@@ -287,7 +287,7 @@ async function loadDashboardSummary() {
       greetingEl.textContent = `Hola, ${user.name}`;
     }
     if (subtitleEl) {
-      subtitleEl.textContent = "Resumen general de tus productos Neo Nu";
+      subtitleEl.textContent = "Resumen general de tus productos Cash Bank";
     }
 
     const totalBalance = calculateTotalBalance(accounts);
