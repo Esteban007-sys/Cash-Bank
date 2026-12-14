@@ -12,6 +12,10 @@ const accountTitle = document.querySelector('#account-title');
 const accountSubtitle = document.querySelector('#account-subtitle');
 const accountBalance = document.querySelector('#account-balance');
 const balanceVisibilityToggle = document.querySelector('#balance-visibility-toggle');
+const transferButton = document.querySelector('#account-transfer-button');
+const transferTypeDialog = document.querySelector('#transfer-type-dialog');
+const transferOwnLink = document.querySelector('#transfer-own-link');
+const transferThirdPartyLink = document.querySelector('#transfer-third-party-link');
 const accountHeroStatus = document.querySelector('#account-hero-status');
 const accountFullNumber = document.querySelector('#account-full-number');
 const accountHeroType = document.querySelector('#account-hero-type');
@@ -139,6 +143,18 @@ function updateBalanceVisibility() {
 balanceVisibilityToggle.addEventListener('click', () => {
   balanceVisible = !balanceVisible;
   updateBalanceVisibility();
+});
+
+transferButton.addEventListener('click', () => {
+  transferTypeDialog.showModal();
+});
+
+document.querySelector('#close-transfer-dialog').addEventListener('click', () => {
+  transferTypeDialog.close();
+});
+
+transferTypeDialog.addEventListener('click', (event) => {
+  if (event.target === transferTypeDialog) transferTypeDialog.close();
 });
 
 function formatDate(rawDate) {
@@ -307,6 +323,10 @@ function renderAccountDetail(account) {
   const typeLabel = getAccountTypeLabel(account.type);
   const accountNumber = account.accountNumber || 'No disponible';
   const statusInfo = getAccountStatusInfo(account.status);
+  const sourceAccountQuery = `?sourceAccountId=${encodeURIComponent(account.id)}`;
+
+  transferOwnLink.href = `../transferencia-propia/transferencia-propia.html${sourceAccountQuery}`;
+  transferThirdPartyLink.href = `../transferencia-terceros/transferencia-terceros.html${sourceAccountQuery}`;
 
   document.title = `${typeLabel} | Cash Bank`;
   accountTitle.textContent = typeLabel;

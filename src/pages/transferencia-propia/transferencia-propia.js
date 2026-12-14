@@ -26,6 +26,7 @@ const receiptSourceBalanceEl = document.querySelector("#receipt-source-balance")
 const receiptTargetBalanceEl = document.querySelector("#receipt-target-balance");
 
 let currentUserId = null;
+const requestedSourceAccountId = new URLSearchParams(window.location.search).get("sourceAccountId");
 
 function formatAccountOption(account) {
   const numberOrId = account.accountNumber || `Cuenta #${account.id}`;
@@ -53,6 +54,9 @@ function populateAccountSelects(accounts) {
   }
 
   if (previousSource) sourceSelectEl.value = previousSource;
+  else if (accounts.some((account) => String(account.id) === requestedSourceAccountId)) {
+    sourceSelectEl.value = requestedSourceAccountId;
+  }
   if (previousTarget) targetSelectEl.value = previousTarget;
 }
 
