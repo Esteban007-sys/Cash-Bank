@@ -1,3 +1,4 @@
+import { obtenerMetaMovimiento } from '../../utils/transaction-meta.js';
 // Lógica del Dashboard: saludo, saldo consolidado, tarjetas de cuentas y últimos 5 movimientos.
 
 import { getCurrentUserId } from "../../auth/session.js";
@@ -59,7 +60,7 @@ function getAccountStatusInfo(status) {
   }
   if (status === 'blocked') {
     return {
-      label: 'Bloqueada',
+      label: 'Congelada',
       badgeClass: 'status-badge-muted',
       dotClass: 'bg-slate-400',
     };
@@ -180,64 +181,6 @@ function renderAccountsSection(accounts) {
   accountsListEl.replaceChildren(fragment);
 }
 
-const MOVIMIENTO_META = {
-  deposit: {
-    label: 'Depósito',
-    category: 'Ingreso',
-    symbol: '↓',
-    sign: '+',
-    iconClass: 'bg-green-50 text-green-700',
-    badgeClass: 'status-badge-active',
-    dotClass: 'bg-bdb-verde',
-    amountClass: 'text-green-700',
-  },
-  transfer_in: {
-    label: 'Transferencia recibida',
-    category: 'Ingreso',
-    symbol: '↓',
-    sign: '+',
-    iconClass: 'bg-green-50 text-green-700',
-    badgeClass: 'status-badge-active',
-    dotClass: 'bg-bdb-verde',
-    amountClass: 'text-green-700',
-  },
-  withdrawal: {
-    label: 'Retiro',
-    category: 'Egreso',
-    symbol: '↑',
-    sign: '-',
-    iconClass: 'bg-orange-50 text-bdb-naranja',
-    badgeClass: 'status-badge-warning',
-    dotClass: 'bg-bdb-naranja',
-    amountClass: 'text-red-700',
-  },
-  transfer_out: {
-    label: 'Transferencia enviada',
-    category: 'Egreso',
-    symbol: '↑',
-    sign: '-',
-    iconClass: 'bg-orange-50 text-bdb-naranja',
-    badgeClass: 'status-badge-warning',
-    dotClass: 'bg-bdb-naranja',
-    amountClass: 'text-red-700',
-  },
-};
-
-function obtenerMetaMovimiento(type) {
-  return (
-    MOVIMIENTO_META[type] || {
-      label: 'Movimiento',
-      category: 'Movimiento',
-      symbol: '•',
-      sign: '',
-      iconClass: 'bg-slate-100 text-slate-600',
-      badgeClass: 'status-badge-neutral',
-      dotClass: 'bg-slate-400',
-      amountClass: 'text-bdb-negro',
-    }
-  );
-}
-
 function mostrarMovimiento(movimiento) {
   const meta = obtenerMetaMovimiento(movimiento.type);
 
@@ -344,7 +287,7 @@ async function loadDashboardSummary() {
       greetingEl.textContent = `Hola, ${user.name}`;
     }
     if (subtitleEl) {
-      subtitleEl.textContent = "Resumen general de tus productos Neo Nu";
+      subtitleEl.textContent = "Resumen general de tus productos Cash Bank";
     }
 
     const totalBalance = calculateTotalBalance(accounts);

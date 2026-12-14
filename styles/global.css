@@ -80,27 +80,42 @@
   }
 
   .app-sidebar {
-    @apply hidden w-64 shrink-0 border-r border-slate-100 bg-white px-6 py-8 lg:flex lg:flex-col;
+    @apply hidden w-64 shrink-0 bg-bdb-azul text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col;
+    padding: 1.75rem 0 1.5rem 1.25rem;
   }
 
   .brand-link {
-    @apply flex items-center gap-3 text-xl font-extrabold tracking-tight text-bdb-azul;
+    @apply mr-5 flex items-center gap-3 text-xl font-extrabold tracking-tight text-white;
+  }
+
+  .app-header .brand-link {
+    color: var(--color-bdb-azul);
   }
 
   .brand-mark {
-    @apply grid h-10 w-10 place-items-center rounded-2xl bg-bdb-azul text-sm font-extrabold text-white;
+    @apply grid h-[50px] w-[50px] shrink-0 place-items-center overflow-hidden rounded-full;
+  }
+
+  .brand-logo {
+    @apply h-full w-full object-cover;
   }
 
   .brand-link-mobile {
-    @apply flex items-center gap-2 text-lg font-extrabold tracking-tight text-bdb-azul lg:hidden;
+    @apply flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-bdb-azul lg:hidden;
   }
 
   .brand-mark-mobile {
-    @apply grid h-9 w-9 place-items-center rounded-xl bg-bdb-azul text-sm text-white;
+    @apply grid h-[38px] w-[38px] shrink-0 place-items-center overflow-hidden rounded-full;
+    background-color: #0238a4;
+  }
+
+  .brand-logo-mobile {
+    @apply h-full w-full object-cover;
   }
 
   .sidebar-label {
-    @apply mb-3 mt-12 px-3 text-xs font-bold uppercase tracking-[0.16em] text-slate-400;
+    @apply mb-3 mr-5 mt-10 px-3 text-xs font-bold uppercase tracking-[0.16em];
+    color: rgba(255, 255, 255, 0.65);
   }
 
   .sidebar-nav {
@@ -108,27 +123,58 @@
   }
 
   .sidebar-link {
-    @apply flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-500 transition hover:bg-slate-50 hover:text-bdb-azul;
+    @apply mr-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
   }
 
   .sidebar-link-active {
-    @apply flex items-center gap-3 rounded-xl bg-blue-50 px-4 py-3 text-sm font-bold text-bdb-azul;
+    @apply relative flex items-center gap-3 py-3.5 pl-4 pr-5 text-sm font-bold text-bdb-azul;
+    background-color: var(--color-bdb-grisFondo);
+    border-radius: 1rem 0 0 1rem;
+  }
+
+  .sidebar-link-active::before,
+  .sidebar-link-active::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+  }
+
+  .sidebar-link-active::before {
+    top: -16px;
+    background: radial-gradient(circle at 0 0, transparent 16px, var(--color-bdb-grisFondo) 16.5px);
+  }
+
+  .sidebar-link-active::after {
+    bottom: -16px;
+    background: radial-gradient(circle at 0 100%, transparent 16px, var(--color-bdb-grisFondo) 16.5px);
   }
 
   .sidebar-help {
-    @apply mt-auto rounded-2xl bg-slate-50 p-4;
+    @apply mr-5 mt-auto rounded-2xl p-4;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
   }
 
   .sidebar-help-title {
-    @apply text-sm font-bold text-bdb-negro;
+    @apply text-sm font-bold text-white;
   }
 
   .sidebar-help-text {
-    @apply mt-1 text-xs leading-5 text-slate-500;
+    @apply mt-1 text-xs leading-5;
+    color: rgba(255, 255, 255, 0.8);
   }
 
   .sidebar-help-link {
-    @apply mt-3 inline-flex text-xs font-bold text-bdb-azul hover:text-bdb-azulOscuro;
+    @apply mt-3 inline-flex text-xs font-bold text-white transition hover:text-bdb-amarillo;
   }
 
   .app-header {
@@ -156,7 +202,10 @@
   }
 
   .mobile-nav {
-    @apply fixed inset-x-0 bottom-0 z-50 w-full border-t border-white/15 bg-bdb-azul px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,44,118,0.2)] lg:hidden;
+    @apply fixed inset-x-0 bottom-0 z-[999] w-full border-t border-white/15 bg-bdb-azul px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,44,118,0.2)] lg:hidden;
+    left: 0;
+    right: 0;
+    transform: translateZ(0);
   }
 
   .mobile-nav-list {

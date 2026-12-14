@@ -9,7 +9,7 @@ import { ACCOUNT_STATUS, isAccountBlocked } from "../../utils/validators.js";
  * @param {string} [customMessage]
  */
 export function notifyBlockedOperation(
-  customMessage = "La cuenta está bloqueada y no admite operaciones."
+  customMessage = "La cuenta está congelada y no admite operaciones."
 ) {
   if (!window.Swal || typeof window.Swal.fire !== 'function') {
     window.alert(customMessage);
@@ -18,7 +18,7 @@ export function notifyBlockedOperation(
 
   window.Swal.fire({
     icon: "warning",
-    title: "Cuenta bloqueada",
+    title: "Cuenta congelada",
     text: customMessage,
     confirmButtonText: "Entendido",
   });
@@ -42,13 +42,15 @@ export async function toggleAccountStatusWithAlert(accountId) {
     ? ACCOUNT_STATUS.ACTIVE
     : ACCOUNT_STATUS.BLOCKED;
 
-  const actionLabel = currentlyBlocked ? "desbloquear" : "bloquear";
+  const actionLabel = currentlyBlocked ? "descongelar" : "congelar";
+  const nextStatusLabel =
+    nextStatus === ACCOUNT_STATUS.ACTIVE ? "Activa" : "Congelada";
   let confirmation;
   if (window.Swal && typeof window.Swal.fire === 'function') {
     confirmation = await window.Swal.fire({
       icon: "question",
       title: `¿${actionLabel[0].toUpperCase()}${actionLabel.slice(1)} cuenta?`,
-      text: `Cuenta #${currentAccount.accountNumber ?? accountId} pasará a estado "${nextStatus}".`,
+      text: `Cuenta #${currentAccount.accountNumber ?? accountId} pasará a estado "${nextStatusLabel}".`,
       showCancelButton: true,
       confirmButtonText: `Sí, ${actionLabel}`,
       cancelButtonText: "Cancelar",
@@ -60,12 +62,14 @@ export async function toggleAccountStatusWithAlert(accountId) {
   if (!confirmation.isConfirmed) return null;
 
   const updatedAccount = await updateAccountStatus(accountId, nextStatus);
+  const updatedStatusLabel =
+    updatedAccount.status === ACCOUNT_STATUS.ACTIVE ? "Activa" : "Congelada";
 
   if (window.Swal && typeof window.Swal.fire === 'function') {
     await window.Swal.fire({
       icon: "success",
       title: "Estado actualizado",
-      text: `La cuenta ahora está en estado "${updatedAccount.status}".`,
+      text: `La cuenta ahora está en estado "${updatedStatusLabel}".`,
       confirmButtonText: "Aceptar",
     });
   }
@@ -131,7 +135,7 @@ function createAccountCard(account) {
   const badge = createElement(
     'span',
     `account-status ${isActive ? 'account-status-active' : 'account-status-muted'}`,
-    isActive ? 'Activa' : account.status === 'blocked' ? 'Bloqueada' : account.status || 'Sin estado'
+    isActive ? 'Activa' : account.status === 'blocked' ? 'Congelada' : account.status || 'Sin estado'
   );
   top.append(titleGroup, badge);
 
@@ -213,7 +217,7 @@ toggleBalancesButton.addEventListener('click', () => {
 });
 
 function getBillsStorageKey() {
-  return `neonu-simulated-bills-${getCurrentUserId()}`;
+  return `cashbank-simulated-bills-${getCurrentUserId()}`;
 }
 
 function getSimulatedBills() {

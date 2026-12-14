@@ -195,7 +195,7 @@ function getAccountStatusInfo(status) {
   }
   if (status === 'blocked') {
     return {
-      label: 'Bloqueada',
+      label: 'Congelada',
       badgeClass: 'status-badge-muted',
       dotClass: 'bg-slate-400',
       heroDotClass: 'bg-slate-300',
@@ -328,7 +328,7 @@ function renderAccountDetail(account) {
   transferOwnLink.href = `../transferencia-propia/transferencia-propia.html${sourceAccountQuery}`;
   transferThirdPartyLink.href = `../transferencia-terceros/transferencia-terceros.html${sourceAccountQuery}`;
 
-  document.title = `${typeLabel} | Neo Nu`;
+  document.title = `${typeLabel} | Cash Bank`;
   accountTitle.textContent = typeLabel;
   accountSubtitle.textContent = `Consulta el saldo disponible, los datos principales y los movimientos de tu ${typeLabel.toLowerCase()}.`;
 

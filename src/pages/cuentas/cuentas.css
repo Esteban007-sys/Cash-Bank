@@ -709,4 +709,34 @@
 	.account-tools {
 		gap: 2rem;
 	}
+
+	.account-card-actions {
+		gap: 0.5rem;
+		padding-block: 0.625rem;
+	}
+
+	.account-transfer-button {
+		gap: 0.35rem;
+		font-size: 0.75rem;
+		white-space: nowrap;
+	}
+
+	.account-transfer-icon {
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 0.45rem;
+		font-size: 0.875rem;
+	}
+
+	.account-detail-link {
+		font-size: 0.75rem;
+		white-space: nowrap;
+	}
+
+	.account-card-actions .btn-outline-sm {
+		padding: 0.35rem 0.6rem;
+		font-size: 0.75rem;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
 }
