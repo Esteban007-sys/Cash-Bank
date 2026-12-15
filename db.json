@@ -8,7 +8,10 @@
       "email": "andres@example.com",
       "phone": "3000000001",
       "password": "Demo1234!",
-      "status": "active"
+      "status": "active",
+      "fullName": "Andrés Torres",
+      "city": "belen",
+      "address": "calle 11"
     },
     {
       "id": "2",

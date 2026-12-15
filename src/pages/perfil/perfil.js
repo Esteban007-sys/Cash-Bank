@@ -163,7 +163,7 @@ function populateUserView(user) {
   if (topbarAvatarEl) topbarAvatarEl.textContent = initials;
 
   if (summaryAvatarEl) summaryAvatarEl.textContent = initials;
-  if (summaryNameEl) summaryNameEl.textContent = fullName || "Usuario Neo Nu";
+  if (summaryNameEl) summaryNameEl.textContent = fullName || "Usuario Cash Bank";
   if (summaryEmailEl) summaryEmailEl.textContent = email || "Sin correo registrado";
   if (summaryPhoneEl) summaryPhoneEl.textContent = phone || "---";
   if (summaryCityEl) summaryCityEl.textContent = city || "---";
@@ -174,6 +174,33 @@ function populateUserView(user) {
   if (summaryDocumentEl) summaryDocumentEl.textContent = `${docType} · ${documentValue}`;
 
   syncDirtyState();
+}
+
+function bindProfileAvatarNavigation() {
+  const avatars = new Set();
+  if (topbarAvatarEl) avatars.add(topbarAvatarEl);
+  document.querySelectorAll(".user-avatar, .nu-avatar").forEach((el) => avatars.add(el));
+
+  avatars.forEach((avatar) => {
+    avatar.style.cursor = "pointer";
+    avatar.setAttribute("role", "link");
+    avatar.setAttribute("tabindex", "0");
+    avatar.setAttribute("title", "Ir a mi perfil - Cash Bank");
+
+    const goToProfile = (event) => {
+      event.preventDefault();
+      if (!window.location.pathname.endsWith("/perfil/perfil.html")) {
+        window.location.href = "../perfil/perfil.html";
+      }
+    };
+
+    avatar.addEventListener("click", goToProfile);
+    avatar.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        goToProfile(event);
+      }
+    });
+  });
 }
 
 function validateProfileForm({ fullName, email, phone, city, address }) {
@@ -339,4 +366,5 @@ formEl?.addEventListener("submit", async (event) => {
   }
 });
 
+bindProfileAvatarNavigation();
 loadCurrentUserProfile();
