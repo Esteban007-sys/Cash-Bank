@@ -4,6 +4,7 @@ import { requireAuth } from '../../auth/guards.js';
 import { loadUserTransactions, filterTransactions } from '../../services/transactions.service.js';
 import { formatCurrency, maskAccountNumber } from '../../utils/formatters.js';
 import { obtenerMetaMovimiento } from '../../utils/transaction-meta.js';
+import { bindHistoryFilters, getHistoryFilters } from './history-filters.js';
 
 // Referencias y estado local; las peticiones se delegan al servicio.
 const form = document.querySelector('#filters');
@@ -12,8 +13,14 @@ const list = document.querySelector('#movements');
 const status = document.querySelector('#status');
 const count = document.querySelector('#count');
 const retry = document.querySelector('#retry');
+const pagination = document.querySelector('#pagination');
+const previousPage = document.querySelector('#previous-page');
+const nextPage = document.querySelector('#next-page');
+const pageStatus = document.querySelector('#page-status');
+const PAGE_SIZE = 10;
 let transactions = [];
 let loading = false;
+let currentPage = 1;
 
 // Usa texto seguro para las descripciones recibidas de la API.
 function element(tag, classes, text) {
@@ -28,12 +35,24 @@ function render() {
   list.replaceChildren();
   count.textContent = '';
   try {
-    const rows = filterTransactions(transactions, Object.fromEntries(new FormData(form)));
+    const rows = filterTransactions(transactions, getHistoryFilters(form));
+    const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    currentPage = Math.min(currentPage, totalPages);
+    const startIndex = (currentPage - 1) * PAGE_SIZE;
+    const pageRows = rows.slice(startIndex, startIndex + PAGE_SIZE);
+
     count.textContent = rows.length + ' movimientos';
+    pagination.hidden = rows.length === 0;
+    previousPage.disabled = currentPage <= 1;
+    nextPage.disabled = currentPage >= totalPages;
+    pageStatus.textContent = rows.length
+      ? `Página ${currentPage} de ${totalPages} · ${pageRows.length} de ${rows.length} movimientos`
+      : 'Sin páginas';
+
     status.className = 'status-text-loading';
     status.textContent = rows.length ? 'Del más reciente al más antiguo.' : 'No hay movimientos para los filtros seleccionados.';
     const fragment = document.createDocumentFragment();
-    for (const tx of rows) {
+    for (const tx of pageRows) {
       const meta = obtenerMetaMovimiento(tx.type);
       const row = element('li', 'item-card flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between', '');
       const info = element('div', 'min-w-0', '');
@@ -48,7 +67,13 @@ function render() {
   } catch (error) {
     status.className = 'status-text-error';
     status.textContent = error.message;
+    pagination.hidden = true;
   }
+}
+
+function applyFiltersAndResetPage() {
+  currentPage = 1;
+  render();
 }
 
 // Carga inicial y reintento sin solicitudes duplicadas ni resultados parciales.
@@ -82,8 +107,23 @@ async function load() {
 
 // Eventos: espera a que el navegador restaure los campos al limpiar.
 if (requireAuth()) {
-  form.addEventListener('submit', event => { event.preventDefault(); render(); });
-  form.addEventListener('reset', () => { setTimeout(render, 0); });
+  bindHistoryFilters(form, applyFiltersAndResetPage);
+  previousPage.addEventListener('click', () => {
+    if (currentPage > 1) {
+      currentPage -= 1;
+      render();
+      list.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+  });
+  nextPage.addEventListener('click', () => {
+    const rows = filterTransactions(transactions, getHistoryFilters(form));
+    const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    if (currentPage < totalPages) {
+      currentPage += 1;
+      render();
+      list.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+  });
   retry.addEventListener('click', load);
   load();
 }
