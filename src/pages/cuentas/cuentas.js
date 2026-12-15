@@ -77,6 +77,7 @@ export async function toggleAccountStatusWithAlert(accountId) {
   return updatedAccount;
 }
 import { getAccountsByUser } from '../../api/accounts.api.js';
+import { requireAuth } from '../../auth/guards.js';
 import { getCurrentUserId } from '../../auth/session.js';
 
 const accountsList = document.querySelector('#accounts-list');
@@ -358,5 +359,7 @@ async function loadAccounts() {
   }
 }
 
-renderSimulatedBills();
-loadAccounts();
+if (requireAuth()) {
+  renderSimulatedBills();
+  loadAccounts();
+}

@@ -1,161 +1,20 @@
+/* Estilos exclusivos de Transferencia entre cuentas propias. */
 :root {
-  --nu-bg: #f5f7fb;
   --nu-surface: #ffffff;
-  --nu-blue-dark: #062563;
-  --nu-blue: #0b46b8;
-  --nu-blue-hover: #083792;
-  --nu-blue-soft: #e8effc;
-  --nu-orange: #ea580c;
+  --nu-blue-dark: #002c76;
+  --nu-blue: #0040a8;
+  --nu-blue-hover: #002c76;
+  --nu-orange: #ff5a00;
   --nu-orange-soft: #fff2eb;
-  --nu-text: #0f172a;
+  --nu-text: #111111;
   --nu-muted: #64748b;
   --nu-border: #e2e8f0;
   --nu-error: #b91c1c;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-.nu-body {
-  margin: 0;
-  padding-bottom: 5.5rem;
-  background: var(--nu-bg);
-  color: var(--nu-text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-.nu-topbar {
-  background: var(--nu-surface);
-  border-bottom: 1px solid var(--nu-border);
-}
-
-.nu-topbar-inner {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0.9rem 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nu-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  text-decoration: none;
-  color: var(--nu-blue-dark);
-  font-weight: 800;
-  font-size: 1.2rem;
-}
-
-.nu-brand-mark {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 9px;
-  background: var(--nu-blue);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-}
-
-.nu-user-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.nu-user-meta {
-  display: flex;
-  flex-direction: column;
-  text-align: right;
-  line-height: 1.2;
-}
-
-.nu-user-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--nu-text);
-}
-
-.nu-user-sub {
-  font-size: 0.75rem;
-  color: var(--nu-muted);
-}
-
-.nu-avatar {
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 999px;
-  background: var(--nu-blue-soft);
-  color: var(--nu-blue);
-  font-weight: 700;
-  font-size: 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.nu-main {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 1.75rem 1.25rem 0;
-}
-
-.nu-hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.nu-eyebrow {
-  margin: 0 0 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--nu-orange);
-  text-transform: uppercase;
-}
-
-.nu-title {
-  margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--nu-text);
-}
-
-.nu-subtitle {
-  margin: 0.4rem 0 0;
-  color: var(--nu-muted);
-  font-size: 0.95rem;
-}
-
-.nu-secondary-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.7rem 1.1rem;
-  border-radius: 10px;
-  background: var(--nu-blue);
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.nu-secondary-btn:hover {
-  background: var(--nu-blue-hover);
-}
-
 .nu-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
   align-items: start;
 }
@@ -163,9 +22,15 @@
 .nu-card {
   background: var(--nu-surface);
   border: 1px solid var(--nu-border);
-  border-radius: 18px;
-  padding: 1.5rem;
-  box-shadow: 0 8px 24px rgba(6, 37, 99, 0.05);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(0, 44, 118, 0.05);
+}
+
+@media (min-width: 640px) {
+  .nu-card {
+    padding: 1.75rem;
+  }
 }
 
 .nu-card-head {
@@ -174,20 +39,20 @@
 
 .nu-card-kicker {
   display: inline-block;
-  padding: 0.22rem 0.6rem;
+  padding: 0.22rem 0.65rem;
   border-radius: 999px;
   background: var(--nu-orange-soft);
   color: var(--nu-orange);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
 .nu-card-title {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--nu-text);
 }
 
@@ -199,38 +64,42 @@
 }
 
 .nu-label {
-  font-size: 0.86rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
   color: var(--nu-text);
 }
 
 .nu-control {
   width: 100%;
+  min-height: 3rem;
   padding: 0.72rem 0.85rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 0.875rem;
   background: var(--nu-surface);
   color: var(--nu-text);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .nu-control:focus {
   outline: none;
   border-color: var(--nu-blue);
-  box-shadow: 0 0 0 3px rgba(11, 70, 184, 0.14);
+  box-shadow: 0 0 0 4px rgba(0, 64, 168, 0.14);
 }
 
 .nu-primary-btn {
   width: 100%;
+  min-height: 3rem;
   margin-top: 0.4rem;
   padding: 0.82rem 1rem;
   border: none;
-  border-radius: 10px;
+  border-radius: 0.875rem;
   background: var(--nu-blue);
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
 .nu-primary-btn:hover:not(:disabled) {
@@ -245,7 +114,7 @@
 .nu-feedback {
   min-height: 1.25rem;
   margin: 0.85rem 0 0;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--nu-error);
 }
@@ -253,20 +122,20 @@
 .nu-receipt-card {
   background: var(--nu-surface);
   border: 1px solid var(--nu-border);
-  border-radius: 18px;
+  border-radius: 1.25rem;
   overflow: hidden;
-  box-shadow: 0 10px 26px rgba(6, 37, 99, 0.08);
+  box-shadow: 0 10px 26px rgba(0, 44, 118, 0.08);
 }
 
 .nu-receipt-banner {
-  background: linear-gradient(135deg, var(--nu-blue-dark) 0%, var(--nu-blue) 100%);
+  background: linear-gradient(135deg, var(--nu-blue) 0%, var(--nu-blue-dark) 100%);
   color: #ffffff;
   padding: 1.4rem 1.5rem;
 }
 
 .nu-receipt-badge {
   display: inline-block;
-  padding: 0.2rem 0.65rem;
+  padding: 0.22rem 0.65rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
@@ -285,6 +154,7 @@
   margin: 0.25rem 0 0;
   font-size: 1.75rem;
   font-weight: 800;
+  word-break: break-word;
 }
 
 .nu-receipt-sub {
@@ -298,16 +168,17 @@
   padding: 1.25rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
 .nu-receipt-item {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.35rem 1rem;
   padding-bottom: 0.55rem;
   border-bottom: 1px dashed var(--nu-border);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
 }
 
 .nu-receipt-item:last-child {
@@ -317,7 +188,7 @@
 
 .nu-receipt-item dt {
   color: var(--nu-muted);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .nu-receipt-item dd {
@@ -326,30 +197,4 @@
   color: var(--nu-text);
   text-align: right;
   word-break: break-word;
-}
-
-.nu-bottom-nav {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--nu-blue);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  z-index: 20;
-}
-
-.nu-nav-item {
-  padding: 0.75rem 0.5rem;
-  text-align: center;
-  text-decoration: none;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.nu-nav-item.is-active {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  font-weight: 700;
 }

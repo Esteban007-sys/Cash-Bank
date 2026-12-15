@@ -2,6 +2,7 @@
 // Las peticiones fetch se implementarán en los módulos API.
 
 import { getCurrentUserId } from "../../auth/session.js";
+import { requireAuth } from "../../auth/guards.js";
 import { getAccountsByUserId } from "../../api/accounts.api.js";
 import { transferBetweenOwnAccounts } from "../../services/operations.service.js";
 import { formatCurrency } from "../../utils/formatters.js";
@@ -138,4 +139,6 @@ formEl?.addEventListener("submit", async (event) => {
   }
 });
 
-loadAccounts();
+if (requireAuth()) {
+  loadAccounts();
+}

@@ -2,6 +2,7 @@
 // No realiza llamadas fetch() directas: consume únicamente la capa API y withdrawal.service.js.
 
 import { getAccountsByUserId } from '../../api/accounts.api.js';
+import { requireAuth } from '../../auth/guards.js';
 import { getCurrentUserId } from '../../auth/session.js';
 import { executeWithdrawal } from '../../services/withdrawal.service.js';
 import { formatCurrency, maskAccountNumber } from '../../utils/formatters.js';
@@ -526,4 +527,6 @@ newWithdrawalBtnEl.addEventListener('click', () => {
 
 formEl.addEventListener('submit', handleWithdrawalSubmit);
 
-loadUserAccounts();
+if (requireAuth()) {
+  loadUserAccounts();
+}
