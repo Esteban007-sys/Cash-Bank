@@ -47,7 +47,7 @@
       "userId": 1,
       "accountNumber": "10000000001",
       "type": "savings",
-      "balance": 1250000.5,
+      "balance": 1240000.5,
       "status": "active",
       "createdAt": "2026-12-01T13:00:00.000Z"
     },
@@ -56,7 +56,7 @@
       "userId": 1,
       "accountNumber": "10000000002",
       "type": "checking",
-      "balance": 525000,
+      "balance": 513000,
       "status": "active",
       "createdAt": "2026-12-01T13:01:00.000Z"
     },
@@ -91,7 +91,7 @@
       "userId": 1,
       "accountNumber": "383449193142",
       "type": "savings",
-      "balance": 0,
+      "balance": 10000,
       "status": "active",
       "createdAt": "2026-12-11T22:50:02.169Z",
       "id": "-jqdvpRWd4U"
@@ -340,6 +340,42 @@
       "relatedAccountId": null,
       "date": "2026-12-13T19:16:09.977Z",
       "id": "YluahFjcVVQ"
+    },
+    {
+      "accountId": "2",
+      "type": "transfer_out",
+      "amount": 12000,
+      "description": "Transferencia entre cuentas propias -> 383449193142",
+      "relatedAccountId": "-jqdvpRWd4U",
+      "date": "2026-12-14T21:35:52.386Z",
+      "id": "-Z-4FOyL_nA"
+    },
+    {
+      "accountId": "-jqdvpRWd4U",
+      "type": "transfer_in",
+      "amount": 12000,
+      "description": "Transferencia entre cuentas propias <- 10000000002",
+      "relatedAccountId": "2",
+      "date": "2026-12-14T21:35:52.386Z",
+      "id": "Fi3qD1ybD_8"
+    },
+    {
+      "accountId": "1",
+      "type": "transfer_out",
+      "amount": 10000,
+      "description": "Transferencia entre cuentas propias -> 383449193142",
+      "relatedAccountId": "-jqdvpRWd4U",
+      "date": "2026-12-14T21:37:34.580Z",
+      "id": "7QuXG3O3S3E"
+    },
+    {
+      "accountId": "-jqdvpRWd4U",
+      "type": "transfer_in",
+      "amount": 10000,
+      "description": "Transferencia entre cuentas propias <- 10000000001",
+      "relatedAccountId": "1",
+      "date": "2026-12-14T21:37:34.580Z",
+      "id": "iIJ9o18flM8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

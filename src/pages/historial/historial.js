@@ -1,5 +1,6 @@
 // Dependencias compartidas de sesión, consultas y presentación.
 import { getCurrentUserId } from '../../auth/session.js';
+import { requireAuth } from '../../auth/guards.js';
 import { loadUserTransactions, filterTransactions } from '../../services/transactions.service.js';
 import { formatCurrency, maskAccountNumber } from '../../utils/formatters.js';
 import { obtenerMetaMovimiento } from '../../utils/transaction-meta.js';
@@ -80,7 +81,9 @@ async function load() {
 }
 
 // Eventos: espera a que el navegador restaure los campos al limpiar.
-form.addEventListener('submit', event => { event.preventDefault(); render(); });
-form.addEventListener('reset', () => { setTimeout(render, 0); });
-retry.addEventListener('click', load);
-load();
+if (requireAuth()) {
+  form.addEventListener('submit', event => { event.preventDefault(); render(); });
+  form.addEventListener('reset', () => { setTimeout(render, 0); });
+  retry.addEventListener('click', load);
+  load();
+}

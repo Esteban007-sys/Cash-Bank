@@ -674,10 +674,14 @@
 
 	.account-card-actions {
 		flex-wrap: wrap;
+		gap: 0.65rem 1rem;
 	}
 
 	.account-card-actions .btn-outline-sm {
-		font-size: 0.75rem;
+		width: 100%;
+		text-align: center;
+		font-size: 0.8125rem;
+		font-weight: 600;
 	}
 
 	.transfer-dialog-header {

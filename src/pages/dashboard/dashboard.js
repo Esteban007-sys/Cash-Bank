@@ -2,6 +2,7 @@ import { obtenerMetaMovimiento } from '../../utils/transaction-meta.js';
 // Lógica del Dashboard: saludo, saldo consolidado, tarjetas de cuentas y últimos 5 movimientos.
 
 import { getCurrentUserId } from "../../auth/session.js";
+import { requireAuth } from "../../auth/guards.js";
 import { getUserById } from "../../api/users.api.js";
 import {
   getAccountsByUserId,
@@ -353,12 +354,14 @@ async function loadDashboardSummary() {
   }
 }
 
-if (toggleBalanceBtn) {
-  toggleBalanceBtn.addEventListener('click', () => {
-    isBalanceHidden = !isBalanceHidden;
-    applyBalanceVisibility();
-  });
-}
+if (requireAuth()) {
+  if (toggleBalanceBtn) {
+    toggleBalanceBtn.addEventListener('click', () => {
+      isBalanceHidden = !isBalanceHidden;
+      applyBalanceVisibility();
+    });
+  }
 
-botonReintentar.addEventListener('click', loadDashboardSummary);
-loadDashboardSummary();
+  botonReintentar.addEventListener('click', loadDashboardSummary);
+  loadDashboardSummary();
+}

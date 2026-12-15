@@ -1,5 +1,8 @@
 import { getUserByDocument } from '../../api/users.api.js';
+import { INACTIVITY_REASON_VALUE, redirectIfAuthenticated } from '../../auth/guards.js';
 import { saveSession } from '../../auth/session.js';
+
+const alreadyAuthenticated = redirectIfAuthenticated();
 
 const loginForm = document.querySelector('#login-form');
 const documentInput = document.querySelector('#login-document');
@@ -67,7 +70,7 @@ loginForm.addEventListener('submit', async (event) => {
     }
 
     saveSession(user.id);
-    window.location.assign('../detalle-cuenta/detalle-cuenta.html');
+    window.location.replace('../dashboard/dashboard.html');
   } catch (error) {
     console.error('Error al validar las credenciales:', error);
     await showLoginAlert(
@@ -79,3 +82,15 @@ loginForm.addEventListener('submit', async (event) => {
     submitButton.disabled = false;
   }
 });
+
+if (!alreadyAuthenticated) {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('reason') === INACTIVITY_REASON_VALUE) {
+    window.history.replaceState({}, '', window.location.pathname);
+    showLoginAlert(
+      'info',
+      'Sesión cerrada por inactividad',
+      'Por tu seguridad, tu sesión se cerró automáticamente tras un periodo de inactividad. Ingresa nuevamente tus datos.'
+    );
+  }
+}

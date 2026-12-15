@@ -2,6 +2,7 @@
 import { getAccountById } from '../../api/accounts.api.js';
 import { getTransactionsByAccount } from '../../api/transactions.api.js';
 import { getCurrentUserId } from '../../auth/session.js';
+import { requireAuth } from '../../auth/guards.js';
 
 const ACCOUNTS_LIST_URL = '../cuentas/cuentas.html';
 
@@ -533,4 +534,6 @@ async function loadAccountDetail() {
   }
 }
 
-loadAccountDetail();
+if (requireAuth()) {
+  loadAccountDetail();
+}
