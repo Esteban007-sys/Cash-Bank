@@ -4,12 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cambio de contraseña | Cash Bank</title>
-  <link rel="stylesheet" href="../../../styles/output.css">
+  <link rel="stylesheet" href="../perfil/perfil.css">
   <link rel="stylesheet" href="./cambiar-contrasena.css">
+  <script defer src="../../../node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
   <script type="module" src="./cambiar-contrasena.js"></script>
 </head>
-<body>
-  <!-- Pendiente: interfaz de Cambio de contraseña. -->
-  <main></main>
+<body class="nu-body">
+  <header class="nu-topbar">
+    <div class="nu-topbar-inner">
+      <a href="../dashboard/dashboard.html" class="nu-brand" aria-label="Ir al inicio de Cash Bank">
+        <span class="cb-brand-logo"><img src="../../assets/images/logo-cash-bank.jpeg" alt=""></span>
+        <span>Cash Bank</span>
+      </a>
+      <a class="nu-secondary-btn" href="../perfil/perfil.html">Mi perfil</a>
+    </div>
+  </header>
+  <main class="nu-main password-main">
+    <section class="nu-hero" aria-labelledby="password-title">
+      <div>
+        <p class="nu-eyebrow">TU BANCA DIGITAL · SEGURIDAD</p>
+        <h1 id="password-title" class="nu-title">Cambiar contraseña</h1>
+        <p class="nu-subtitle">Protege tu cuenta actualizando tu clave segura.</p>
+      </div>
+    </section>
+    <div id="password-alert" class="nu-alert is-error" role="alert" hidden></div>
+    <section class="nu-card" aria-label="Formulario de cambio de contraseña">
+      <p id="password-help" class="nu-card-desc">Verifica tu contraseña actual y escribe dos veces la nueva. Te pediremos confirmar antes de guardar.</p>
+      <form id="password-form" novalidate aria-describedby="password-help">
+        <fieldset id="password-fields" class="password-fields" disabled>
+          <legend class="visually-hidden">Datos de seguridad</legend>
+          <div class="nu-field">
+            <label class="nu-label" for="current-password">Contraseña actual</label>
+            <input class="nu-control" id="current-password" name="currentPassword" type="password" autocomplete="current-password" required aria-describedby="current-password-error">
+            <span id="current-password-error" class="nu-field-error" aria-live="polite"></span>
+          </div>
+          <div class="nu-field">
+            <label class="nu-label" for="new-password">Nueva contraseña</label>
+            <input class="nu-control" id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required aria-describedby="password-rules new-password-error">
+            <span id="password-rules" class="nu-help">Usa entre 8 y 128 caracteres, con mayúscula, minúscula, número y símbolo, sin espacios.</span>
+            <span id="new-password-error" class="nu-field-error" aria-live="polite"></span>
+          </div>
+          <div class="nu-field">
+            <label class="nu-label" for="confirm-password">Repite la nueva contraseña</label>
+            <input class="nu-control" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="confirm-password-error">
+            <span id="confirm-password-error" class="nu-field-error" aria-live="polite"></span>
+          </div>
+          <label class="password-visibility"><input id="show-passwords" type="checkbox"> Mostrar contraseñas</label>
+          <div class="nu-form-actions">
+            <a class="nu-secondary-btn" href="../perfil/perfil.html">Cancelar</a>
+            <button id="password-submit" class="nu-primary-btn" type="submit">Guardar contraseña</button>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+    <div class="cb-footer-actions"><a class="cb-back-home-btn" href="../dashboard/dashboard.html">Volver al inicio</a></div>
+  </main>
 </body>
 </html>

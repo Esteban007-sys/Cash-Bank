@@ -1,6 +1,18 @@
 import { API_URL } from '../config/config.js';
+import { hashPassword, isPasswordHash } from '../security/password-hash.js';
 
 const USERS_ENDPOINT = `${API_URL}/users`;
+
+function prepareUserPayload(userData) {
+  if (!userData || typeof userData !== 'object') return userData;
+  if (typeof userData.password === 'string' && userData.password.length > 0 && !isPasswordHash(userData.password)) {
+    return {
+      ...userData,
+      password: hashPassword(userData.password),
+    };
+  }
+  return userData;
+}
 
 async function handleResponse(response) {
   if (!response.ok) {
@@ -37,18 +49,20 @@ export async function getUserByDocument(document) {
 }
 
 export async function createUser(userData) {
+  const payload = prepareUserPayload(userData);
   const response = await fetch(USERS_ENDPOINT, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(userData),
+    body: JSON.stringify(payload),
   });
 
   return handleResponse(response);
 }
 
 export async function updateUser(id, userData) {
+  const payload = prepareUserPayload(userData);
   const response = await fetch(
     `${USERS_ENDPOINT}/${encodeURIComponent(id)}`,
     {
@@ -56,7 +70,7 @@ export async function updateUser(id, userData) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(userData),
+      body: JSON.stringify(payload),
     }
   );
 
@@ -71,10 +85,13 @@ export async function updatePassword(userId, nuevaContrasena) {
     throw new Error('La nueva contraseña no puede estar vacía');
   }
 
+  // Esta función recibe la clave escrita por el usuario, incluso si parece un hash.
+  const hashedPassword = hashPassword(nuevaContrasena);
+
   const respuesta = await fetch(`${USERS_ENDPOINT}/${encodeURIComponent(userId)}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password: nuevaContrasena }),
+    body: JSON.stringify({ password: hashedPassword }),
   });
   return handleResponse(respuesta);
 }
