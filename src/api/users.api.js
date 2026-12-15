@@ -85,9 +85,8 @@ export async function updatePassword(userId, nuevaContrasena) {
     throw new Error('La nueva contraseña no puede estar vacía');
   }
 
-  const hashedPassword = isPasswordHash(nuevaContrasena)
-    ? nuevaContrasena
-    : hashPassword(nuevaContrasena);
+  // Esta función recibe la clave escrita por el usuario, incluso si parece un hash.
+  const hashedPassword = hashPassword(nuevaContrasena);
 
   const respuesta = await fetch(`${USERS_ENDPOINT}/${encodeURIComponent(userId)}`, {
     method: 'PATCH',
