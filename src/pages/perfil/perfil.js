@@ -1,5 +1,11 @@
+import { getUserById } from "../../api/users.api.js";
+import { requireAuth } from "../../auth/guards.js";
 import { getCurrentUserId } from "../../auth/session.js";
-import { getUserById, updateUser } from "../../api/users.api.js";
+import {
+  hasProfileChanges,
+  updateUserProfile,
+  validateProfileUpdate,
+} from "../../services/profile.service.js";
 
 const subtitleEl = document.querySelector("#profile-subtitle");
 const alertEl = document.querySelector("#profile-alert");
@@ -40,13 +46,23 @@ const editableInputs = {
 };
 
 let loadedUser = null;
+let isBusy = false;
 
-function setFormBusy(isBusy) {
+function setFormBusy(busy, submitLabel = null) {
+  isBusy = busy;
   for (const input of Object.values(editableInputs)) {
-    if (input) input.disabled = isBusy;
+    if (input) input.disabled = busy;
   }
-  if (reloadBtnEl) reloadBtnEl.disabled = isBusy;
-  if (saveBtnEl) saveBtnEl.disabled = isBusy;
+  if (reloadBtnEl) reloadBtnEl.disabled = busy;
+  if (saveBtnEl) {
+    saveBtnEl.disabled = busy;
+    if (submitLabel !== null) {
+      saveBtnEl.textContent = submitLabel;
+    } else if (!busy) {
+      saveBtnEl.textContent = "Guardar cambios";
+    }
+  }
+  formEl?.setAttribute("aria-busy", String(busy));
 }
 
 function showAlert(message, type = "error") {
@@ -62,6 +78,57 @@ function clearAlert() {
   alertEl.hidden = true;
 }
 
+async function showModalFeedback(icon, title, text) {
+  if (window.Swal && typeof window.Swal.fire === "function") {
+    await window.Swal.fire({
+      icon,
+      title,
+      text,
+      confirmButtonText: "Entendido",
+      confirmButtonColor: "#0038a8",
+    });
+    return;
+  }
+  window.alert(`${title}\n${text}`);
+}
+
+async function confirmProfileSave() {
+  if (window.Swal && typeof window.Swal.fire === "function") {
+    const result = await window.Swal.fire({
+      icon: "question",
+      title: "¿Guardar cambios del perfil?",
+      text: "Se actualizarán tus datos personales registrados en Cash Bank.",
+      showCancelButton: true,
+      confirmButtonText: "Sí, guardar cambios",
+      cancelButtonText: "Cancelar",
+      confirmButtonColor: "#0038a8",
+      cancelButtonColor: "#64748b",
+      focusCancel: true,
+      reverseButtons: true,
+    });
+    return Boolean(result.isConfirmed);
+  }
+  return window.confirm("¿Confirmas que deseas guardar los cambios en tu perfil?");
+}
+
+async function confirmProfileReset() {
+  if (window.Swal && typeof window.Swal.fire === "function") {
+    const result = await window.Swal.fire({
+      icon: "warning",
+      title: "¿Descartar cambios sin guardar?",
+      text: "Se restaurarán los últimos datos guardados de tu perfil.",
+      showCancelButton: true,
+      confirmButtonText: "Sí, restablecer",
+      cancelButtonText: "Seguir editando",
+      confirmButtonColor: "#0038a8",
+      cancelButtonColor: "#64748b",
+      reverseButtons: true,
+    });
+    return Boolean(result.isConfirmed);
+  }
+  return window.confirm("¿Deseas descartar los cambios sin guardar?");
+}
+
 function resetDocumentNotice() {
   if (docErrorEl) docErrorEl.textContent = "No editable desde el perfil.";
 }
@@ -71,14 +138,31 @@ function clearFieldErrors() {
     const errorEl = document.querySelector(`#error-${field}`);
     if (errorEl) errorEl.textContent = "";
     input?.classList.remove("is-invalid");
+    input?.setAttribute("aria-invalid", "false");
   }
   resetDocumentNotice();
 }
 
 function setFieldError(field, message) {
+  if (field === "document" || field === "documentType") {
+    if (docErrorEl) docErrorEl.textContent = message;
+    return;
+  }
   const errorEl = document.querySelector(`#error-${field}`);
   if (errorEl) errorEl.textContent = message;
   editableInputs[field]?.classList.add("is-invalid");
+  editableInputs[field]?.setAttribute("aria-invalid", "true");
+}
+
+function applyFieldErrors(errors = {}) {
+  let firstInvalidInput = null;
+  for (const [field, message] of Object.entries(errors)) {
+    setFieldError(field, message);
+    if (!firstInvalidInput && editableInputs[field]) {
+      firstInvalidInput = editableInputs[field];
+    }
+  }
+  firstInvalidInput?.focus();
 }
 
 function getInitials(name) {
@@ -122,15 +206,7 @@ function getFormSnapshot() {
 }
 
 function hasUnsavedChanges() {
-  if (!loadedUser) return false;
-  const current = getFormSnapshot();
-  return (
-    current.fullName !== String(loadedUser.fullName || loadedUser.name || "").trim() ||
-    current.email !== String(loadedUser.email || "").trim() ||
-    current.phone !== String(loadedUser.phone || loadedUser.telefono || "").trim() ||
-    current.city !== String(loadedUser.city || loadedUser.ciudad || "").trim() ||
-    current.address !== String(loadedUser.address || loadedUser.direccion || "").trim()
-  );
+  return hasProfileChanges(loadedUser, getFormSnapshot());
 }
 
 function syncDirtyState() {
@@ -203,37 +279,6 @@ function bindProfileAvatarNavigation() {
   });
 }
 
-function validateProfileForm({ fullName, email, phone, city, address }) {
-  const errors = {};
-
-  if (!fullName || fullName.trim().length < 3) {
-    errors.fullName = "Ingresa tu nombre completo (mínimo 3 caracteres).";
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email || !emailRegex.test(email.trim())) {
-    errors.email = "Ingresa un correo electrónico válido.";
-  }
-
-  const cleanPhone = String(phone || "").replace(/[\s()-]/g, "");
-  if (!/^\d{7,15}$/.test(cleanPhone)) {
-    errors.phone = "Ingresa un teléfono válido (7 a 15 dígitos).";
-  }
-
-  if (city && city.trim().length < 2) {
-    errors.city = "Ingresa una ciudad válida.";
-  }
-
-  if (address && address.trim().length < 4) {
-    errors.address = "Ingresa una dirección más detallada.";
-  }
-
-  return {
-    valid: Object.keys(errors).length === 0,
-    errors,
-  };
-}
-
 async function loadCurrentUserProfile() {
   clearAlert();
   clearFieldErrors();
@@ -260,7 +305,9 @@ async function loadCurrentUserProfile() {
     if (subtitleEl) {
       subtitleEl.textContent = "No fue posible cargar tus datos personales.";
     }
-    showAlert(error.message || "Error al consultar el perfil del usuario.", "error");
+    const message = error.message || "Error al consultar el perfil del usuario.";
+    showAlert(message, "error");
+    await showModalFeedback("error", "Error al cargar perfil", message);
   } finally {
     setFormBusy(false);
   }
@@ -299,12 +346,20 @@ for (const [field, input] of Object.entries(editableInputs)) {
     const errorEl = document.querySelector(`#error-${field}`);
     if (errorEl) errorEl.textContent = "";
     input.classList.remove("is-invalid");
+    input.setAttribute("aria-invalid", "false");
+    clearAlert();
     syncDirtyState();
   });
 }
 
-reloadBtnEl?.addEventListener("click", () => {
-  if (!loadedUser) return;
+reloadBtnEl?.addEventListener("click", async () => {
+  if (isBusy || !loadedUser) return;
+
+  if (hasUnsavedChanges()) {
+    const confirmed = await confirmProfileReset();
+    if (!confirmed) return;
+  }
+
   clearAlert();
   clearFieldErrors();
   populateUserView(loadedUser);
@@ -313,58 +368,83 @@ reloadBtnEl?.addEventListener("click", () => {
 
 formEl?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (isBusy || !requireAuth()) return;
+
   clearAlert();
   clearFieldErrors();
 
   if (!loadedUser) {
-    showAlert("No hay un perfil cargado para actualizar.", "error");
+    const message = "No hay un perfil cargado para actualizar.";
+    showAlert(message, "error");
+    await showModalFeedback("error", "Perfil no disponible", message);
     return;
   }
 
   const payload = getFormSnapshot();
-  const validation = validateProfileForm(payload);
 
+  // Detecta manipulación manual de campos readonly desde el DOM para que el servicio los bloquee.
+  const displayedDocument = documentInputEl?.value.trim();
+  if (displayedDocument !== undefined && displayedDocument !== extractDocumentValue(loadedUser)) {
+    payload.document = displayedDocument;
+  }
+  const displayedDocType = docTypeInputEl?.value.trim();
+  if (displayedDocType !== undefined && displayedDocType !== extractDocumentType(loadedUser)) {
+    payload.documentType = displayedDocType;
+  }
+
+  const validation = validateProfileUpdate(payload);
   if (!validation.valid) {
-    for (const [field, msg] of Object.entries(validation.errors)) {
-      setFieldError(field, msg);
-    }
-    showAlert("Revisa los campos marcados antes de guardar.", "error");
+    applyFieldErrors(validation.errors);
+    const message = "Revisa los campos marcados antes de guardar.";
+    showAlert(message, "error");
+    await showModalFeedback("warning", "Datos por corregir", message);
     return;
   }
 
-  setFormBusy(true);
+  if (
+    !hasProfileChanges(loadedUser, payload) &&
+    payload.document === undefined &&
+    payload.documentType === undefined
+  ) {
+    const message = "No hay cambios nuevos para guardar en tu perfil.";
+    showAlert(message, "success");
+    await showModalFeedback("info", "Sin cambios pendientes", message);
+    return;
+  }
+
+  const confirmed = await confirmProfileSave();
+  if (!confirmed || !requireAuth()) return;
+
+  setFormBusy(true, "Guardando...");
 
   try {
-    const originalDocument = extractDocumentValue(loadedUser);
-    const originalDocType = extractDocumentType(loadedUser);
-
-    const updatedUser = await updateUser(loadedUser.id, {
-      ...loadedUser,
-      ...payload,
-      ...(loadedUser.name !== undefined ? { name: payload.fullName } : {}),
-      ...(loadedUser.ciudad !== undefined ? { ciudad: payload.city } : {}),
-      ...(loadedUser.direccion !== undefined ? { direccion: payload.address } : {}),
-      ...(loadedUser.document !== undefined ? { document: originalDocument } : {}),
-      ...(loadedUser.documentNumber !== undefined
-        ? { documentNumber: originalDocument }
-        : {}),
-      ...(loadedUser.documentType !== undefined
-        ? { documentType: originalDocType }
-        : {}),
-    });
-
+    const updatedUser = await updateUserProfile(loadedUser.id, payload);
     loadedUser = updatedUser;
     populateUserView(updatedUser);
-    showAlert("Tus datos personales se actualizaron correctamente.", "success");
+
+    const successMessage = "Tus datos personales se actualizaron correctamente.";
+    showAlert(successMessage, "success");
+    await showModalFeedback("success", "Perfil actualizado", successMessage);
   } catch (error) {
-    showAlert(
-      error.message || "No fue posible guardar los cambios del perfil.",
-      "error"
-    );
+    if (error.code === "DOCUMENT_IMMUTABLE") {
+      lockReadonlyFields();
+    }
+    if (error.fields) {
+      applyFieldErrors(error.fields);
+    }
+
+    const errorMessage =
+      error.fields || error.code
+        ? error.message
+        : "No fue posible guardar los cambios del perfil. Comprueba tu conexión e inténtalo de nuevo.";
+    showAlert(errorMessage, "error");
+    await showModalFeedback("error", "No pudimos actualizar tu perfil", errorMessage);
   } finally {
     setFormBusy(false);
   }
 });
 
 bindProfileAvatarNavigation();
-loadCurrentUserProfile();
+if (requireAuth()) {
+  loadCurrentUserProfile();
+}

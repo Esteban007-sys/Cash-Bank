@@ -150,3 +150,190 @@ export function validateWithdrawalOperation({ account, userId, rawAmount }) {
 
   return validateSufficientBalance(account.balance, rawAmount);
 }
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * Valida que un valor obligatorio no sea nulo, indefinido ni vacío tras limpiar espacios.
+ * Función reutilizable de SCRUM-57 para perfil y registro.
+ * @param {unknown} rawValue
+ * @param {string} [fieldLabel='Este campo']
+ * @returns {{ valid: boolean, value?: string, message?: string }}
+ */
+export function validateRequired(rawValue, fieldLabel = 'Este campo') {
+  if (rawValue === null || rawValue === undefined) {
+    return { valid: false, message: `${fieldLabel} es obligatorio.` };
+  }
+
+  const normalized = typeof rawValue === 'string' ? rawValue.trim() : String(rawValue).trim();
+  if (normalized.length === 0) {
+    return { valid: false, message: `${fieldLabel} es obligatorio.` };
+  }
+
+  return { valid: true, value: normalized };
+}
+
+/**
+ * Valida el formato de un correo electrónico y lo devuelve normalizado en minúsculas.
+ * @param {unknown} rawValue
+ * @returns {{ valid: boolean, value?: string, message?: string }}
+ */
+export function validateEmail(rawValue) {
+  const requiredCheck = validateRequired(rawValue, 'El correo electrónico');
+  if (!requiredCheck.valid) {
+    return requiredCheck;
+  }
+
+  const normalized = requiredCheck.value.toLowerCase();
+  const [localPart = '', domainPart = ''] = normalized.split('@');
+
+  if (
+    normalized.length > 254 ||
+    !EMAIL_PATTERN.test(normalized) ||
+    normalized.includes('..') ||
+    localPart.startsWith('.') ||
+    localPart.endsWith('.') ||
+    domainPart.startsWith('-') ||
+    domainPart.endsWith('-')
+  ) {
+    return { valid: false, message: 'Ingresa un correo electrónico válido.' };
+  }
+
+  return { valid: true, value: normalized };
+}
+
+/**
+ * Valida un número de teléfono celular/fijo (7 a 15 dígitos tras limpiar espacios, guiones y paréntesis).
+ * @param {unknown} rawValue
+ * @returns {{ valid: boolean, value?: string, message?: string }}
+ */
+export function validatePhone(rawValue) {
+  const requiredCheck = validateRequired(rawValue, 'El teléfono');
+  if (!requiredCheck.valid) {
+    return requiredCheck;
+  }
+
+  const cleanPhone = requiredCheck.value.replace(/[\s()-]/g, '');
+  if (!/^\d{7,15}$/.test(cleanPhone)) {
+    return { valid: false, message: 'Ingresa un teléfono válido (7 a 15 dígitos).' };
+  }
+
+  return { valid: true, value: cleanPhone };
+}
+
+/**
+ * Valida la fortaleza de una contraseña según la política de seguridad de Cash Bank:
+ * entre 8 y 128 caracteres, con mayúscula, minúscula, número y símbolo, sin espacios.
+ * @param {unknown} rawValue
+ * @returns {{ valid: boolean, message?: string }}
+ */
+export function validatePassword(rawValue) {
+  if (
+    typeof rawValue !== 'string' ||
+    rawValue.length < 8 ||
+    rawValue.length > 128 ||
+    !/[A-Z]/.test(rawValue) ||
+    !/[a-z]/.test(rawValue) ||
+    !/\d/.test(rawValue) ||
+    !/[^\p{L}\p{N}\s]/u.test(rawValue) ||
+    /\s/.test(rawValue)
+  ) {
+    return {
+      valid: false,
+      message:
+        'Usa entre 8 y 128 caracteres con mayúscula, minúscula, número y símbolo, sin espacios.',
+    };
+  }
+
+  return { valid: true };
+}
+
+function parseCalendarDate(input) {
+  if (Object.prototype.toString.call(input) === '[object Date]') {
+    if (Number.isNaN(input.getTime())) return null;
+    return {
+      year: input.getFullYear(),
+      month: input.getMonth() + 1,
+      day: input.getDate(),
+    };
+  }
+
+  if (typeof input !== 'string') return null;
+  const trimmed = input.trim();
+  const match = ISO_DATE_PATTERN.exec(trimmed);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+
+  if (year < 1900 || month < 1 || month > 12 || day < 1 || day > 31) {
+    return null;
+  }
+
+  // Comprueba que la fecha exista realmente en el calendario (ej. rechaza 2026-02-30 o 2023-02-29).
+  const candidate = new Date(year, month - 1, day);
+  if (
+    candidate.getFullYear() !== year ||
+    candidate.getMonth() !== month - 1 ||
+    candidate.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return { year, month, day };
+}
+
+/**
+ * Calcula la edad exacta por año, mes y día, rechaza fechas futuras e inválidas
+ * y verifica que la persona tenga al menos 18 años cumplidos (SCRUM-57 / BANK-29).
+ * @param {string | Date | null | undefined} birthDateInput - Fecha en formato YYYY-MM-DD o instancia Date.
+ * @param {Date} [referenceDate=new Date()]
+ * @returns {{ valid: boolean, age?: number, isMinor?: boolean, message?: string }}
+ */
+export function validateAge18(birthDateInput, referenceDate = new Date()) {
+  if (
+    birthDateInput === null ||
+    birthDateInput === undefined ||
+    (typeof birthDateInput === 'string' && birthDateInput.trim() === '')
+  ) {
+    return { valid: false, message: 'Ingresa tu fecha de nacimiento.' };
+  }
+
+  const birth = parseCalendarDate(birthDateInput);
+  if (!birth) {
+    return { valid: false, message: 'Ingresa una fecha de nacimiento válida.' };
+  }
+
+  const ref = parseCalendarDate(referenceDate);
+  if (!ref) {
+    return { valid: false, message: 'La fecha de referencia no es válida.' };
+  }
+
+  const isFutureDate =
+    birth.year > ref.year ||
+    (birth.year === ref.year && birth.month > ref.month) ||
+    (birth.year === ref.year && birth.month === ref.month && birth.day > ref.day);
+
+  if (isFutureDate) {
+    return { valid: false, message: 'La fecha de nacimiento no puede ser futura.' };
+  }
+
+  let age = ref.year - birth.year;
+  if (ref.month < birth.month || (ref.month === birth.month && ref.day < birth.day)) {
+    age -= 1;
+  }
+
+  if (age < 18) {
+    return {
+      valid: false,
+      age,
+      isMinor: true,
+      message:
+        'Debes ser mayor de 18 años para registrarte. Si eres menor de edad, acude a la oficina más cercana de Cash Bank.',
+    };
+  }
+
+  return { valid: true, age, isMinor: false };
+}

@@ -177,9 +177,11 @@ body.nu-body {
   border: 1px solid var(--cb-border);
   background: var(--cb-surface);
   color: var(--cb-text);
+  font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .nu-secondary-btn:hover {
@@ -470,6 +472,12 @@ body.nu-body {
 
 .nu-primary-btn:hover {
   background-color: var(--cb-blue-hover);
+}
+
+.nu-primary-btn:disabled,
+.nu-ghost-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .cb-footer-actions {
