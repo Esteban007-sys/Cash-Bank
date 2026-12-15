@@ -2,7 +2,10 @@
 // Las peticiones fetch se implementarán en los módulos API.
 
 import { createAccount, generateUniqueAccountNumber } from '../../api/accounts.api.js';
+import { requireAuth } from '../../auth/guards.js';
 import { getCurrentUserId } from '../../auth/session.js';
+
+const hasSession = requireAuth();
 
 const formulario = document.getElementById('formulario-apertura');
 const campoTipo = document.getElementById('tipo-cuenta');
@@ -10,7 +13,8 @@ const botonAbrir = document.getElementById('boton-abrir');
 const estadoApertura = document.getElementById('estado-apertura');
 const enlaceCuenta = document.getElementById('ver-cuenta');
 
-formulario.addEventListener('submit', async (evento) => {
+if (hasSession) {
+  formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   if (botonAbrir.disabled || !formulario.reportValidity()) return;
 
@@ -60,4 +64,5 @@ formulario.addEventListener('submit', async (evento) => {
   } finally {
     botonAbrir.disabled = false;
   }
-});
+  });
+}

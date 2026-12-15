@@ -2,6 +2,7 @@
 import { getAccountById } from '../../api/accounts.api.js';
 import { getTransactionsByAccount } from '../../api/transactions.api.js';
 import { getCurrentUserId } from '../../auth/session.js';
+import { requireAuth } from '../../auth/guards.js';
 
 const ACCOUNTS_LIST_URL = '../cuentas/cuentas.html';
 
@@ -12,6 +13,10 @@ const accountTitle = document.querySelector('#account-title');
 const accountSubtitle = document.querySelector('#account-subtitle');
 const accountBalance = document.querySelector('#account-balance');
 const balanceVisibilityToggle = document.querySelector('#balance-visibility-toggle');
+const transferButton = document.querySelector('#account-transfer-button');
+const transferTypeDialog = document.querySelector('#transfer-type-dialog');
+const transferOwnLink = document.querySelector('#transfer-own-link');
+const transferThirdPartyLink = document.querySelector('#transfer-third-party-link');
 const accountHeroStatus = document.querySelector('#account-hero-status');
 const accountFullNumber = document.querySelector('#account-full-number');
 const accountHeroType = document.querySelector('#account-hero-type');
@@ -141,6 +146,18 @@ balanceVisibilityToggle.addEventListener('click', () => {
   updateBalanceVisibility();
 });
 
+transferButton.addEventListener('click', () => {
+  transferTypeDialog.showModal();
+});
+
+document.querySelector('#close-transfer-dialog').addEventListener('click', () => {
+  transferTypeDialog.close();
+});
+
+transferTypeDialog.addEventListener('click', (event) => {
+  if (event.target === transferTypeDialog) transferTypeDialog.close();
+});
+
 function formatDate(rawDate) {
   if (!rawDate) {
     return 'No disponible';
@@ -179,7 +196,7 @@ function getAccountStatusInfo(status) {
   }
   if (status === 'blocked') {
     return {
-      label: 'Bloqueada',
+      label: 'Congelada',
       badgeClass: 'status-badge-muted',
       dotClass: 'bg-slate-400',
       heroDotClass: 'bg-slate-300',
@@ -307,8 +324,12 @@ function renderAccountDetail(account) {
   const typeLabel = getAccountTypeLabel(account.type);
   const accountNumber = account.accountNumber || 'No disponible';
   const statusInfo = getAccountStatusInfo(account.status);
+  const sourceAccountQuery = `?sourceAccountId=${encodeURIComponent(account.id)}`;
 
-  document.title = `${typeLabel} | Neo Nu`;
+  transferOwnLink.href = `../transferencia-propia/transferencia-propia.html${sourceAccountQuery}`;
+  transferThirdPartyLink.href = `../transferencia-terceros/transferencia-terceros.html${sourceAccountQuery}`;
+
+  document.title = `${typeLabel} | Cash Bank`;
   accountTitle.textContent = typeLabel;
   accountSubtitle.textContent = `Consulta el saldo disponible, los datos principales y los movimientos de tu ${typeLabel.toLowerCase()}.`;
 
@@ -513,4 +534,6 @@ async function loadAccountDetail() {
   }
 }
 
-loadAccountDetail();
+if (requireAuth()) {
+  loadAccountDetail();
+}

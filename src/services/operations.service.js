@@ -6,11 +6,7 @@ import {
 import { createTransaction } from "../api/transactions.api.js";
 import { validateAccountActiveForOperation } from "../utils/validators.js";
 
-/**
- * Verifica que la cuenta exista y no esté bloqueada antes de registrar una operación.
- * @param {Object} operationData - Debe incluir accountId, type, amount y description.
- * @returns {Promise<{ ok: boolean, message?: string, transaction?: Object }>}
- */
+/** Verifica que una cuenta exista y esté activa antes de registrar una operación. */
 export async function executeAccountOperation(operationData) {
   const account = await getAccountById(operationData.accountId);
   const validation = validateAccountActiveForOperation(account);
@@ -23,100 +19,58 @@ export async function executeAccountOperation(operationData) {
   return { ok: true, transaction };
 }
 
-/**
- * Ejecuta una transferencia desde una cuenta propia activa hacia una cuenta de tercero activa.
- * Valida saldo, actualiza ambos saldos, registra dos movimientos y genera comprobante.
- * @param {Object} params
- * @param {string|number} params.userId
- * @param {string|number} params.sourceAccountId
- * @param {string} params.targetAccountNumber
- * @param {number} params.amount
- * @param {string} [params.description]
- * @returns {Promise<{ ok: boolean, message?: string, receipt?: Object }>}
- */
-export async function transferToThirdPartyAccount({
+async function transferBetweenAccounts({
   userId,
   sourceAccountId,
-  targetAccountNumber,
+  targetAccount,
   amount,
-  description = "",
+  description,
+  ownAccounts,
 }) {
-  if (userId === undefined || userId === null || String(userId).trim() === "") {
-    return { ok: false, message: "No se identificó el usuario activo." };
-  }
-
-  if (!sourceAccountId) {
-    return { ok: false, message: "Debes seleccionar una cuenta de origen." };
-  }
-
-  const cleanTargetNumber =
-    typeof targetAccountNumber === "string" ? targetAccountNumber.trim() : "";
-  if (!cleanTargetNumber) {
-    return {
-      ok: false,
-      message: "Debes ingresar el número de cuenta de destino.",
-    };
-  }
-
-  const numericAmount = Number(amount);
-  if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-    return {
-      ok: false,
-      message: "El monto a transferir debe ser un número mayor que cero.",
-    };
-  }
-
-  const [sourceAccount, targetAccount] = await Promise.all([
-    getAccountById(sourceAccountId),
-    getAccountByNumber(cleanTargetNumber),
-  ]);
+  const sourceAccount = await getAccountById(sourceAccountId);
 
   if (String(sourceAccount?.userId) !== String(userId)) {
-    return {
-      ok: false,
-      message: "La cuenta de origen no pertenece a tu usuario.",
-    };
+    return { ok: false, message: "La cuenta de origen no pertenece a tu usuario." };
   }
 
   const sourceValidation = validateAccountActiveForOperation(sourceAccount);
   if (!sourceValidation.valid) {
-    return {
-      ok: false,
-      message: `Cuenta de origen: ${sourceValidation.message}`,
-    };
+    return { ok: false, message: `Cuenta de origen: ${sourceValidation.message}` };
   }
 
   if (!targetAccount) {
-    return {
-      ok: false,
-      message: "No se encontró una cuenta de destino con ese número.",
-    };
+    return { ok: false, message: "No se encontró la cuenta de destino." };
   }
 
   if (String(sourceAccount.id) === String(targetAccount.id)) {
     return {
       ok: false,
-      message:
-        "Para transferir a tu misma cuenta usa transferencia entre cuentas propias.",
+      message: ownAccounts
+        ? "La cuenta de origen y la cuenta de destino deben ser distintas."
+        : "Para transferir a tu misma cuenta usa transferencia entre cuentas propias.",
     };
+  }
+
+  if (ownAccounts && String(targetAccount.userId) !== String(userId)) {
+    return { ok: false, message: "La cuenta de destino no pertenece a tu usuario." };
   }
 
   const targetValidation = validateAccountActiveForOperation(targetAccount);
   if (!targetValidation.valid) {
-    return {
-      ok: false,
-      message: `Cuenta de destino: ${targetValidation.message}`,
-    };
+    return { ok: false, message: `Cuenta de destino: ${targetValidation.message}` };
+  }
+
+  const numericAmount = Number(amount);
+  if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+    return { ok: false, message: "El monto a transferir debe ser un número mayor que cero." };
   }
 
   const currentSourceBalance = Number(sourceAccount.balance) || 0;
   const currentTargetBalance = Number(targetAccount.balance) || 0;
-
   if (numericAmount > currentSourceBalance) {
     return {
       ok: false,
-      message:
-        "Saldo insuficiente en la cuenta de origen para realizar la transferencia.",
+      message: "Saldo insuficiente en la cuenta de origen para realizar la transferencia.",
     };
   }
 
@@ -124,16 +78,17 @@ export async function transferToThirdPartyAccount({
   const newTargetBalance = currentTargetBalance + numericAmount;
   const operationDate = new Date().toISOString();
   const cleanDescription =
-    typeof description === "string" && description.trim().length > 0
+    typeof description === "string" && description.trim()
       ? description.trim()
-      : "Transferencia a tercero";
+      : ownAccounts
+        ? "Transferencia entre cuentas propias"
+        : "Transferencia a tercero";
 
   await updateAccountBalance(sourceAccount.id, newSourceBalance);
   await updateAccountBalance(targetAccount.id, newTargetBalance);
 
   const sourceLabel = sourceAccount.accountNumber || `Cuenta #${sourceAccount.id}`;
   const targetLabel = targetAccount.accountNumber || `Cuenta #${targetAccount.id}`;
-
   const [debitTransaction, creditTransaction] = await Promise.all([
     createTransaction({
       accountId: sourceAccount.id,
@@ -153,23 +108,94 @@ export async function transferToThirdPartyAccount({
     }),
   ]);
 
-  const receipt = {
-    reference: `TRX-${Date.now()}`,
-    date: operationDate,
-    amount: numericAmount,
-    description: cleanDescription,
-    sourceAccount: {
-      id: sourceAccount.id,
-      label: sourceLabel,
-      newBalance: newSourceBalance,
+  return {
+    ok: true,
+    receipt: {
+      reference: `TRX-${Date.now()}`,
+      date: operationDate,
+      amount: numericAmount,
+      description: cleanDescription,
+      sourceAccount: {
+        id: sourceAccount.id,
+        label: sourceLabel,
+        newBalance: newSourceBalance,
+      },
+      targetAccount: {
+        id: targetAccount.id,
+        label: targetLabel,
+        newBalance: newTargetBalance,
+        ...(!ownAccounts && {
+          holderName: targetAccount.holderName || targetAccount.ownerName || "Tercero",
+        }),
+      },
+      transactions: [debitTransaction, creditTransaction],
     },
-    targetAccount: {
-      id: targetAccount.id,
-      label: targetLabel,
-      holderName: targetAccount.holderName || targetAccount.ownerName || "Tercero",
-    },
-    transactions: [debitTransaction, creditTransaction],
   };
+}
 
-  return { ok: true, receipt };
+/** Transfiere dinero entre dos cuentas del usuario activo. */
+export async function transferBetweenOwnAccounts({
+  userId,
+  sourceAccountId,
+  targetAccountId,
+  amount,
+  description = "",
+}) {
+  if (userId === undefined || userId === null || String(userId).trim() === "") {
+    return { ok: false, message: "No se identificó el usuario activo." };
+  }
+  if (!sourceAccountId || !targetAccountId) {
+    return {
+      ok: false,
+      message: "Debes seleccionar una cuenta de origen y una cuenta de destino.",
+    };
+  }
+  if (String(sourceAccountId) === String(targetAccountId)) {
+    return {
+      ok: false,
+      message: "La cuenta de origen y la cuenta de destino deben ser distintas.",
+    };
+  }
+
+  const targetAccount = await getAccountById(targetAccountId);
+  return transferBetweenAccounts({
+    userId,
+    sourceAccountId,
+    targetAccount,
+    amount,
+    description,
+    ownAccounts: true,
+  });
+}
+
+/** Transfiere dinero a una cuenta buscada por su número bancario. */
+export async function transferToThirdPartyAccount({
+  userId,
+  sourceAccountId,
+  targetAccountNumber,
+  amount,
+  description = "",
+}) {
+  if (userId === undefined || userId === null || String(userId).trim() === "") {
+    return { ok: false, message: "No se identificó el usuario activo." };
+  }
+  if (!sourceAccountId) {
+    return { ok: false, message: "Debes seleccionar una cuenta de origen." };
+  }
+
+  const cleanTargetNumber =
+    typeof targetAccountNumber === "string" ? targetAccountNumber.trim() : "";
+  if (!cleanTargetNumber) {
+    return { ok: false, message: "Debes ingresar el número de cuenta de destino." };
+  }
+
+  const targetAccount = await getAccountByNumber(cleanTargetNumber);
+  return transferBetweenAccounts({
+    userId,
+    sourceAccountId,
+    targetAccount,
+    amount,
+    description,
+    ownAccounts: false,
+  });
 }

@@ -4,22 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F5F6F8">
-  <title>Dashboard | Neo Nu</title>
+  <title>Dashboard | Cash Bank</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../styles/output.css">
   <link rel="stylesheet" href="./dashboard.css">
+  <script defer src="../../../node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
   <script type="module" src="./dashboard.js"></script>
 </head>
 <body class="app-body">
   <div class="app-shell">
     <aside class="app-sidebar">
-      <a class="brand-link" href="./dashboard.html" aria-label="Neo Nu, inicio">
+      <a class="brand-link" href="./dashboard.html" aria-label="Cash Bank, inicio">
         <span class="brand-mark">
-          <img class="brand-logo" src="../../assets/images/logo-neo-nu.jpeg" alt="Logo Neo Nu">
+          <img class="brand-logo" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
         </span>
-        Neo Nu
+        Cash Bank
       </a>
 
       <p class="sidebar-label">Menú principal</p>
@@ -38,17 +39,20 @@
       <div class="sidebar-help">
         <p class="sidebar-help-title">¿Necesitas ayuda?</p>
         <p class="sidebar-help-text">Estamos aquí para ayudarte con tus cuentas.</p>
-        <a class="sidebar-help-link" href="mailto:soporte@neonu.com">Contactar soporte <span class="ml-1" aria-hidden="true">→</span></a>
+        <a class="sidebar-help-link" href="mailto:soporte@cashbank.com">Contactar soporte <span class="ml-1" aria-hidden="true">→</span></a>
       </div>
+      <button type="button" class="sidebar-logout-btn" data-logout>
+        <span aria-hidden="true">⎋</span> Cerrar sesión
+      </button>
     </aside>
 
     <div class="app-content">
       <header class="app-header">
         <a class="brand-link-mobile" href="./dashboard.html">
           <span class="brand-mark-mobile">
-            <img class="brand-logo-mobile" src="../../assets/images/logo-neo-nu.jpeg" alt="Logo Neo Nu">
+            <img class="brand-logo-mobile" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
           </span>
-          Neo Nu
+          Cash Bank
         </a>
         <p class="app-breadcrumb">Portal de clientes <span class="app-breadcrumb-sep">/</span> Inicio</p>
         <div class="user-chip">
@@ -57,6 +61,7 @@
             <span class="block text-xs text-slate-400">Banca personal</span>
           </span>
           <span class="user-avatar" aria-label="Usuario">U</span>
+          <button type="button" class="header-logout-btn" data-logout aria-label="Cerrar sesión">Salir</button>
         </div>
       </header>
 

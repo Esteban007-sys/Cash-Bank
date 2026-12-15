@@ -68,11 +68,12 @@
 @layer components {
   /* --- Shell de aplicación y navegación --- */
   .app-body {
-    @apply min-h-screen bg-bdb-grisFondo font-sans text-bdb-negro antialiased;
+    @apply min-h-dvh bg-bdb-grisFondo font-sans text-bdb-negro antialiased;
+    overflow-x: clip;
   }
 
   .app-shell {
-    @apply min-h-screen lg:flex;
+    @apply min-h-dvh lg:flex;
   }
 
   .app-content {
@@ -80,7 +81,9 @@
   }
 
   .app-sidebar {
-    @apply hidden w-64 shrink-0 bg-bdb-azul text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col;
+    @apply hidden w-64 shrink-0 bg-bdb-azul text-white lg:sticky lg:top-0 lg:flex lg:flex-col lg:overflow-y-auto;
+    height: 100vh;
+    height: 100dvh;
     padding: 1.75rem 0 1.5rem 1.25rem;
   }
 
@@ -88,22 +91,25 @@
     @apply mr-5 flex items-center gap-3 text-xl font-extrabold tracking-tight text-white;
   }
 
+  .app-header .brand-link {
+    color: var(--color-bdb-azul);
+  }
+
   .brand-mark {
-    @apply grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl;
+    @apply grid h-[50px] w-[50px] shrink-0 place-items-center overflow-hidden rounded-full;
   }
 
   .brand-logo {
     @apply h-full w-full object-cover;
-    mix-blend-mode: lighten;
   }
 
   .brand-link-mobile {
-    @apply flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-bdb-azul lg:hidden;
+    @apply flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-extrabold tracking-tight text-bdb-azul lg:hidden;
   }
 
   .brand-mark-mobile {
-    @apply grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl;
-    background-color: #0139a8;
+    @apply grid h-[38px] w-[38px] shrink-0 place-items-center overflow-hidden rounded-full;
+    background-color: #0238a4;
   }
 
   .brand-logo-mobile {
@@ -174,8 +180,23 @@
     @apply mt-3 inline-flex text-xs font-bold text-white transition hover:text-bdb-amarillo;
   }
 
+  .sidebar-logout-btn {
+    @apply mr-5 mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold text-white transition;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .sidebar-logout-btn:hover {
+    background-color: rgba(255, 90, 0, 0.92);
+    border-color: rgba(255, 90, 0, 1);
+  }
+
+  .header-logout-btn {
+    @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700;
+  }
+
   .app-header {
-    @apply flex h-[72px] items-center justify-between border-b border-slate-100 bg-white px-5 sm:px-8 lg:px-10;
+    @apply flex min-h-[72px] items-center justify-between gap-3 border-b border-slate-100 bg-white px-4 sm:px-8 lg:px-10;
   }
 
   .app-breadcrumb {
@@ -199,22 +220,21 @@
   }
 
   .mobile-nav {
-    @apply fixed inset-x-0 bottom-0 z-[999] w-full border-t border-white/15 bg-bdb-azul px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,44,118,0.2)] lg:hidden;
+    @apply fixed inset-x-0 bottom-0 z-50 w-full border-t border-white/15 bg-bdb-azul px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,44,118,0.2)] lg:hidden;
     left: 0;
     right: 0;
-    transform: translateZ(0);
   }
 
   .mobile-nav-list {
-    @apply mx-auto flex max-w-md items-center justify-around gap-2;
+    @apply mx-auto flex max-w-md items-center justify-around gap-1.5;
   }
 
   .mobile-nav-link {
-    @apply flex min-w-18 flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-[11px] font-semibold text-blue-200 transition hover:bg-white/10 hover:text-white;
+    @apply flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl px-2 py-1.5 text-[11px] font-semibold text-blue-200 transition hover:bg-white/10 hover:text-white;
   }
 
   .mobile-nav-link-active {
-    @apply flex min-w-18 flex-col items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-[11px] font-bold text-white;
+    @apply flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl bg-white/15 px-2 py-1.5 text-[11px] font-bold text-white;
   }
 
   /* --- Encabezados de página y secciones --- */

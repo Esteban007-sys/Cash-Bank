@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F5F6F8">
-  <title>Mis cuentas | Neo Nu</title>
+  <title>Mis cuentas | Cash Bank</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,11 +16,11 @@
 <body class="app-body">
   <div class="app-shell">
     <aside class="app-sidebar">
-      <a class="brand-link" href="../dashboard/dashboard.html" aria-label="Neo Nu, inicio">
+      <a class="brand-link" href="../dashboard/dashboard.html" aria-label="Cash Bank, inicio">
         <span class="brand-mark">
-          <img class="brand-logo" src="../../assets/images/logo-neo-nu.jpeg" alt="Logo Neo Nu">
+          <img class="brand-logo" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
         </span>
-        Neo Nu
+        Cash Bank
       </a>
 
       <p class="sidebar-label">Menú principal</p>
@@ -39,17 +39,20 @@
       <div class="sidebar-help">
         <p class="sidebar-help-title">¿Necesitas ayuda?</p>
         <p class="sidebar-help-text">Estamos aquí para ayudarte con tus cuentas.</p>
-        <a class="sidebar-help-link" href="mailto:soporte@neonu.com">Contactar soporte <span class="ml-1" aria-hidden="true">→</span></a>
+        <a class="sidebar-help-link" href="mailto:soporte@cashbank.com">Contactar soporte <span class="ml-1" aria-hidden="true">→</span></a>
       </div>
+      <button type="button" class="sidebar-logout-btn" data-logout>
+        <span aria-hidden="true">⎋</span> Cerrar sesión
+      </button>
     </aside>
 
     <div class="app-content">
       <header class="app-header">
         <a class="brand-link-mobile" href="../dashboard/dashboard.html">
           <span class="brand-mark-mobile">
-            <img class="brand-logo-mobile" src="../../assets/images/logo-neo-nu.jpeg" alt="Logo Neo Nu">
+            <img class="brand-logo-mobile" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
           </span>
-          Neo Nu
+          Cash Bank
         </a>
         <p class="app-breadcrumb">Portal de clientes <span class="app-breadcrumb-sep">/</span> Mis cuentas</p>
         <div class="user-chip">
@@ -58,6 +61,7 @@
             <span class="block text-xs text-slate-400">Banca personal</span>
           </span>
           <span class="user-avatar" aria-label="Usuario">U</span>
+          <button type="button" class="header-logout-btn" data-logout aria-label="Cerrar sesión">Salir</button>
         </div>
       </header>
 
@@ -144,7 +148,7 @@
                 </article>
                 <a class="more-product-tile more-product-link" href="../abrir-cuenta/abrir-cuenta.html">
                   <span>Abrir una cuenta</span>
-                  <span class="more-product-brand" aria-hidden="true">Neo Nu</span>
+                  <span class="more-product-brand" aria-hidden="true">Cash Bank</span>
                 </a>
               </div>
             </section>
@@ -153,6 +157,36 @@
       </main>
     </div>
   </div>
+
+  <dialog id="transfer-type-dialog" class="transfer-dialog" aria-label="Selecciona el tipo de transferencia">
+    <div class="transfer-dialog-header">
+      <button id="close-transfer-dialog" class="transfer-dialog-close" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <div class="transfer-dialog-options">
+      <a id="transfer-own-link" class="transfer-dialog-option" href="../transferencia-propia/transferencia-propia.html">
+        <svg class="transfer-dialog-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h15l-3-3m4 13H5l3 3M5 7l-3 3 3 3m14-2 3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Transferir entre cuentas propias</span>
+        <svg class="transfer-dialog-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+      <a id="transfer-third-party-link" class="transfer-dialog-option" href="../transferencia-terceros/transferencia-terceros.html">
+        <svg class="transfer-dialog-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v18m5-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Transferir a terceros</span>
+        <svg class="transfer-dialog-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </dialog>
 
   <nav class="mobile-nav" aria-label="Navegación móvil">
     <div class="mobile-nav-list">

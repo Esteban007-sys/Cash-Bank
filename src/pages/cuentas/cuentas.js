@@ -9,7 +9,7 @@ import { ACCOUNT_STATUS, isAccountBlocked } from "../../utils/validators.js";
  * @param {string} [customMessage]
  */
 export function notifyBlockedOperation(
-  customMessage = "La cuenta está bloqueada y no admite operaciones."
+  customMessage = "La cuenta está congelada y no admite operaciones."
 ) {
   if (!window.Swal || typeof window.Swal.fire !== 'function') {
     window.alert(customMessage);
@@ -18,7 +18,7 @@ export function notifyBlockedOperation(
 
   window.Swal.fire({
     icon: "warning",
-    title: "Cuenta bloqueada",
+    title: "Cuenta congelada",
     text: customMessage,
     confirmButtonText: "Entendido",
   });
@@ -42,13 +42,15 @@ export async function toggleAccountStatusWithAlert(accountId) {
     ? ACCOUNT_STATUS.ACTIVE
     : ACCOUNT_STATUS.BLOCKED;
 
-  const actionLabel = currentlyBlocked ? "desbloquear" : "bloquear";
+  const actionLabel = currentlyBlocked ? "descongelar" : "congelar";
+  const nextStatusLabel =
+    nextStatus === ACCOUNT_STATUS.ACTIVE ? "Activa" : "Congelada";
   let confirmation;
   if (window.Swal && typeof window.Swal.fire === 'function') {
     confirmation = await window.Swal.fire({
       icon: "question",
       title: `¿${actionLabel[0].toUpperCase()}${actionLabel.slice(1)} cuenta?`,
-      text: `Cuenta #${currentAccount.accountNumber ?? accountId} pasará a estado "${nextStatus}".`,
+      text: `Cuenta #${currentAccount.accountNumber ?? accountId} pasará a estado "${nextStatusLabel}".`,
       showCancelButton: true,
       confirmButtonText: `Sí, ${actionLabel}`,
       cancelButtonText: "Cancelar",
@@ -60,12 +62,14 @@ export async function toggleAccountStatusWithAlert(accountId) {
   if (!confirmation.isConfirmed) return null;
 
   const updatedAccount = await updateAccountStatus(accountId, nextStatus);
+  const updatedStatusLabel =
+    updatedAccount.status === ACCOUNT_STATUS.ACTIVE ? "Activa" : "Congelada";
 
   if (window.Swal && typeof window.Swal.fire === 'function') {
     await window.Swal.fire({
       icon: "success",
       title: "Estado actualizado",
-      text: `La cuenta ahora está en estado "${updatedAccount.status}".`,
+      text: `La cuenta ahora está en estado "${updatedStatusLabel}".`,
       confirmButtonText: "Aceptar",
     });
   }
@@ -73,6 +77,7 @@ export async function toggleAccountStatusWithAlert(accountId) {
   return updatedAccount;
 }
 import { getAccountsByUser } from '../../api/accounts.api.js';
+import { requireAuth } from '../../auth/guards.js';
 import { getCurrentUserId } from '../../auth/session.js';
 
 const accountsList = document.querySelector('#accounts-list');
@@ -83,6 +88,9 @@ const serviceNameInput = document.querySelector('#service-name');
 const serviceReferenceInput = document.querySelector('#service-reference');
 const serviceAmountInput = document.querySelector('#service-amount');
 const simulatedBills = document.querySelector('#simulated-bills');
+const transferTypeDialog = document.querySelector('#transfer-type-dialog');
+const transferOwnLink = document.querySelector('#transfer-own-link');
+const transferThirdPartyLink = document.querySelector('#transfer-third-party-link');
 let balancesVisible = true;
 
 const currencyFormatter = new Intl.NumberFormat('es-CO', {
@@ -128,7 +136,7 @@ function createAccountCard(account) {
   const badge = createElement(
     'span',
     `account-status ${isActive ? 'account-status-active' : 'account-status-muted'}`,
-    isActive ? 'Activa' : account.status === 'blocked' ? 'Bloqueada' : account.status || 'Sin estado'
+    isActive ? 'Activa' : account.status === 'blocked' ? 'Congelada' : account.status || 'Sin estado'
   );
   top.append(titleGroup, badge);
 
@@ -143,13 +151,18 @@ function createAccountCard(account) {
   balance.append(balanceLabel, balanceAmount);
 
   const actions = createElement('div', 'account-card-actions');
-  // TODO: Vincular este botón al HTML de transferencia cuando el equipo defina la ruta.
   const transferButton = createElement('button', 'account-transfer-button');
   transferButton.type = 'button';
   transferButton.setAttribute('aria-label', 'Transferir');
   const transferIcon = createElement('span', 'account-transfer-icon', '$');
   transferIcon.setAttribute('aria-hidden', 'true');
   transferButton.append(transferIcon, createElement('span', '', 'Transferir'));
+  transferButton.addEventListener('click', () => {
+    const sourceAccountQuery = `?sourceAccountId=${encodeURIComponent(account.id)}`;
+    transferOwnLink.href = `../transferencia-propia/transferencia-propia.html${sourceAccountQuery}`;
+    transferThirdPartyLink.href = `../transferencia-terceros/transferencia-terceros.html${sourceAccountQuery}`;
+    transferTypeDialog.showModal();
+  });
 
   const detailLink = createElement('a', 'account-detail-link', 'Ver detalle');
   detailLink.href = `../detalle-cuenta/detalle-cuenta.html?id=${encodeURIComponent(account.id)}`;
@@ -177,6 +190,14 @@ function createAccountCard(account) {
   return card;
 }
 
+document.querySelector('#close-transfer-dialog').addEventListener('click', () => {
+  transferTypeDialog.close();
+});
+
+transferTypeDialog.addEventListener('click', (event) => {
+  if (event.target === transferTypeDialog) transferTypeDialog.close();
+});
+
 function updateBalanceVisibility() {
   document.querySelectorAll('[data-account-balance]').forEach((balance) => {
     balance.textContent = balancesVisible ? balance.dataset.visibleBalance : '••••••';
@@ -197,7 +218,7 @@ toggleBalancesButton.addEventListener('click', () => {
 });
 
 function getBillsStorageKey() {
-  return `neonu-simulated-bills-${getCurrentUserId()}`;
+  return `cashbank-simulated-bills-${getCurrentUserId()}`;
 }
 
 function getSimulatedBills() {
@@ -338,5 +359,7 @@ async function loadAccounts() {
   }
 }
 
-renderSimulatedBills();
-loadAccounts();
+if (requireAuth()) {
+  renderSimulatedBills();
+  loadAccounts();
+}
