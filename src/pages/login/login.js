@@ -1,6 +1,7 @@
 import { getUserByDocument } from '../../api/users.api.js';
 import { INACTIVITY_REASON_VALUE, redirectIfAuthenticated } from '../../auth/guards.js';
 import { saveSession } from '../../auth/session.js';
+import { comparePasswordHash } from '../../security/password-hash.js';
 
 const alreadyAuthenticated = redirectIfAuthenticated();
 
@@ -56,7 +57,8 @@ loginForm.addEventListener('submit', async (event) => {
 
   try {
     const user = await getUserByDocument(documentNumber);
-    if (!user || user.password !== password) {
+    const isPasswordValid = user ? comparePasswordHash(password, user.password) : false;
+    if (!user || !isPasswordValid) {
       await showLoginAlert(
         'error',
         'No pudimos iniciar sesión',

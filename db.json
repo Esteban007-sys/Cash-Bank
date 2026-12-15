@@ -7,7 +7,7 @@
       "birthDate": "1995-04-12",
       "email": "andres@example.com",
       "phone": "3000000001",
-      "password": "Demo1234!",
+      "password": "cbh1$2000$4eec9145bd47ef97ab794dd399b0a702$7f033ea8b3c7ebc123673a702660afcb7da5b91bdfd12b232b02e431f2ca332b",
       "status": "active",
       "fullName": "Andrés Torres",
       "city": "belen",
@@ -20,7 +20,7 @@
       "birthDate": "1998-08-23",
       "email": "laura@example.com",
       "phone": "3000000002",
-      "password": "Demo1234!",
+      "password": "cbh1$2000$1643f6b92c62d29ece3640ff3309c1c8$35dc9e30652e1c9271414d6d39a0140b2c0d0587dde571afbedd5f9049613a0c",
       "status": "active"
     },
     {
@@ -30,7 +30,7 @@
       "birthDate": "1992-02-15",
       "email": "wilmer@example.com",
       "phone": "3000000003",
-      "password": "Demo1234!",
+      "password": "cbh1$2000$6ad4cea3c27fba8ef4782994b7c4854f$431af825338ce474f86656f77bfdc393665ce24999c3ef91caad316ff132f89e",
       "status": "active"
     },
     {
@@ -40,7 +40,7 @@
       "birthDate": "2010-06-10",
       "email": "menor@example.com",
       "phone": "3000000004",
-      "password": "Demo1234!",
+      "password": "cbh1$2000$5ba246a9b2cce89c511d072c6306fe4d$3cc9447a951606376f85ac424eadd33a55ccd59583b64c7007a1488688ac4e2d",
       "status": "active"
     }
   ],
