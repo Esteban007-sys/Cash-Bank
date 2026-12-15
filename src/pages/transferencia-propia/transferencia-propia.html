@@ -12,13 +12,14 @@
   <link rel="stylesheet" href="./transferencia-propia.css">
   <script defer src="../../../node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
   <script type="module" src="./transferencia-propia.js"></script>
+  <script type="module" src="../perfil/avatar-nav.js"></script>
 </head>
 <body class="nu-body">
   <header class="nu-topbar">
     <div class="nu-topbar-inner">
-      <a href="../dashboard/dashboard.html" class="nu-brand" aria-label="Ir al inicio de Neo Nu">
+      <a href="../dashboard/dashboard.html" class="nu-brand" aria-label="Ir al inicio de Cash Bank">
         <span class="nu-brand-mark" aria-hidden="true">◈</span>
-        <span class="nu-brand-name">Neo Nu</span>
+        <span class="nu-brand-name">Cash Bank</span>
       </a>
 
       <div class="nu-user-chip">
@@ -26,7 +27,12 @@
           <span class="nu-user-title">Mi espacio</span>
           <span class="nu-user-sub">Banca personal</span>
         </div>
-        <span class="nu-avatar" aria-hidden="true">U</span>
+        <a
+          href="../perfil/perfil.html"
+          class="nu-avatar user-avatar"
+          aria-label="Ir a mi perfil"
+          title="Ir a mi perfil"
+        >U</a>
       </div>
     </div>
   </header>
