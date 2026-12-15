@@ -2,7 +2,6 @@
 // Las peticiones fetch se implementarán en los módulos API.
 
 import { getCurrentUserId } from "../../auth/session.js";
-import { requireAuth } from "../../auth/guards.js";
 import { getAccountsByUserId } from "../../api/accounts.api.js";
 import { transferBetweenOwnAccounts } from "../../services/operations.service.js";
 import { formatCurrency } from "../../utils/formatters.js";
@@ -27,7 +26,6 @@ const receiptSourceBalanceEl = document.querySelector("#receipt-source-balance")
 const receiptTargetBalanceEl = document.querySelector("#receipt-target-balance");
 
 let currentUserId = null;
-const requestedSourceAccountId = new URLSearchParams(window.location.search).get("sourceAccountId");
 
 function formatAccountOption(account) {
   const numberOrId = account.accountNumber || `Cuenta #${account.id}`;
@@ -55,9 +53,6 @@ function populateAccountSelects(accounts) {
   }
 
   if (previousSource) sourceSelectEl.value = previousSource;
-  else if (accounts.some((account) => String(account.id) === requestedSourceAccountId)) {
-    sourceSelectEl.value = requestedSourceAccountId;
-  }
   if (previousTarget) targetSelectEl.value = previousTarget;
 }
 
@@ -139,6 +134,4 @@ formEl?.addEventListener("submit", async (event) => {
   }
 });
 
-if (requireAuth()) {
-  loadAccounts();
-}
+loadAccounts();
