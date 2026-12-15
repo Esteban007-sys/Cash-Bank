@@ -25,6 +25,12 @@ async function handleResponse(response) {
   return response.json();
 }
 
+export async function getUsers() {
+  const response = await fetch(USERS_ENDPOINT);
+  const users = await handleResponse(response);
+  return Array.isArray(users) ? users : [];
+}
+
 export async function getUserById(userId) {
   const response = await fetch(
     `${USERS_ENDPOINT}/${encodeURIComponent(userId)}`
