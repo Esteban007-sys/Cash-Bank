@@ -1,1 +1,11 @@
-/* Estilos exclusivos de esta página. */
+.public-field { display: grid; gap: .4rem; align-content: start; min-width: 0; font-size: .875rem; font-weight: 700; }
+.public-field input { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: .75rem; padding: .8rem; color: #152238; background: #fff; font: inherit; font-weight: 400; }
+.public-field input:focus { outline: 3px solid #dbeafe; border-color: #0040a8; }
+.public-field input[aria-invalid="true"] { border-color: #dc2626; }
+.public-field select { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: .75rem; padding: .8rem; background: #fff; font: inherit; font-weight: 400; }
+.public-field select:focus { outline: 3px solid #dbeafe; border-color: #0040a8; }
+.public-field select[aria-invalid="true"] { border-color: #dc2626; }
+.field-error { min-height: 1rem; color: #b91c1c; font-size: .75rem; font-weight: 500; }
+.public-alert { margin-top: 1.25rem; padding: 1rem; border: 1px solid #fecaca; border-radius: .75rem; background: #fef2f2; color: #991b1b; font-size: .875rem; }
+fieldset:disabled button { opacity: .6; cursor: wait; }
+.registration-intro { background-image: radial-gradient(circle at top right, #ffffff22, transparent 65%); }

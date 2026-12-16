@@ -1,7 +1,7 @@
 // Lógica de esta página. Importar las peticiones desde ../../api/.
 // Las peticiones fetch se implementarán en los módulos API.
 
-import { createAccount, generateUniqueAccountNumber } from '../../api/accounts.api.js';
+import { createAccount, generateUniqueAccountNumber, getAccountsByUserId, MAX_ACCOUNTS_PER_TYPE } from '../../api/accounts.api.js';
 import { requireAuth } from '../../auth/guards.js';
 import { getCurrentUserId } from '../../auth/session.js';
 
@@ -12,8 +12,28 @@ const campoTipo = document.getElementById('tipo-cuenta');
 const botonAbrir = document.getElementById('boton-abrir');
 const estadoApertura = document.getElementById('estado-apertura');
 const enlaceCuenta = document.getElementById('ver-cuenta');
+const resumenLimites = document.getElementById('resumen-limites');
+
+async function refreshLimits() {
+  const accounts = await getAccountsByUserId(getCurrentUserId());
+  if (!Array.isArray(accounts)) throw new Error('No se pudieron consultar tus cuentas.');
+  const counts = {};
+  for (const type of ['savings', 'checking']) {
+    counts[type] = accounts.filter((account) => account.type === type).length;
+    const option = campoTipo.querySelector(`option[value="${type}"]`);
+    option.disabled = counts[type] >= MAX_ACCOUNTS_PER_TYPE;
+    option.textContent = `${type === 'savings' ? 'Cuenta de ahorros' : 'Cuenta corriente'} (${counts[type]}/${MAX_ACCOUNTS_PER_TYPE})`;
+    if (option.disabled && campoTipo.value === type) campoTipo.value = '';
+  }
+  resumenLimites.textContent = `Ahorros: ${counts.savings}/${MAX_ACCOUNTS_PER_TYPE} · Corrientes: ${counts.checking}/${MAX_ACCOUNTS_PER_TYPE}`;
+  return counts.savings >= MAX_ACCOUNTS_PER_TYPE && counts.checking >= MAX_ACCOUNTS_PER_TYPE;
+}
 
 if (hasSession) {
+  botonAbrir.disabled = true;
+  refreshLimits().then((full) => { botonAbrir.disabled = full; }).catch(() => {
+    resumenLimites.textContent = 'No se pudieron consultar los límites. Recarga la página para reintentar.';
+  });
   formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   if (botonAbrir.disabled || !formulario.reportValidity()) return;
@@ -43,6 +63,7 @@ if (hasSession) {
       };
 
       try {
+        if (!requireAuth() || getCurrentUserId() !== userId) throw new Error('Tu sesión cambió. Vuelve a iniciar sesión.');
         const cuenta = await createAccount(datosCuenta);
         if (!cuenta || cuenta.id == null) {
           throw new Error('El servidor no confirmó la cuenta. Revisa Mis cuentas antes de reintentar.');
@@ -62,7 +83,8 @@ if (hasSession) {
       ? 'No se pudo conectar con la API. Comprueba que el servidor esté encendido.'
       : error.message;
   } finally {
-    botonAbrir.disabled = false;
+    try { botonAbrir.disabled = await refreshLimits(); }
+    catch { botonAbrir.disabled = false; resumenLimites.textContent = 'El límite se comprobará al intentar abrir la cuenta.'; }
   }
   });
 }

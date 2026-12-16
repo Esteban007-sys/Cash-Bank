@@ -23,8 +23,12 @@ async function setup() {
     fetch: async (url, options = {}) => {
       const method = options.method || 'GET';
       requests.push({ url, method, body: options.body });
-      if (method === 'PATCH' && failPatch) return { ok: false, status: 500 };
-      if (method === 'PATCH') user = { ...user, ...JSON.parse(options.body) };
+      if (method === 'POST' && failPatch) return { ok: false, status: 500, json: async () => ({ message: 'Error HTTP 500' }) };
+      if (method === 'POST') {
+        const { newPassword } = JSON.parse(options.body);
+        const hashing = modules.get(path.resolve('src/security/password-hash.js')).namespace;
+        user = { ...user, password: hashing.hashPassword(newPassword) };
+      }
       const result = { ...user };
       if (method === 'GET') afterRead?.();
       return { ok: true, status: 200, json: async () => result };
@@ -73,10 +77,12 @@ test('hash compatible con SHA-256 y contraseñas demo migradas', async () => {
 test('cambia solo la contraseña del usuario de sesión y permite el nuevo login', async () => {
   const { service, requests, getUser, hashing } = await setup();
   await service.changeCurrentUserPassword(values);
-  const patch = requests.find((request) => request.method === 'PATCH');
-  assert.equal(patch.url, 'http://localhost:3000/users/1');
-  assert.deepEqual(Object.keys(JSON.parse(patch.body)), ['password']);
-  assert.ok(!patch.body.includes(values.newPassword));
+  const request = requests.find((item) => item.method === 'POST');
+  assert.equal(request.url, 'http://localhost:3000/auth/password/change');
+  const payload = JSON.parse(request.body);
+  assert.equal(payload.userId, '1');
+  assert.equal(payload.currentPassword, values.currentPassword);
+  assert.equal(payload.newPassword, values.newPassword);
   assert.ok(hashing.isPasswordHash(getUser().password));
   assert.ok(hashing.comparePasswordHash(values.newPassword, getUser().password));
   assert.equal(hashing.comparePasswordHash(values.currentPassword, getUser().password), false);
@@ -84,10 +90,10 @@ test('cambia solo la contraseña del usuario de sesión y permite el nuevo login
   assert.equal(getUser().email, 'prueba@example.com');
 });
 
-test('contraseña actual incorrecta no genera PATCH', async () => {
+test('contraseña actual incorrecta no solicita el cambio', async () => {
   const { service, requests } = await setup();
   await assert.rejects(service.changeCurrentUserPassword({ ...values, currentPassword: 'Incorrecta1!' }), /actual no es correcta/);
-  assert.equal(requests.filter((request) => request.method === 'PATCH').length, 0);
+  assert.equal(requests.filter((request) => request.method === 'POST').length, 0);
 });
 
 test('una nueva clave con formato de hash sigue tratándose como texto ingresado', async () => {
@@ -121,7 +127,7 @@ test('sesión ausente o cerrada durante la consulta impide guardar', async () =>
   const expired = await setup();
   expired.expireOnRead();
   await assert.rejects(expired.service.changeCurrentUserPassword(values), /sesión cambió/);
-  assert.equal(expired.requests.filter((request) => request.method === 'PATCH').length, 0);
+  assert.equal(expired.requests.filter((request) => request.method === 'POST').length, 0);
 });
 
 test('propaga el error de guardado sin cambiar la clave', async () => {
