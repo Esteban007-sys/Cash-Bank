@@ -15,6 +15,7 @@ async function createApp({ database = path.join(__dirname, 'db.json'), now = Dat
   const error = (res, status, message, fields) => res.status(status).json({ message, ...(fields ? { fields } : {}) });
   const findUser = (document) => router.db.get('users').find((user) => String(user.document) === String(document).trim()).value();
   const validDocument = (document) => typeof document === 'string' && /^\d{6,20}$/.test(document.trim());
+  app.get('/', (req, res) => res.redirect('/landingpage.html'));
   app.use(jsonServer.defaults({ logger: false }));
   app.use(jsonServer.bodyParser);
   app.use((req, res, next) => {
@@ -108,10 +109,15 @@ async function createApp({ database = path.join(__dirname, 'db.json'), now = Dat
   });
   // Ninguna respuesta del CRUD publica respuestas de seguridad ni sus hashes.
   app.use('/db', (req, res) => error(res, 403, 'No se permite consultar la base de datos completa.'));
+  // Sirve únicamente los archivos del frontend: nunca publicar db.json o la raíz del repositorio.
+  app.get('/landingpage.html', (req, res) => res.sendFile(path.join(__dirname, 'landingpage.html')));
+  app.get('/src/*', (req, res) => res.sendFile(req.params[0], { root: path.join(__dirname, 'src') }));
+  app.get('/styles/*', (req, res) => res.sendFile(req.params[0], { root: path.join(__dirname, 'styles') }));
+  app.get('/node_modules/sweetalert2/dist/sweetalert2.all.min.js', (req, res) => res.sendFile(path.join(__dirname, 'node_modules/sweetalert2/dist/sweetalert2.all.min.js')));
   router.render = (req, res) => res.jsonp(JSON.parse(JSON.stringify(res.locals.data, (key, value) => ['securityAnswer', 'securityAnswerHash'].includes(key) ? undefined : value)));
   app.use(router);
   return app;
 }
 
-if (require.main === module) createApp().then((app) => app.listen(3000, () => console.log('API Cash Bank: http://localhost:3000'))).catch((error) => { console.error(error); process.exitCode = 1; });
+if (require.main === module) createApp().then((app) => app.listen(3000, () => console.log('Cash Bank y API: http://localhost:3000/landingpage.html'))).catch((error) => { console.error(error); process.exitCode = 1; });
 module.exports = { createApp };

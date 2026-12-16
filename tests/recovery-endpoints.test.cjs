@@ -17,8 +17,44 @@ async function setup(t) {
   }
   const verify = (extra = {}) => request('/auth/recovery/verify', { document: '1000000001', securityQuestion: 'first-pet', securityAnswer: 'Luna', ...extra });
   const reset = (resetToken, extra = {}) => request('/auth/recovery/reset', { resetToken, newPassword: 'Recuperada2026!', confirmPassword: 'Recuperada2026!', ...extra });
-  return { db, request, verify, reset, advance: (ms) => { time += ms; } };
+  return { db, base, request, verify, reset, advance: (ms) => { time += ms; } };
 }
+
+test('el mismo servidor sirve landing, recuperación y recursos necesarios sin exponer db.json', async (t) => {
+  const { base } = await setup(t);
+  const home = await fetch(base);
+  assert.ok(home.url.endsWith('/landingpage.html'));
+  assert.equal(home.status, 200);
+  for (const path of ['/src/pages/recuperar-contrasena/recuperar-contrasena.html', '/src/pages/recuperar-contrasena/recuperar-contrasena.js', '/src/api/recovery.api.js', '/styles/output.css', '/node_modules/sweetalert2/dist/sweetalert2.all.min.js']) {
+    assert.equal((await fetch(base + path)).status, 200, path);
+  }
+  assert.equal((await fetch(base + '/db.json')).status, 404);
+});
+
+test('recuperación completa de Andrés y Laura mantiene las cuentas independientes', async (t) => {
+  const { db, request, reset } = await setup(t);
+  const { comparePasswordHash } = await import('../src/security/password-hash.js');
+  const users = [
+    { document: '1000000001', answer: 'Luna', password: 'AndresNueva2026!' },
+    { document: '1000000002', answer: 'Toby', password: 'LauraNueva2026!' },
+  ];
+  for (const user of users) {
+    const question = await request('/auth/recovery/question', { document: user.document });
+    assert.equal(question.status, 200);
+    const credentials = { document: user.document, securityQuestion: question.data.securityQuestion, securityAnswer: 'Respuesta incorrecta' };
+    assert.equal((await request('/auth/recovery/verify', credentials)).status, 400);
+    const permission = await request('/auth/recovery/verify', { ...credentials, securityAnswer: user.answer });
+    assert.equal(permission.status, 200);
+    assert.equal((await reset(permission.data.resetToken, { newPassword: user.password, confirmPassword: user.password })).status, 200);
+    const saved = db.users.find((item) => item.document === user.document);
+    assert.ok(comparePasswordHash(user.password, saved.password));
+    assert.equal(comparePasswordHash('Demo1234!', saved.password), false);
+  }
+  for (const user of users) {
+    const saved = db.users.find((item) => item.document === user.document);
+    assert.ok(comparePasswordHash(user.password, saved.password));
+  }
+});
 
 test('consulta la pregunta por cédula sin publicar respuestas ni hashes en el CRUD', async (t) => {
   const { request } = await setup(t);

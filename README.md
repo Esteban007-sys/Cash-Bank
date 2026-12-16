@@ -4,17 +4,22 @@ Requiere Node.js y npm. Desde la raíz del proyecto:
 
 ```bash
 npm install
-npm run server
+npm start
 ```
 
-`npm run server` inicia `server.cjs` en el puerto 3000: JSON Server con los
-endpoints de recuperación y validación de credenciales. Reinicia la API si la
-tenías abierta con el comando anterior; el CLI de JSON Server por sí solo no
-incluye estos endpoints. Sirve el frontend aparte con Live Server.
+Abre **http://localhost:3000/landingpage.html**. Este comando inicia el frontend y
+la API juntos, incluidos los endpoints de recuperación y validación de credenciales.
+Mantén esa terminal abierta mientras usas el banco. `npm run server` es equivalente.
+
+Live Server sigue siendo compatible, pero también necesitas iniciar `npm start`:
+abrir solo el HTML en el puerto 5500 no inicia la API del puerto 3000. Si la cédula
+no permite continuar y aparece un error de conexión, comprueba que el banco esté
+ejecutándose con este comando. El CLI de JSON Server por sí solo no incluye los
+endpoints de recuperación.
 
 ## Datos de ingreso al banco (usuarios de demostración)
 
-Abre `landingpage.html` con Live Server y selecciona **Iniciar sesión**. Ingresa
+Abre **http://localhost:3000/landingpage.html** y selecciona **Iniciar sesión**. Ingresa
 con la **cédula** y la **contraseña** de la siguiente tabla. Para recuperar el
 acceso, selecciona **Olvidé mi contraseña** y responde la pregunta asociada a esa cédula.
 
