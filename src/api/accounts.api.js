@@ -2,6 +2,7 @@ import { API_URL } from '../config/config.js';
 import { ACCOUNT_STATUS } from '../utils/validators.js';
 
 const ACCOUNTS_ENDPOINT = `${API_URL}/accounts`;
+export const MAX_ACCOUNTS_PER_TYPE = 3;
 
 async function parseResponse(response, errorMessage) {
   if (!response.ok) {
@@ -99,6 +100,15 @@ export async function getAccountByNumber(accountNumber) {
  */
 export async function createAccount(accountData) {
   try {
+    if (!accountData || !['savings', 'checking'].includes(accountData.type) ||
+        accountData.userId == null || !String(accountData.userId).trim()) {
+      throw new Error('Selecciona un usuario y un tipo de cuenta válido.');
+    }
+    const accounts = await getAccountsByUserId(accountData.userId);
+    if (!Array.isArray(accounts)) throw new Error('No se pudo verificar el límite de cuentas.');
+    if (accounts.filter((account) => account.type === accountData.type).length >= MAX_ACCOUNTS_PER_TYPE) {
+      throw Object.assign(new Error(`Solo puedes tener ${MAX_ACCOUNTS_PER_TYPE} cuentas ${accountData.type === 'savings' ? 'de ahorros' : 'corrientes'}. Las bloqueadas también cuentan.`), { code: 'ACCOUNT_LIMIT' });
+    }
     const response = await fetch(ACCOUNTS_ENDPOINT, {
       method: 'POST',
       headers: {

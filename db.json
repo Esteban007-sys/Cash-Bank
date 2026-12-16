@@ -11,7 +11,9 @@
       "status": "active",
       "fullName": "Andrés Torres",
       "city": "belen",
-      "address": "calle 11"
+      "address": "calle 11",
+      "securityQuestion": "first-pet",
+      "securityAnswerHash": "cbh1$2000$a2b4130d9aa854991829e2cf3f87b426$a734c193e692a3f5174fa26649e2c9a4fd9b7678f1b8af7992922ffff4fae026"
     },
     {
       "id": "2",
@@ -21,7 +23,9 @@
       "email": "laura@example.com",
       "phone": "3000000002",
       "password": "cbh1$2000$1643f6b92c62d29ece3640ff3309c1c8$35dc9e30652e1c9271414d6d39a0140b2c0d0587dde571afbedd5f9049613a0c",
-      "status": "active"
+      "status": "active",
+      "securityQuestion": "first-pet",
+      "securityAnswerHash": "cbh1$2000$cfb7ce1455d3a030fcea7bc80dea4a6e$1296b8a6ef60da98000f75421fe89bc5b2010419c9eff03b4dc7df59bdef1291"
     },
     {
       "id": "3",
@@ -31,7 +35,9 @@
       "email": "wilmer@example.com",
       "phone": "3000000003",
       "password": "cbh1$2000$6ad4cea3c27fba8ef4782994b7c4854f$431af825338ce474f86656f77bfdc393665ce24999c3ef91caad316ff132f89e",
-      "status": "active"
+      "status": "active",
+      "securityQuestion": "first-school",
+      "securityAnswerHash": "cbh1$2000$876756db87a167ffc1b8ba6e5f57165b$26051cb5a2700ad2329c8b8371f0bede17ee01560ba1e4b62455fce565534429"
     },
     {
       "id": "4",
@@ -41,7 +47,9 @@
       "email": "menor@example.com",
       "phone": "3000000004",
       "password": "cbh1$2000$5ba246a9b2cce89c511d072c6306fe4d$3cc9447a951606376f85ac424eadd33a55ccd59583b64c7007a1488688ac4e2d",
-      "status": "active"
+      "status": "active",
+      "securityQuestion": "childhood-friend",
+      "securityAnswerHash": "cbh1$2000$641c27322560d48d9eb6d2028c020e03$9a80a1ca4234f6212c0d8c9073b01bb36ca42575d25a25937de45b86a63ab330"
     }
   ],
   "accounts": [

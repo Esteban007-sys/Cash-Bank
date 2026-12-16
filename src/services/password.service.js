@@ -1,4 +1,5 @@
-import { getUserById, updatePassword } from '../api/users.api.js';
+import { getUserById } from '../api/users.api.js';
+import { changePassword } from '../api/recovery.api.js';
 import { getCurrentUserId } from '../auth/session.js';
 import { comparePasswordHash } from '../security/password-hash.js';
 
@@ -36,6 +37,6 @@ export async function changeCurrentUserPassword(values) {
     });
   }
   if (getCurrentUserId() !== userId) throw new Error('Tu sesión cambió. Inicia sesión nuevamente.');
-  // La API compartida aplica el hash con salt antes de enviar el PATCH.
-  await updatePassword(userId, values.newPassword);
+  // El servidor vuelve a verificar la clave actual y calcula el hash al guardar.
+  await changePassword(userId, values);
 }

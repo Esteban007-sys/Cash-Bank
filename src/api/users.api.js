@@ -16,8 +16,10 @@ function prepareUserPayload(userData) {
 
 async function handleResponse(response) {
   if (!response.ok) {
-    const error = new Error(`Error HTTP ${response.status}: no se pudo completar la solicitud de usuario`);
+    const details = typeof response.json === 'function' ? await response.json().catch(() => ({})) : {};
+    const error = new Error(`Error HTTP ${response.status}: ${details.message || 'no se pudo completar la solicitud de usuario'}`);
     error.status = response.status;
+    if (details.fields) error.fields = details.fields;
     throw error;
   }
 

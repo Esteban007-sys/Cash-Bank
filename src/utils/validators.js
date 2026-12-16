@@ -331,7 +331,7 @@ export function validateAge18(birthDateInput, referenceDate = new Date()) {
       age,
       isMinor: true,
       message:
-        'Debes ser mayor de 18 años para registrarte. Si eres menor de edad, acude a la oficina más cercana de Cash Bank.',
+        'Debes tener al menos 18 años cumplidos para registrarte. Si eres menor de edad, acude a la oficina más cercana de Cash Bank.',
     };
   }
 

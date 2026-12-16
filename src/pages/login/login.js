@@ -3,13 +3,21 @@ import { INACTIVITY_REASON_VALUE, redirectIfAuthenticated } from '../../auth/gua
 import { saveSession } from '../../auth/session.js';
 import { comparePasswordHash } from '../../security/password-hash.js';
 
-const alreadyAuthenticated = redirectIfAuthenticated();
+// Destinos cerrados: nunca redirigir a una URL arbitraria recibida por query string.
+const changingPassword = new URLSearchParams(window.location.search).get('action') === 'change-password';
+const destination = changingPassword ? '../cambiar-contrasena/cambiar-contrasena.html' : '../dashboard/dashboard.html';
+const alreadyAuthenticated = redirectIfAuthenticated(destination);
 
 const loginForm = document.querySelector('#login-form');
 const documentInput = document.querySelector('#login-document');
 const passwordInput = document.querySelector('#login-password');
 const passwordToggle = document.querySelector('#toggle-password');
 const submitButton = document.querySelector('#login-submit');
+if (changingPassword) {
+  document.querySelector('#login-heading').textContent = 'Verifica tu identidad';
+  document.querySelector('.login-intro').textContent = 'Ingresa tu documento y tu contraseña actual para cambiar tu clave segura.';
+  submitButton.textContent = 'Continuar al cambio de contraseña';
+}
 
 async function showLoginAlert(icon, title, text) {
   if (window.Swal && typeof window.Swal.fire === 'function') {
@@ -72,7 +80,7 @@ loginForm.addEventListener('submit', async (event) => {
     }
 
     saveSession(user.id);
-    window.location.replace('../dashboard/dashboard.html');
+    window.location.replace(destination);
   } catch (error) {
     console.error('Error al validar las credenciales:', error);
     await showLoginAlert(
