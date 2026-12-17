@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F6F8">
+  <title>Transferencia a terceros | Cash Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/output.css">
+  <link rel="stylesheet" href="./transferencia-terceros.css">
+  <script defer src="../../../node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
+  <script type="module" src="./transferencia-terceros.js"></script>
+  <script type="module" src="../perfil/avatar-nav.js"></script>
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <a class="brand-link" href="../dashboard/dashboard.html" aria-label="Cash Bank, inicio">
+        <span class="brand-mark">
+          <img class="brand-logo" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
+        </span>
+        Cash Bank
+      </a>
+
+      <p class="sidebar-label">Menú principal</p>
+      <nav class="sidebar-nav" aria-label="Navegación principal">
+        <a class="sidebar-link" href="../dashboard/dashboard.html">
+          <span aria-hidden="true">⌂</span> Inicio
+        </a>
+        <a class="sidebar-link" href="../cuentas/cuentas.html">
+          <span aria-hidden="true">▣</span> Mis Productos
+        </a>
+        <a class="sidebar-link" href="../historial/historial.html">
+          <span aria-hidden="true">↻</span> Movimientos
+        </a>
+      </nav>
+
+      <div class="sidebar-help">
+        <p class="sidebar-help-title">¿Necesitas ayuda?</p>
+        <p class="sidebar-help-text">Estamos aquí para ayudarte con tus cuentas.</p>
+        <a class="sidebar-help-link" href="mailto:soporte@cashbank.com">Contactar soporte <span class="ml-1" aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="sidebar-logout-btn" data-logout>
+        <span aria-hidden="true">⎋</span> Cerrar sesión
+      </button>
+    </aside>
+
+    <div class="app-content">
+      <header class="app-header">
+        <a class="brand-link-mobile" href="../dashboard/dashboard.html">
+          <span class="brand-mark-mobile">
+            <img class="brand-logo-mobile" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
+          </span>
+          Cash Bank
+        </a>
+        <p class="app-breadcrumb">
+          Portal de clientes
+          <span class="app-breadcrumb-sep">/</span>
+          <a class="transition hover:text-bdb-azul" href="../dashboard/dashboard.html">Inicio</a>
+          <span class="app-breadcrumb-sep">/</span>
+          <span class="text-bdb-negro">Transferencia a terceros</span>
+        </p>
+        <div class="user-chip">
+          <span class="hidden text-right sm:block">
+            <span class="block text-sm font-bold">Mi espacio</span>
+            <span class="block text-xs text-slate-400">Banca personal</span>
+          </span>
+          <span class="user-avatar" aria-label="Usuario">U</span>
+          <button type="button" class="header-logout-btn" data-logout aria-label="Cerrar sesión">Salir</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="page-header" aria-label="Encabezado de transferencia a terceros">
+          <div>
+            <p class="page-eyebrow">OPERACIONES BANCARIAS</p>
+            <h1 class="page-title">Transferencia a terceros</h1>
+            <p id="transfer-user-info" class="page-subtitle">Cargando tus cuentas...</p>
+          </div>
+          <a href="../transferencia-propia/transferencia-propia.html" class="btn-secondary self-start sm:self-auto">
+            Cuentas propias
+          </a>
+        </section>
+
+        <section class="nu-layout" aria-label="Transferencia a terceros y comprobante">
+          <form id="third-party-transfer-form" class="nu-card">
+            <div class="nu-card-head">
+              <span class="nu-card-kicker">ENVÍO A TERCEROS</span>
+              <h2 class="nu-card-title">Datos de envío</h2>
+            </div>
+
+            <div class="nu-field">
+              <label for="source-account" class="nu-label">Cuenta de origen</label>
+              <select id="source-account" name="sourceAccountId" class="nu-control" required>
+                <option value="">Selecciona cuenta de origen</option>
+              </select>
+            </div>
+
+            <div class="nu-field">
+              <label for="target-account-number" class="nu-label">Número de cuenta destino</label>
+              <input
+                id="target-account-number"
+                name="targetAccountNumber"
+                type="text"
+                inputmode="numeric"
+                placeholder="Ej. 10000000003"
+                class="nu-control"
+                required
+              >
+            </div>
+
+            <div class="nu-field">
+              <label for="transfer-amount" class="nu-label">Monto (COP)</label>
+              <input
+                id="transfer-amount"
+                name="amount"
+                type="number"
+                step="0.01"
+                min="0.01"
+                placeholder="0"
+                class="nu-control"
+                required
+              >
+            </div>
+
+            <div class="nu-field">
+              <label for="transfer-description" class="nu-label">Descripción (opcional)</label>
+              <input
+                id="transfer-description"
+                name="description"
+                type="text"
+                placeholder="Ej. Pago de factura"
+                class="nu-control"
+              >
+            </div>
+
+            <button type="submit" id="submit-transfer-btn" class="nu-primary-btn">
+              Enviar transferencia
+            </button>
+
+            <p id="transfer-feedback" class="nu-feedback" role="alert"></p>
+          </form>
+
+          <section id="receipt-section" class="nu-receipt-card" aria-label="Comprobante de transferencia" hidden>
+            <div class="nu-receipt-banner">
+              <span class="nu-receipt-badge">Comprobante generado</span>
+              <p class="nu-receipt-label">Monto enviado</p>
+              <p class="nu-receipt-amount"><span id="receipt-amount"></span></p>
+              <p class="nu-receipt-sub">Transferencia a tercero exitosa</p>
+            </div>
+
+            <dl class="nu-receipt-list">
+              <div class="nu-receipt-item">
+                <dt>Referencia</dt>
+                <dd><span id="receipt-ref"></span></dd>
+              </div>
+              <div class="nu-receipt-item">
+                <dt>Fecha</dt>
+                <dd><span id="receipt-date"></span></dd>
+              </div>
+              <div class="nu-receipt-item">
+                <dt>Cuenta origen</dt>
+                <dd><span id="receipt-source"></span></dd>
+              </div>
+              <div class="nu-receipt-item">
+                <dt>Cuenta destino</dt>
+                <dd><span id="receipt-target"></span></dd>
+              </div>
+              <div class="nu-receipt-item">
+                <dt>Descripción</dt>
+                <dd><span id="receipt-description"></span></dd>
+              </div>
+              <div class="nu-receipt-item">
+                <dt>Nuevo saldo origen</dt>
+                <dd><span id="receipt-source-balance"></span></dd>
+              </div>
+            </dl>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <div class="mobile-nav-list">
+      <a class="mobile-nav-link" href="../dashboard/dashboard.html"><span class="text-xl" aria-hidden="true">⌂</span>Inicio</a>
+      <a class="mobile-nav-link" href="../cuentas/cuentas.html"><span class="text-xl" aria-hidden="true">▣</span>Cuentas</a>
+      <a class="mobile-nav-link" href="../historial/historial.html"><span class="text-xl" aria-hidden="true">↻</span>Movimientos</a>
+    </div>
+  </nav>
+</body>
+</html>

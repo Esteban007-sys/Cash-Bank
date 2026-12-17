@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi perfil | Cash Bank</title>
+  <link rel="stylesheet" href="../../../styles/output.css">
+  <link rel="stylesheet" href="./perfil.css">
+  <script defer src="../../../node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
+  <script type="module" src="./perfil.js"></script>
+</head>
+<body class="nu-body">
+  <header class="nu-topbar">
+    <div class="nu-topbar-inner">
+      <a href="../dashboard/dashboard.html" class="nu-brand" aria-label="Ir al inicio de Cash Bank">
+        <span class="cb-brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="24" height="24" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.2" />
+            <path d="M20 9L30 27H10L20 9Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M20 9V27" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </span>
+        <span class="nu-brand-name">Cash Bank</span>
+      </a>
+
+      <div class="nu-user-chip">
+        <div class="nu-user-meta">
+          <span id="topbar-user-name" class="nu-user-title">Mi espacio</span>
+          <span id="topbar-user-role" class="nu-user-sub">Banca personal</span>
+        </div>
+        <a
+          href="./perfil.html"
+          id="topbar-user-avatar"
+          class="nu-avatar user-avatar"
+          aria-label="Ir a mi perfil"
+          title="Ir a mi perfil"
+        >U</a>
+        <button type="button" class="nu-secondary-btn" data-logout aria-label="Cerrar sesión">
+          Salir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="nu-main">
+    <section class="nu-hero">
+      <div class="nu-hero-copy">
+        <p class="nu-eyebrow">TU BANCA DIGITAL · PERFIL</p>
+        <h1 class="nu-title">Perfil y datos personales</h1>
+        <p id="profile-subtitle" class="nu-subtitle">Cargando tu información personal...</p>
+      </div>
+      <div class="nu-hero-actions">
+        <span id="profile-dirty-badge" class="nu-status-pill is-clean">Sin cambios</span>
+        <a href="../cambiar-contrasena/cambiar-contrasena.html" class="nu-secondary-btn">
+          Cambiar contraseña
+        </a>
+      </div>
+    </section>
+
+    <div id="profile-alert" class="nu-alert" role="alert" aria-live="polite" hidden></div>
+
+    <section class="nu-profile-grid" aria-label="Resumen y formulario de datos personales">
+      <aside class="nu-summary-card">
+        <div class="nu-summary-top">
+          <span class="nu-summary-badge">TITULAR VERIFICADO</span>
+          <span id="summary-status" class="nu-summary-status">ACTIVO</span>
+        </div>
+
+        <div id="summary-avatar" class="nu-summary-avatar" aria-hidden="true">U</div>
+        <h2 id="summary-name" class="nu-summary-name">Usuario Cash Bank</h2>
+        <p id="summary-email" class="nu-summary-email">correo@ejemplo.com</p>
+
+        <div class="nu-summary-meta-list">
+          <div class="nu-summary-meta-row">
+            <span>Teléfono</span>
+            <strong id="summary-phone">---</strong>
+          </div>
+          <div class="nu-summary-meta-row">
+            <span>Ciudad</span>
+            <strong id="summary-city">---</strong>
+          </div>
+          <div class="nu-summary-meta-row">
+            <span>Dirección</span>
+            <strong id="summary-address">---</strong>
+          </div>
+        </div>
+
+        <div class="nu-summary-doc-box">
+          <span class="nu-summary-doc-label">Documento de identidad</span>
+          <strong id="summary-document" class="nu-summary-doc-value">---</strong>
+          <small class="nu-summary-doc-note">Campo protegido · No editable</small>
+        </div>
+      </aside>
+
+      <form id="profile-form" class="nu-card" novalidate>
+        <div class="nu-card-head">
+          <span class="nu-card-kicker">DATOS DEL TITULAR</span>
+          <h2 class="nu-card-title">Información personal</h2>
+          <p class="nu-card-desc">Actualiza tus datos de contacto. El documento permanece bloqueado por seguridad.</p>
+        </div>
+
+        <div class="nu-form-grid">
+          <div class="nu-field">
+            <label for="profile-doc-type" class="nu-label">
+              Tipo de documento <span class="nu-lock-tag">Solo lectura</span>
+            </label>
+            <input
+              id="profile-doc-type"
+              name="documentType"
+              type="text"
+              class="nu-control nu-control-readonly"
+              readonly
+              aria-readonly="true"
+            >
+            <small class="nu-help">Tipo de identificación registrado.</small>
+          </div>
+
+          <div class="nu-field">
+            <label for="profile-document" class="nu-label">
+              Número de documento <span class="nu-lock-tag">Solo lectura</span>
+            </label>
+            <input
+              id="profile-document"
+              name="document"
+              type="text"
+              class="nu-control nu-control-readonly"
+              readonly
+              aria-readonly="true"
+            >
+            <small id="error-document" class="nu-field-error" aria-live="polite">
+              No editable desde el perfil.
+            </small>
+          </div>
+
+          <div class="nu-field nu-field-full">
+            <label for="profile-fullname" class="nu-label">Nombre completo</label>
+            <input
+              id="profile-fullname"
+              name="fullName"
+              type="text"
+              placeholder="Ej. Laura Vanesa Fracica"
+              class="nu-control"
+              required
+            >
+            <span id="error-fullName" class="nu-field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="nu-field">
+            <label for="profile-email" class="nu-label">Correo electrónico</label>
+            <input
+              id="profile-email"
+              name="email"
+              type="email"
+              placeholder="correo@ejemplo.com"
+              class="nu-control"
+              required
+            >
+            <span id="error-email" class="nu-field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="nu-field">
+            <label for="profile-phone" class="nu-label">Teléfono celular</label>
+            <input
+              id="profile-phone"
+              name="phone"
+              type="tel"
+              placeholder="Ej. 3001234567"
+              class="nu-control"
+              required
+            >
+            <span id="error-phone" class="nu-field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="nu-field">
+            <label for="profile-city" class="nu-label">Ciudad</label>
+            <input
+              id="profile-city"
+              name="city"
+              type="text"
+              placeholder="Ej. Medellín"
+              class="nu-control"
+            >
+            <span id="error-city" class="nu-field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="nu-field">
+            <label for="profile-address" class="nu-label">Dirección de residencia</label>
+            <input
+              id="profile-address"
+              name="address"
+              type="text"
+              placeholder="Ej. Calle 10 # 45-20"
+              class="nu-control"
+            >
+            <span id="error-address" class="nu-field-error" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="nu-form-actions">
+          <a href="../dashboard/dashboard.html" class="nu-ghost-btn">
+            Volver a inicio
+          </a>
+          <button type="button" id="reload-profile-btn" class="nu-ghost-btn">
+            Restablecer datos
+          </button>
+          <button type="submit" id="save-profile-btn" class="nu-primary-btn">
+            Guardar cambios
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

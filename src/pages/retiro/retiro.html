@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F6F8">
+  <title>Retiro | Cash Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../node_modules/animate.css/animate.min.css">
+  <link rel="stylesheet" href="../../../styles/output.css">
+  <link rel="stylesheet" href="./retiro.css">
+  <script defer src="../../../node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
+  <script type="module" src="./retiro.js"></script>
+  <script type="module" src="../perfil/avatar-nav.js"></script>
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <a class="brand-link" href="../dashboard/dashboard.html" aria-label="Cash Bank, inicio">
+        <span class="brand-mark">
+          <img class="brand-logo" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
+        </span>
+        Cash Bank
+      </a>
+
+      <p class="sidebar-label">Menú principal</p>
+      <nav class="sidebar-nav" aria-label="Navegación principal">
+        <a class="sidebar-link" href="../dashboard/dashboard.html">
+          <span aria-hidden="true">⌂</span> Inicio
+        </a>
+        <a class="sidebar-link" href="../cuentas/cuentas.html">
+          <span aria-hidden="true">▣</span> Mis Productos
+        </a>
+        <a class="sidebar-link" href="../historial/historial.html">
+          <span aria-hidden="true">↻</span> Movimientos
+        </a>
+      </nav>
+
+      <div class="sidebar-help">
+        <p class="sidebar-help-title">¿Necesitas ayuda?</p>
+        <p class="sidebar-help-text">Estamos aquí para ayudarte con tus cuentas.</p>
+        <a class="sidebar-help-link" href="mailto:soporte@cashbank.com">Contactar soporte <span class="ml-1" aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="sidebar-logout-btn" data-logout>
+        <span aria-hidden="true">⎋</span> Cerrar sesión
+      </button>
+    </aside>
+
+    <div class="app-content">
+      <header class="app-header">
+        <a class="brand-link-mobile" href="../dashboard/dashboard.html">
+          <span class="brand-mark-mobile">
+            <img class="brand-logo-mobile" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
+          </span>
+          Cash Bank
+        </a>
+        <p class="app-breadcrumb">
+          Portal de clientes
+          <span class="app-breadcrumb-sep">/</span>
+          <a class="transition hover:text-bdb-azul" href="../dashboard/dashboard.html">Inicio</a>
+          <span class="app-breadcrumb-sep">/</span>
+          <span class="text-bdb-negro">Retiro</span>
+        </p>
+        <div class="user-chip">
+          <span class="hidden text-right sm:block">
+            <span class="block text-sm font-bold">Mi espacio</span>
+            <span class="block text-xs text-slate-400">Banca personal</span>
+          </span>
+          <span class="user-avatar" aria-label="Usuario">U</span>
+          <button type="button" class="header-logout-btn" data-logout aria-label="Cerrar sesión">Salir</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="page-header" aria-label="Encabezado de retiro">
+          <div>
+            <p class="page-eyebrow">OPERACIONES BANCARIAS</p>
+            <h1 class="page-title">Retiro de dinero</h1>
+            <p class="page-subtitle">Retira fondos de una de tus cuentas activas con validación de saldo y comprobante inmediato.</p>
+          </div>
+          <a class="btn-secondary self-start sm:self-auto" href="../dashboard/dashboard.html">
+            <span class="text-base leading-none" aria-hidden="true">←</span>
+            Volver al inicio
+          </a>
+        </section>
+
+        <div id="page-status" class="mb-6" role="status" aria-live="polite"></div>
+
+        <!-- Formulario y resumen en vivo -->
+        <section id="withdrawal-workspace" class="withdrawal-grid" aria-label="Formulario de retiro" hidden>
+          <div class="surface-card">
+            <div class="withdrawal-card-head">
+              <span class="icon-box bg-orange-50 font-extrabold text-bdb-naranja" aria-hidden="true">↑</span>
+              <div>
+                <h2 class="text-base font-extrabold text-bdb-negro">Datos del retiro</h2>
+                <p class="text-xs text-slate-500">Selecciona la cuenta y el monto que deseas retirar.</p>
+              </div>
+            </div>
+
+            <form id="withdrawal-form" class="withdrawal-form" novalidate>
+              <div class="withdrawal-field">
+                <label class="withdrawal-label" for="account-select">Cuenta origen</label>
+                <select id="account-select" name="accountId" class="withdrawal-control" required></select>
+                <p id="account-feedback" class="withdrawal-feedback" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div id="blocked-banner" class="withdrawal-warning-banner" role="alert" hidden>
+                <span class="withdrawal-warning-icon" aria-hidden="true">!</span>
+                <div>
+                  <p class="withdrawal-warning-title">Cuenta congelada</p>
+                  <p class="withdrawal-warning-text">Esta cuenta no admite retiros ni operaciones. Selecciona otra cuenta activa o descongélala desde Mis Productos.</p>
+                </div>
+              </div>
+
+              <div class="withdrawal-field">
+                <label class="withdrawal-label" for="amount-input">Monto a retirar (COP)</label>
+                <div class="withdrawal-amount-wrap">
+                  <span class="withdrawal-currency-prefix" aria-hidden="true">$</span>
+                  <input
+                    id="amount-input"
+                    name="amount"
+                    type="number"
+                    inputmode="decimal"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Ej. 50000"
+                    class="withdrawal-control withdrawal-amount-input"
+                    required
+                  >
+                </div>
+                <p id="amount-feedback" class="withdrawal-feedback" role="alert" aria-live="polite"></p>
+
+                <div class="quick-amounts" role="group" aria-label="Montos sugeridos">
+                  <button type="button" class="quick-amount-chip" data-quick-amount="50000">$50.000</button>
+                  <button type="button" class="quick-amount-chip" data-quick-amount="100000">$100.000</button>
+                  <button type="button" class="quick-amount-chip" data-quick-amount="200000">$200.000</button>
+                  <button type="button" class="quick-amount-chip" data-quick-amount="500000">$500.000</button>
+                </div>
+              </div>
+
+              <div class="withdrawal-field">
+                <label class="withdrawal-label" for="description-input">
+                  Concepto <span class="withdrawal-optional">(opcional)</span>
+                </label>
+                <input
+                  id="description-input"
+                  name="description"
+                  type="text"
+                  maxlength="120"
+                  placeholder="Ej. Retiro en cajero automático"
+                  class="withdrawal-control"
+                >
+              </div>
+
+              <div class="withdrawal-actions">
+                <button id="submit-withdrawal" type="submit" class="btn-primary withdrawal-submit">
+                  Continuar con el retiro
+                </button>
+                <button id="reset-form" type="button" class="btn-secondary">
+                  Limpiar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="withdrawal-aside" aria-label="Resumen de cuenta seleccionada">
+            <div class="hero-card">
+              <div class="hero-card-ring" aria-hidden="true"></div>
+              <div class="hero-card-glow" aria-hidden="true"></div>
+              <div class="relative withdrawal-hero-content">
+                <div class="withdrawal-hero-top">
+                  <div>
+                    <p class="text-sm font-semibold text-blue-100">Saldo disponible</p>
+                    <p id="summary-current-balance" class="hero-balance" aria-live="polite">—</p>
+                  </div>
+                  <span id="summary-status-badge" class="hero-status-badge">—</span>
+                </div>
+
+                <div class="withdrawal-hero-meta">
+                  <div>
+                    <p class="withdrawal-hero-eyebrow">Número de cuenta</p>
+                    <p id="summary-account-number" class="mt-1 font-mono text-base font-bold tracking-wider text-white">—</p>
+                  </div>
+                  <div class="withdrawal-hero-product">
+                    <p class="withdrawal-hero-eyebrow">Producto</p>
+                    <p id="summary-account-type" class="mt-1 text-sm font-bold text-white">—</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <h2 class="text-sm font-extrabold text-bdb-negro">Resumen previo al retiro</h2>
+              <dl class="withdrawal-preview-list">
+                <div class="withdrawal-preview-row">
+                  <dt>Saldo actual</dt>
+                  <dd id="preview-current-balance">—</dd>
+                </div>
+                <div class="withdrawal-preview-row">
+                  <dt>Monto a retirar</dt>
+                  <dd id="preview-withdrawal-amount" class="withdrawal-preview-deduct">$0</dd>
+                </div>
+                <div class="withdrawal-preview-row withdrawal-preview-total">
+                  <dt>Saldo estimado</dt>
+                  <dd id="preview-resulting-balance">—</dd>
+                </div>
+              </dl>
+              <p class="withdrawal-security-note">
+                Antes de descontar el dinero verás una ventana de confirmación con todos los datos del retiro.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Comprobante de operación -->
+        <section id="receipt-section" class="receipt-section" aria-labelledby="receipt-heading" hidden>
+          <div class="surface-card receipt-card">
+            <div class="receipt-header">
+              <span class="receipt-check" aria-hidden="true">✓</span>
+              <div>
+                <p class="page-eyebrow receipt-eyebrow">COMPROBANTE DE OPERACIÓN</p>
+                <h2 id="receipt-heading" class="section-title">Retiro realizado con éxito</h2>
+                <p class="section-subtitle">Tu saldo fue actualizado y el movimiento quedó registrado.</p>
+              </div>
+            </div>
+
+            <dl class="receipt-details">
+              <div class="receipt-row">
+                <dt>Referencia</dt>
+                <dd id="receipt-reference" class="font-mono">—</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Fecha y hora</dt>
+                <dd id="receipt-date">—</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Cuenta origen</dt>
+                <dd id="receipt-account">—</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Concepto</dt>
+                <dd id="receipt-description">—</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Monto retirado</dt>
+                <dd id="receipt-amount" class="receipt-amount-value">—</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Saldo anterior</dt>
+                <dd id="receipt-previous-balance">—</dd>
+              </div>
+              <div class="receipt-row receipt-row-highlight">
+                <dt>Nuevo saldo disponible</dt>
+                <dd id="receipt-new-balance">—</dd>
+              </div>
+            </dl>
+
+            <div class="receipt-actions">
+              <button id="new-withdrawal-btn" type="button" class="btn-primary-compact">
+                Hacer otro retiro
+              </button>
+              <a id="receipt-detail-link" class="btn-secondary-compact" href="../cuentas/cuentas.html">
+                Ver detalle de cuenta
+              </a>
+              <a class="btn-secondary-compact" href="../dashboard/dashboard.html">
+                Ir al inicio
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <div class="mobile-nav-list">
+      <a class="mobile-nav-link" href="../dashboard/dashboard.html"><span class="text-xl" aria-hidden="true">⌂</span>Inicio</a>
+      <a class="mobile-nav-link" href="../cuentas/cuentas.html"><span class="text-xl" aria-hidden="true">▣</span>Cuentas</a>
+      <a class="mobile-nav-link" href="../historial/historial.html"><span class="text-xl" aria-hidden="true">↻</span>Movimientos</a>
+    </div>
+  </nav>
+</body>
+</html>

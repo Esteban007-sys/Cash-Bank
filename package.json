@@ -1,0 +1,24 @@
+
+{
+  "name": "neo-nu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema bancario web académico",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --experimental-vm-modules --test tests/*.test.cjs",
+    "server": "node server.cjs",
+    "css:build": "tailwindcss -i ./styles/global.css -o ./styles/output.css",
+    "css:watch": "tailwindcss -i ./styles/global.css -o ./styles/output.css --watch"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "animate.css": "^4.1.1",
+    "sweetalert2": "^11.26.26",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "json-server": "0.17.4"
+  }
+}

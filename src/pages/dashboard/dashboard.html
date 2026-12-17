@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F6F8">
+  <title>Dashboard | Cash Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/output.css">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script defer src="../../../node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
+  <script type="module" src="./dashboard.js"></script>
+  <script type="module" src="../perfil/avatar-nav.js"></script>
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <a class="brand-link" href="./dashboard.html" aria-label="Cash Bank, inicio">
+        <span class="brand-mark">
+          <img class="brand-logo" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
+        </span>
+        Cash Bank
+      </a>
+
+      <p class="sidebar-label">Menú principal</p>
+      <nav class="sidebar-nav" aria-label="Navegación principal">
+        <a class="sidebar-link-active" href="./dashboard.html" aria-current="page">
+          <span aria-hidden="true">⌂</span> Inicio
+        </a>
+        <a class="sidebar-link" href="../cuentas/cuentas.html">
+          <span aria-hidden="true">▣</span> Mis Productos
+        </a>
+        <a class="sidebar-link" href="../historial/historial.html">
+          <span aria-hidden="true">↻</span> Movimientos
+        </a>
+      </nav>
+
+      <div class="sidebar-help">
+        <p class="sidebar-help-title">¿Necesitas ayuda?</p>
+        <p class="sidebar-help-text">Estamos aquí para ayudarte con tus cuentas.</p>
+        <a class="sidebar-help-link" href="mailto:soporte@cashbank.com">Contactar soporte <span class="ml-1" aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="sidebar-logout-btn" data-logout>
+        <span aria-hidden="true">⎋</span> Cerrar sesión
+      </button>
+    </aside>
+
+    <div class="app-content">
+      <header class="app-header">
+        <a class="brand-link-mobile" href="./dashboard.html">
+          <span class="brand-mark-mobile">
+            <img class="brand-logo-mobile" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
+          </span>
+          Cash Bank
+        </a>
+        <p class="app-breadcrumb">Portal de clientes <span class="app-breadcrumb-sep">/</span> Inicio</p>
+        <div class="user-chip">
+          <span class="hidden text-right sm:block">
+            <span class="block text-sm font-bold">Mi espacio</span>
+            <span class="block text-xs text-slate-400">Banca personal</span>
+          </span>
+          <span class="user-avatar" aria-label="Usuario">U</span>
+          <button type="button" class="header-logout-btn" data-logout aria-label="Cerrar sesión">Salir</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="page-header" aria-label="Resumen de usuario">
+          <div>
+            <p class="page-eyebrow">TU BANCA DIGITAL</p>
+            <h1 id="user-greeting" class="page-title">Cargando saludo...</h1>
+            <p id="user-subtitle" class="page-subtitle">Consultando tu información...</p>
+          </div>
+          <a class="btn-primary self-start sm:self-auto" href="../abrir-cuenta/abrir-cuenta.html">
+            <span class="text-lg leading-none" aria-hidden="true">+</span>
+            Abrir cuenta
+          </a>
+        </section>
+
+        <section class="summary-grid" aria-label="Saldo total">
+          <div class="hero-card">
+            <div class="hero-card-ring" aria-hidden="true"></div>
+            <div class="hero-card-glow" aria-hidden="true"></div>
+            <div class="relative">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <p class="text-sm font-semibold text-blue-100">Saldo total</p>
+                <button
+                  id="toggle-balance-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Ocultar saldo"
+                  class="toggle-balance-btn"
+                >
+                  <span id="toggle-balance-icon" aria-hidden="true">◉</span>
+                  <span id="toggle-balance-label">Ocultar saldo</span>
+                </button>
+              </div>
+              <p id="total-balance" class="hero-balance" aria-live="polite">Cargando...</p>
+              <p id="accounts-count" class="mt-5 text-xs font-semibold text-blue-100">Consultando tus cuentas...</p>
+            </div>
+          </div>
+
+          <div class="surface-card flex flex-col justify-between gap-5">
+            <div class="flex items-start gap-4">
+              <span class="icon-box-lg bg-orange-50 text-bdb-naranja" aria-hidden="true">▣</span>
+              <div>
+                <p class="text-sm font-bold text-bdb-negro">Estado de tus productos</p>
+                <p id="active-accounts-text" class="mt-1 text-sm leading-6 text-slate-500">Consultando tus cuentas activas...</p>
+              </div>
+            </div>
+            <nav class="flex flex-wrap gap-3 border-t border-dashed border-slate-200 pt-4" aria-label="Acciones de cuentas">
+              <a class="btn-secondary-compact" href="../cuentas/cuentas.html">Mis cuentas</a>
+              <a class="btn-primary-compact" href="../abrir-cuenta/abrir-cuenta.html">Abrir cuenta</a>
+            </nav>
+          </div>
+        </section>
+
+        <!-- Accesos rápidos a operaciones -->
+        <section class="dashboard-section" aria-labelledby="quick-actions-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="quick-actions-heading" class="section-title">Accesos rápidos</h2>
+              <p class="section-subtitle">Inicia tus operaciones más frecuentes en un solo clic</p>
+            </div>
+          </div>
+          <nav class="quick-actions-grid" aria-label="Accesos rápidos a operaciones">
+            <a class="item-card quick-action-card" href="../deposito/deposito.html">
+              <span class="icon-box bg-green-50 font-extrabold text-green-700" aria-hidden="true">↓</span>
+              <div class="mt-4">
+                <p class="text-sm font-extrabold text-bdb-negro">Depósito</p>
+                <p class="mt-1 text-xs leading-5 text-slate-500">Ingresa dinero a tus cuentas</p>
+              </div>
+            </a>
+
+            <a class="item-card quick-action-card" href="../retiro/retiro.html">
+              <span class="icon-box bg-orange-50 font-extrabold text-bdb-naranja" aria-hidden="true">↑</span>
+              <div class="mt-4">
+                <p class="text-sm font-extrabold text-bdb-negro">Retiro</p>
+                <p class="mt-1 text-xs leading-5 text-slate-500">Retira fondos disponibles</p>
+              </div>
+            </a>
+
+            <a class="item-card quick-action-card" href="../transferencia-propia/transferencia-propia.html">
+              <span class="icon-box bg-blue-50 font-extrabold text-bdb-azul" aria-hidden="true">⇄</span>
+              <div class="mt-4">
+                <p class="text-sm font-extrabold text-bdb-negro">Transferencia propia</p>
+                <p class="mt-1 text-xs leading-5 text-slate-500">Mueve dinero entre tus cuentas</p>
+              </div>
+            </a>
+
+            <a class="item-card quick-action-card" href="../transferencia-terceros/transferencia-terceros.html">
+              <span class="icon-box quick-action-icon-lila font-extrabold" aria-hidden="true">↗</span>
+              <div class="mt-4">
+                <p class="text-sm font-extrabold text-bdb-negro">Transferencia a terceros</p>
+                <p class="mt-1 text-xs leading-5 text-slate-500">Envía dinero a otras cuentas</p>
+              </div>
+            </a>
+
+            <a class="item-card quick-action-card" href="../historial/historial.html">
+              <span class="icon-box quick-action-icon-amber font-extrabold" aria-hidden="true">↻</span>
+              <div class="mt-4">
+                <p class="text-sm font-extrabold text-bdb-negro">Historial</p>
+                <p class="mt-1 text-xs leading-5 text-slate-500">Consulta todos tus movimientos</p>
+              </div>
+            </a>
+          </nav>
+        </section>
+
+        <!-- Tarjetas de cuentas del usuario -->
+        <section class="dashboard-section" aria-labelledby="dashboard-accounts-heading">
+          <div class="section-header flex-wrap">
+            <div>
+              <h2 id="dashboard-accounts-heading" class="section-title">Tus cuentas</h2>
+              <p class="section-subtitle">Selecciona una tarjeta para ver su detalle y movimientos</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="accounts-count-badge" class="count-badge" aria-live="polite"></span>
+              <a class="count-badge transition hover:text-bdb-azul" href="../cuentas/cuentas.html">Ver todas →</a>
+            </div>
+          </div>
+          <div id="accounts-status" class="mb-4" role="status" aria-live="polite"></div>
+          <div id="accounts-list" class="scroll-anchor dashboard-accounts-grid"></div>
+        </section>
+
+        <section aria-labelledby="titulo-movimientos">
+          <div class="section-header">
+            <div>
+              <h2 id="titulo-movimientos" class="section-title">Últimos cinco movimientos</h2>
+              <p id="estado-movimientos" class="section-subtitle" role="status" aria-live="polite">Cargando movimientos...</p>
+            </div>
+            <a class="count-badge transition hover:text-bdb-azul" href="../historial/historial.html">Ver historial →</a>
+          </div>
+          <ul id="ultimos-movimientos" class="scroll-anchor space-y-3"></ul>
+          <button id="reintentar" type="button" class="btn-retry mt-4" hidden>Reintentar carga</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <div class="mobile-nav-list">
+      <a class="mobile-nav-link-active" href="./dashboard.html" aria-current="page"><span class="text-xl" aria-hidden="true">⌂</span>Inicio</a>
+      <a class="mobile-nav-link" href="../cuentas/cuentas.html"><span class="text-xl" aria-hidden="true">▣</span>Cuentas</a>
+      <a class="mobile-nav-link" href="../historial/historial.html"><span class="text-xl" aria-hidden="true">↻</span>Movimientos</a>
+    </div>
+  </nav>
+</body>
+</html>

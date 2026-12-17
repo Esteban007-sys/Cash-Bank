@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script defer src="../../../node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F6F8">
+  <title>Mis cuentas | Cash Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../styles/output.css">
+  <link rel="stylesheet" href="./cuentas.css">
+  <script type="module" src="./cuentas.js"></script>
+  <script type="module" src="../perfil/avatar-nav.js"></script>
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <a class="brand-link" href="../dashboard/dashboard.html" aria-label="Cash Bank, inicio">
+        <span class="brand-mark">
+          <img class="brand-logo" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
+        </span>
+        Cash Bank
+      </a>
+
+      <p class="sidebar-label">Menú principal</p>
+      <nav class="sidebar-nav" aria-label="Navegación principal">
+        <a class="sidebar-link" href="../dashboard/dashboard.html">
+          <span aria-hidden="true">⌂</span> Inicio
+        </a>
+        <a class="sidebar-link-active" href="./cuentas.html" aria-current="page">
+          <span aria-hidden="true">▣</span> Mis Productos
+        </a>
+        <a class="sidebar-link" href="../historial/historial.html">
+          <span aria-hidden="true">↻</span> Movimientos
+        </a>
+      </nav>
+
+      <div class="sidebar-help">
+        <p class="sidebar-help-title">¿Necesitas ayuda?</p>
+        <p class="sidebar-help-text">Estamos aquí para ayudarte con tus cuentas.</p>
+        <a class="sidebar-help-link" href="mailto:soporte@cashbank.com">Contactar soporte <span class="ml-1" aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="sidebar-logout-btn" data-logout>
+        <span aria-hidden="true">⎋</span> Cerrar sesión
+      </button>
+    </aside>
+
+    <div class="app-content">
+      <header class="app-header">
+        <a class="brand-link-mobile" href="../dashboard/dashboard.html">
+          <span class="brand-mark-mobile">
+            <img class="brand-logo-mobile" src="../../assets/images/logo-cash-bank.jpeg" alt="Logo Cash Bank">
+          </span>
+          Cash Bank
+        </a>
+        <p class="app-breadcrumb">Portal de clientes <span class="app-breadcrumb-sep">/</span> Mis cuentas</p>
+        <div class="user-chip">
+          <span class="hidden text-right sm:block">
+            <span class="block text-sm font-bold">Mi espacio</span>
+            <span class="block text-xs text-slate-400">Banca personal</span>
+          </span>
+          <span class="user-avatar" aria-label="Usuario">U</span>
+          <button type="button" class="header-logout-btn" data-logout aria-label="Cerrar sesión">Salir</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="accounts-dashboard" aria-label="Productos y servicios">
+          <div class="products-panel">
+            <section class="products-column" aria-labelledby="accounts-heading">
+              <div class="products-heading">
+                <h1 id="accounts-heading" class="products-title">Tus productos</h1>
+                <button id="toggle-balances" class="visibility-toggle" type="button" aria-label="Ocultar saldos" aria-pressed="false" title="Ocultar saldos">
+                  <svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                  <svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden>
+                    <path d="m3 3 18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.1 0 9.5 6 9.5 6a17 17 0 0 1-3.1 3.7M6.2 6.2C3.8 7.8 2.5 12 2.5 12s3.4 6 9.5 6c1 0 1.9-.2 2.7-.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </div>
+              <div id="accounts-status" class="mb-4" role="status" aria-live="polite"></div>
+              <div id="accounts-list" class="accounts-list scroll-anchor"></div>
+            </section>
+
+          </div>
+
+          <div class="account-tools">
+            <section class="today-panel" aria-labelledby="today-heading">
+              <h2 id="today-heading" class="products-title">¿Qué necesitas hacer hoy?</h2>
+              <div class="today-content">
+                <div class="today-actions">
+                  <button id="open-recharge" class="today-action" type="button">
+                    <span class="today-action-icon" aria-hidden="true">▯</span>
+                    Recargar celular
+                  </button>
+                  <button id="open-service-form" class="today-action" type="button">
+                    <span class="today-action-icon" aria-hidden="true">＋</span>
+                    Inscribir servicios
+                  </button>
+                </div>
+                <div id="simulated-bills" class="simulated-bills" aria-live="polite"></div>
+              </div>
+
+              <form id="service-form" class="service-form" hidden>
+                <div class="service-form-heading">
+                  <h3>Agregar a facturas</h3>
+                  <span>Simulación</span>
+                </div>
+                <label class="form-field">
+                  <span>Servicio</span>
+                  <input id="service-name" name="service" type="text" maxlength="50" placeholder="Ej. Energía, internet" required>
+                </label>
+                <label class="form-field">
+                  <span>Número de referencia o teléfono</span>
+                  <input id="service-reference" name="reference" type="text" inputmode="numeric" maxlength="30" placeholder="Ingresa el número" required>
+                </label>
+                <label class="form-field">
+                  <span>Valor estimado <span class="optional-label">(opcional)</span></span>
+                  <input id="service-amount" name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="COP">
+                </label>
+                <div class="service-form-actions">
+                  <button class="btn-primary-compact" type="submit">Agregar factura</button>
+                  <button id="cancel-service-form" class="form-cancel" type="button">Cancelar</button>
+                </div>
+              </form>
+
+            </section>
+
+            <section class="consult-section" aria-labelledby="consult-heading">
+              <h2 id="consult-heading" class="products-title">Puedes consultar</h2>
+              <a class="consult-item movements-link" href="../historial/historial.html">
+                <span class="consult-item-icon" aria-hidden="true">↗</span>
+                <span class="consult-item-label">Movimientos</span>
+                <span class="consult-item-arrow" aria-hidden="true">→</span>
+              </a>
+            </section>
+
+            <section class="more-products" aria-labelledby="more-products-heading">
+              <h2 id="more-products-heading" class="products-title">Más productos</h2>
+              <div class="more-products-list">
+                <article class="more-product-tile">
+                  <span>Productos en moneda extranjera</span>
+                  <span class="more-product-icon" aria-hidden="true">◎</span>
+                </article>
+                <a class="more-product-tile more-product-link" href="../abrir-cuenta/abrir-cuenta.html">
+                  <span>Abrir una cuenta</span>
+                  <span class="more-product-brand" aria-hidden="true">Cash Bank</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="transfer-type-dialog" class="transfer-dialog" aria-label="Selecciona el tipo de transferencia">
+    <div class="transfer-dialog-header">
+      <button id="close-transfer-dialog" class="transfer-dialog-close" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <div class="transfer-dialog-options">
+      <a id="transfer-own-link" class="transfer-dialog-option" href="../transferencia-propia/transferencia-propia.html">
+        <svg class="transfer-dialog-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h15l-3-3m4 13H5l3 3M5 7l-3 3 3 3m14-2 3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Transferir entre cuentas propias</span>
+        <svg class="transfer-dialog-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+      <a id="transfer-third-party-link" class="transfer-dialog-option" href="../transferencia-terceros/transferencia-terceros.html">
+        <svg class="transfer-dialog-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v18m5-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Transferir a terceros</span>
+        <svg class="transfer-dialog-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </dialog>
+
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <div class="mobile-nav-list">
+      <a class="mobile-nav-link" href="../dashboard/dashboard.html"><span class="text-xl" aria-hidden="true">⌂</span>Inicio</a>
+      <a class="mobile-nav-link-active" href="./cuentas.html" aria-current="page"><span class="text-xl" aria-hidden="true">▣</span>Cuentas</a>
+      <a class="mobile-nav-link" href="../historial/historial.html"><span class="text-xl" aria-hidden="true">↻</span>Movimientos</a>
+    </div>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,746 @@
+/* Estilos exclusivos de esta página. */
+.accounts-dashboard {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2rem;
+	max-width: 1180px;
+	margin: 0 auto;
+}
+
+.products-panel,
+.account-tools {
+	display: grid;
+	align-content: start;
+	gap: 1.75rem;
+}
+
+.products-column {
+	width: 100%;
+}
+
+.products-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.products-title {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.4;
+	color: #111;
+}
+
+.visibility-toggle {
+	display: grid;
+	width: 2.75rem;
+	height: 2.75rem;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: #0040a8;
+	transition: background-color 160ms ease;
+}
+
+.visibility-toggle:hover,
+.visibility-toggle:focus-visible {
+	background: #e8f1ff;
+}
+
+.visibility-toggle:focus-visible,
+.account-card a:focus-visible,
+.account-card button:focus-visible,
+.more-product-link:focus-visible {
+	outline: 3px solid #8fc4f2;
+	outline-offset: 2px;
+}
+
+.eye-icon {
+	width: 1.4rem;
+	height: 1.4rem;
+}
+
+.accounts-list {
+	display: grid;
+	gap: 1rem;
+}
+
+.account-card {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid #e6e6e6;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+.account-card::before {
+	position: absolute;
+	inset: 1.25rem auto 1.25rem 0;
+	width: 4px;
+	border-radius: 0 4px 4px 0;
+	background: #91c7ef;
+	content: "";
+}
+
+.account-card:nth-child(even)::before {
+	background: #8bd878;
+}
+
+.account-card-heading,
+.account-card-details,
+.account-balance,
+.account-card-actions {
+	margin-inline: 1rem;
+}
+
+.account-card-heading {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding-top: 1.25rem;
+}
+
+.account-card-title {
+	margin: 0.2rem 0 0;
+	overflow-wrap: anywhere;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	line-height: 1.5;
+}
+
+.account-status {
+	flex: 0 0 auto;
+	padding: 0.25rem 0.55rem;
+	border-radius: 999px;
+	font-size: 0.6875rem;
+	font-weight: 700;
+}
+
+.account-status-active {
+	background: #e9f8ed;
+	color: #187438;
+}
+
+.account-status-muted {
+	background: #f1f3f5;
+	color: #5b6470;
+}
+
+.account-card-details {
+	padding: 0.55rem 0 0.8rem;
+}
+
+.account-number-label,
+.account-balance-label {
+	margin: 0;
+	font-size: 0.75rem;
+	color: #616975;
+}
+
+.account-type {
+	margin: 0;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: #414852;
+}
+
+.account-balance {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	border-top: 1px solid #edf0f3;
+	padding-block: 0.75rem;
+}
+
+.account-balance-amount {
+	font-size: 1rem;
+	font-weight: 700;
+	color: #111;
+	font-variant-numeric: tabular-nums;
+}
+
+.account-card-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	border-top: 1px solid #edf0f3;
+	padding-block: 0.75rem;
+}
+
+.account-detail-link {
+	font-size: 0.8125rem;
+	font-weight: 700;
+	color: #0040a8;
+	text-decoration: none;
+}
+
+.account-detail-link:hover {
+	text-decoration: underline;
+}
+
+.account-transfer-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	padding: 0.25rem 0;
+	color: #0040a8;
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.account-transfer-button:hover {
+	color: #002f7c;
+}
+
+.transfer-dialog {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	width: min(43rem, calc(100% - 2rem));
+	max-height: min(27rem, calc(100% - 2rem));
+	margin: 0;
+	transform: translate(-50%, -50%);
+	border: 0;
+	border-radius: 0.65rem;
+	padding: 0;
+	color: #111;
+	box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 24%);
+}
+
+.transfer-dialog::backdrop {
+	background: rgb(5 29 68 / 78%);
+	backdrop-filter: blur(5px);
+}
+
+.transfer-dialog-header {
+	display: flex;
+	min-height: 5.5rem;
+	justify-content: flex-end;
+	border-bottom: 1px solid #e5e7eb;
+	padding: 1rem 1.25rem;
+}
+
+.transfer-dialog-close {
+	display: grid;
+	width: 2.5rem;
+	height: 2.5rem;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #0040a8;
+	cursor: pointer;
+}
+
+.transfer-dialog-close:hover,
+.transfer-dialog-close:focus-visible {
+	background: #e8f1ff;
+}
+
+.transfer-dialog-close svg {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+.transfer-dialog-options {
+	padding: 2rem 3rem;
+}
+
+.transfer-dialog-option {
+	display: grid;
+	min-height: 4.25rem;
+	grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+	align-items: center;
+	gap: 1rem;
+	color: #111;
+	font-size: 1rem;
+	text-decoration: none;
+}
+
+.transfer-dialog-option + .transfer-dialog-option {
+	border-top: 1px solid #e5e7eb;
+}
+
+.transfer-dialog-option:hover {
+	color: #0040a8;
+}
+
+.transfer-dialog-icon {
+	width: 1.75rem;
+	height: 1.75rem;
+	color: #111;
+}
+
+.transfer-dialog-arrow {
+	width: 1.5rem;
+	height: 1.5rem;
+	color: #0040a8;
+}
+
+.transfer-dialog-close:focus-visible,
+.transfer-dialog-option:focus-visible {
+	outline: 3px solid #8fc4f2;
+	outline-offset: 3px;
+}
+
+.account-transfer-icon {
+	display: grid;
+	width: 2rem;
+	height: 2rem;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 0.65rem;
+	background: #dcecff;
+	color: #0040a8;
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.more-products {
+	width: 100%;
+}
+
+.more-products > .products-title {
+	margin-bottom: 1rem;
+}
+
+.more-products-list {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.more-product-tile {
+	display: flex;
+	min-height: 6rem;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	border: 1px solid #e6e6e6;
+	border-radius: 8px;
+	background: #fff;
+	padding: 1rem;
+	color: #111;
+	font-size: 0.875rem;
+	text-decoration: none;
+}
+
+.more-product-icon {
+	display: grid;
+	width: 2.75rem;
+	height: 2.75rem;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 14px;
+	background: #dcecff;
+	color: #0040a8;
+	font-size: 1.5rem;
+}
+
+.more-product-brand {
+	flex: 0 0 auto;
+	color: #0040a8;
+	font-size: 1rem;
+	font-weight: 800;
+}
+
+.more-product-link:hover {
+	border-color: #9dc5f2;
+	background: #fbfdff;
+}
+
+.empty-state {
+	display: grid;
+	justify-items: start;
+	gap: 1rem;
+	border: 1px solid #e6e6e6;
+	border-radius: 8px;
+	background: #fff;
+	padding: 1.5rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.today-panel {
+	border-radius: 8px;
+	background: #fff;
+	padding: 1.5rem;
+}
+
+.today-content {
+	display: grid;
+	grid-template-columns: 5rem 5rem minmax(0, 1fr);
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+
+.today-actions {
+	display: contents;
+}
+
+.today-action {
+	display: flex;
+	min-height: 7rem;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border: 1px dashed #88b8ee;
+	border-radius: 8px;
+	background: #e5f0ff;
+	padding: 0.65rem 0.4rem;
+	color: #06449b;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.35;
+	text-align: center;
+}
+
+.today-action:hover {
+	background: #d7e8ff;
+}
+
+.today-action-icon {
+	display: grid;
+	width: 2.5rem;
+	height: 2.5rem;
+	place-items: center;
+	border: 1px solid #b6d2f3;
+	border-radius: 0.75rem;
+	background: #fff;
+	font-size: 1.25rem;
+}
+
+.simulated-bills {
+	display: grid;
+	gap: 0.65rem;
+	min-width: 0;
+}
+
+.bill-empty-state {
+	margin: 0;
+	color: #626b76;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	text-align: center;
+}
+
+.bill-empty-state-inline {
+	grid-column: auto;
+	padding: 1rem 0.5rem;
+}
+
+.simulated-bill {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+	border: 1px solid #e8edf2;
+	border-radius: 6px;
+	background: #fff;
+	padding: 0.7rem;
+}
+
+.simulated-bill-info,
+.simulated-bill-meta {
+	min-width: 0;
+}
+
+.simulated-bill-name,
+.simulated-bill-reference {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.simulated-bill-name {
+	font-size: 0.8125rem;
+	font-weight: 700;
+	color: #202a35;
+}
+
+.simulated-bill-reference {
+	margin-top: 0.2rem;
+	font-size: 0.6875rem;
+	color: #687381;
+}
+
+.simulated-bill-meta {
+	display: grid;
+	justify-items: end;
+	gap: 0.2rem;
+}
+
+.simulated-bill-amount {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-align: right;
+}
+
+.simulated-bill-status {
+	color: #687381;
+	font-size: 0.625rem;
+	text-align: right;
+}
+
+.remove-bill-button {
+	grid-column: 1 / -1;
+	justify-self: end;
+	border: 0;
+	background: transparent;
+	padding: 0.2rem 0;
+	color: #0040a8;
+	font-size: 0.6875rem;
+	font-weight: 700;
+}
+
+.remove-bill-button:hover {
+	text-decoration: underline;
+}
+
+.service-form {
+	display: grid;
+	gap: 0.9rem;
+	margin-top: 1.25rem;
+	border-top: 1px solid #e8edf2;
+	padding-top: 1.25rem;
+}
+
+.service-form[hidden] {
+	display: none;
+}
+
+.service-form-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.service-form-heading h3 {
+	margin: 0;
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+
+.service-form-heading > span,
+.optional-label {
+	color: #687381;
+	font-size: 0.75rem;
+	font-weight: 500;
+}
+
+.service-form-heading > span {
+	border-radius: 999px;
+	background: #f0f5fb;
+	padding: 0.3rem 0.6rem;
+	color: #315d8c;
+}
+
+.form-field {
+	display: grid;
+	gap: 0.4rem;
+	color: #343c46;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+.form-field input {
+	width: 100%;
+	min-height: 2.75rem;
+	border: 1px solid #d6dde5;
+	border-radius: 6px;
+	background: #fff;
+	padding: 0.6rem 0.75rem;
+	color: #1c2733;
+	font: inherit;
+}
+
+.form-field input:focus {
+	border-color: #3a78c2;
+	outline: 3px solid #dcecff;
+}
+
+.service-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.form-cancel {
+	border: 0;
+	background: transparent;
+	padding: 0.6rem;
+	color: #435161;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+.consult-section {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.consult-section > .products-title {
+	margin-bottom: 0.15rem;
+}
+
+.consult-item {
+	display: flex;
+	min-height: 4.25rem;
+	align-items: center;
+	gap: 0.85rem;
+	border: 1px solid #e5e8ec;
+	border-radius: 8px;
+	background: #fff;
+	padding: 0.75rem 1rem;
+}
+
+.consult-item-icon {
+	flex: 0 0 auto;
+	color: #111;
+	font-size: 1.5rem;
+}
+
+.movements-link {
+	color: #111;
+	text-decoration: none;
+}
+
+.consult-item-label {
+	flex: 1;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.consult-item-arrow {
+	color: #0040a8;
+	font-size: 1.125rem;
+}
+
+.movements-link:hover {
+	border-color: #9dc5f2;
+	background: #fbfdff;
+}
+
+.today-action:focus-visible,
+.form-cancel:focus-visible,
+.remove-bill-button:focus-visible,
+.movements-link:focus-visible {
+	outline: 3px solid #8fc4f2;
+	outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+	.accounts-dashboard {
+		gap: 1.5rem;
+	}
+
+	.products-panel,
+	.account-tools {
+		gap: 1.5rem;
+	}
+
+	.today-panel {
+		padding: 1rem;
+	}
+
+	.today-content {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.today-action {
+		min-height: 6.5rem;
+	}
+
+	.simulated-bills {
+		grid-column: 1 / -1;
+	}
+
+	.account-card-actions {
+		flex-wrap: wrap;
+		gap: 0.65rem 1rem;
+	}
+
+	.account-card-actions .btn-outline-sm {
+		width: 100%;
+		text-align: center;
+		font-size: 0.8125rem;
+		font-weight: 600;
+	}
+
+	.transfer-dialog-header {
+		min-height: 4.5rem;
+		padding: 0.75rem;
+	}
+
+	.transfer-dialog-options {
+		padding: 1rem 1.25rem;
+	}
+
+	.transfer-dialog-option {
+		gap: 0.75rem;
+		font-size: 0.9rem;
+	}
+}
+
+@media (min-width: 1024px) {
+	.accounts-dashboard {
+		grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.7fr);
+		align-items: start;
+		gap: 2rem;
+	}
+
+	.products-panel {
+		gap: 1rem;
+	}
+
+	.account-tools {
+		gap: 2rem;
+	}
+
+	.account-card-actions {
+		gap: 0.5rem;
+		padding-block: 0.625rem;
+	}
+
+	.account-transfer-button {
+		gap: 0.35rem;
+		font-size: 0.75rem;
+		white-space: nowrap;
+	}
+
+	.account-transfer-icon {
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 0.45rem;
+		font-size: 0.875rem;
+	}
+
+	.account-detail-link {
+		font-size: 0.75rem;
+		white-space: nowrap;
+	}
+
+	.account-card-actions .btn-outline-sm {
+		padding: 0.35rem 0.6rem;
+		font-size: 0.75rem;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+}

@@ -1,0 +1,355 @@
+:root {
+  --nu-bg: #f5f7fb;
+  --nu-surface: #ffffff;
+  --nu-blue-dark: #062563;
+  --nu-blue: #0b46b8;
+  --nu-blue-hover: #083792;
+  --nu-blue-soft: #e8effc;
+  --nu-orange: #ea580c;
+  --nu-orange-soft: #fff2eb;
+  --nu-text: #0f172a;
+  --nu-muted: #64748b;
+  --nu-border: #e2e8f0;
+  --nu-error: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.nu-body {
+  margin: 0;
+  padding-bottom: 5.5rem;
+  background: var(--nu-bg);
+  color: var(--nu-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.nu-topbar {
+  background: var(--nu-surface);
+  border-bottom: 1px solid var(--nu-border);
+}
+
+.nu-topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nu-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--nu-blue-dark);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.nu-brand-mark {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9px;
+  background: var(--nu-blue);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.nu-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nu-user-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.nu-user-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--nu-text);
+}
+
+.nu-user-sub {
+  font-size: 0.75rem;
+  color: var(--nu-muted);
+}
+
+.nu-avatar {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: var(--nu-blue-soft);
+  color: var(--nu-blue);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nu-main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 0;
+}
+
+.nu-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.nu-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--nu-orange);
+  text-transform: uppercase;
+}
+
+.nu-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--nu-text);
+}
+
+.nu-subtitle {
+  margin: 0.4rem 0 0;
+  color: var(--nu-muted);
+  font-size: 0.95rem;
+}
+
+.nu-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  background: var(--nu-blue);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.nu-secondary-btn:hover {
+  background: var(--nu-blue-hover);
+}
+
+.nu-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.nu-card {
+  background: var(--nu-surface);
+  border: 1px solid var(--nu-border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(6, 37, 99, 0.05);
+}
+
+.nu-card-head {
+  margin-bottom: 1.15rem;
+}
+
+.nu-card-kicker {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--nu-orange-soft);
+  color: var(--nu-orange);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.nu-card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--nu-text);
+}
+
+.nu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.nu-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--nu-text);
+}
+
+.nu-control {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: var(--nu-surface);
+  color: var(--nu-text);
+  font-size: 0.95rem;
+}
+
+.nu-control:focus {
+  outline: none;
+  border-color: var(--nu-blue);
+  box-shadow: 0 0 0 3px rgba(11, 70, 184, 0.14);
+}
+
+.nu-primary-btn {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.82rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--nu-blue);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nu-primary-btn:hover:not(:disabled) {
+  background: var(--nu-blue-hover);
+}
+
+.nu-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.nu-feedback {
+  min-height: 1.25rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--nu-error);
+}
+
+.nu-receipt-card {
+  background: var(--nu-surface);
+  border: 1px solid var(--nu-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(6, 37, 99, 0.08);
+}
+
+.nu-receipt-banner {
+  background: linear-gradient(135deg, var(--nu-blue-dark) 0%, var(--nu-blue) 100%);
+  color: #ffffff;
+  padding: 1.4rem 1.5rem;
+}
+
+.nu-receipt-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.nu-receipt-label {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.88;
+}
+
+.nu-receipt-amount {
+  margin: 0.25rem 0 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.nu-receipt-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+.nu-receipt-list {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.nu-receipt-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--nu-border);
+  font-size: 0.88rem;
+}
+
+.nu-receipt-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.nu-receipt-item dt {
+  color: var(--nu-muted);
+  font-weight: 500;
+}
+
+.nu-receipt-item dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--nu-text);
+  text-align: right;
+  word-break: break-word;
+}
+
+.nu-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--nu-blue);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 20;
+}
+
+.nu-nav-item {
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nu-nav-item.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 700;
+}

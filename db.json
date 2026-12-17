@@ -1,0 +1,393 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Andrés Torres",
+      "document": "1000000001",
+      "birthDate": "1995-04-12",
+      "email": "andres@example.com",
+      "phone": "3000000001",
+      "password": "cbh1$2000$4eec9145bd47ef97ab794dd399b0a702$7f033ea8b3c7ebc123673a702660afcb7da5b91bdfd12b232b02e431f2ca332b",
+      "status": "active",
+      "fullName": "Andrés Torres",
+      "city": "belen",
+      "address": "calle 11",
+      "securityQuestion": "first-pet",
+      "securityAnswerHash": "cbh1$2000$a2b4130d9aa854991829e2cf3f87b426$a734c193e692a3f5174fa26649e2c9a4fd9b7678f1b8af7992922ffff4fae026"
+    },
+    {
+      "id": "2",
+      "name": "Laura Gómez",
+      "document": "1000000002",
+      "birthDate": "1998-08-23",
+      "email": "laura@example.com",
+      "phone": "3000000002",
+      "password": "cbh1$2000$1643f6b92c62d29ece3640ff3309c1c8$35dc9e30652e1c9271414d6d39a0140b2c0d0587dde571afbedd5f9049613a0c",
+      "status": "active",
+      "securityQuestion": "first-pet",
+      "securityAnswerHash": "cbh1$2000$cfb7ce1455d3a030fcea7bc80dea4a6e$1296b8a6ef60da98000f75421fe89bc5b2010419c9eff03b4dc7df59bdef1291"
+    },
+    {
+      "id": "3",
+      "name": "Wilmer Rojas",
+      "document": "1000000003",
+      "birthDate": "1992-02-15",
+      "email": "wilmer@example.com",
+      "phone": "3000000003",
+      "password": "cbh1$2000$6ad4cea3c27fba8ef4782994b7c4854f$431af825338ce474f86656f77bfdc393665ce24999c3ef91caad316ff132f89e",
+      "status": "active",
+      "securityQuestion": "first-school",
+      "securityAnswerHash": "cbh1$2000$876756db87a167ffc1b8ba6e5f57165b$26051cb5a2700ad2329c8b8371f0bede17ee01560ba1e4b62455fce565534429"
+    },
+    {
+      "id": "4",
+      "name": "Valentina Pérez",
+      "document": "1000000004",
+      "birthDate": "2010-06-10",
+      "email": "menor@example.com",
+      "phone": "3000000004",
+      "password": "cbh1$2000$5ba246a9b2cce89c511d072c6306fe4d$3cc9447a951606376f85ac424eadd33a55ccd59583b64c7007a1488688ac4e2d",
+      "status": "active",
+      "securityQuestion": "childhood-friend",
+      "securityAnswerHash": "cbh1$2000$641c27322560d48d9eb6d2028c020e03$9a80a1ca4234f6212c0d8c9073b01bb36ca42575d25a25937de45b86a63ab330"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "1",
+      "userId": 1,
+      "accountNumber": "10000000001",
+      "type": "savings",
+      "balance": 1240000.5,
+      "status": "active",
+      "createdAt": "2026-12-01T13:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "userId": 1,
+      "accountNumber": "10000000002",
+      "type": "checking",
+      "balance": 513000,
+      "status": "active",
+      "createdAt": "2026-12-01T13:01:00.000Z"
+    },
+    {
+      "id": "3",
+      "userId": 2,
+      "accountNumber": "10000000003",
+      "type": "savings",
+      "balance": 1300000,
+      "status": "active",
+      "createdAt": "2026-12-01T13:02:00.000Z"
+    },
+    {
+      "id": "4",
+      "userId": 2,
+      "accountNumber": "10000000004",
+      "type": "checking",
+      "balance": 300000,
+      "status": "blocked",
+      "createdAt": "2026-12-01T13:03:00.000Z"
+    },
+    {
+      "id": "5",
+      "userId": 3,
+      "accountNumber": "10000000005",
+      "type": "savings",
+      "balance": 1075000,
+      "status": "active",
+      "createdAt": "2026-12-01T13:04:00.000Z"
+    },
+    {
+      "userId": 1,
+      "accountNumber": "383449193142",
+      "type": "savings",
+      "balance": 10000,
+      "status": "active",
+      "createdAt": "2026-12-11T22:50:02.169Z",
+      "id": "-jqdvpRWd4U"
+    },
+    {
+      "userId": 1,
+      "accountNumber": "512179392682",
+      "type": "savings",
+      "balance": 0,
+      "status": "active",
+      "createdAt": "2026-12-11T22:50:04.128Z",
+      "id": "052122R4nog"
+    },
+    {
+      "userId": 1,
+      "accountNumber": "159457282792",
+      "type": "savings",
+      "balance": 0,
+      "status": "active",
+      "createdAt": "2026-12-11T22:52:30.408Z",
+      "id": "W-yZ2fw0C08"
+    },
+    {
+      "userId": 1,
+      "accountNumber": "668878679497",
+      "type": "checking",
+      "balance": 0,
+      "status": "active",
+      "createdAt": "2026-12-11T22:52:59.001Z",
+      "id": "wkVTECLRuOc"
+    },
+    {
+      "userId": 1,
+      "accountNumber": "906896963681",
+      "type": "savings",
+      "balance": 0,
+      "status": "active",
+      "createdAt": "2026-12-11T22:53:05.698Z",
+      "id": "4grGv-zfNs0"
+    },
+    {
+      "userId": 1,
+      "accountNumber": "308741907801",
+      "type": "checking",
+      "balance": 0,
+      "status": "active",
+      "createdAt": "2026-12-11T22:53:26.105Z",
+      "id": "aG3gCrLM_j4"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "1",
+      "accountId": 1,
+      "type": "deposit",
+      "amount": 1500000,
+      "description": "Depósito inicial",
+      "date": "2026-12-02T13:00:00.000Z",
+      "balanceAfter": 1500000,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "id": "2",
+      "accountId": 2,
+      "type": "deposit",
+      "amount": 500000,
+      "description": "Depósito inicial",
+      "date": "2026-12-02T13:01:00.000Z",
+      "balanceAfter": 500000,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "id": "3",
+      "accountId": 3,
+      "type": "deposit",
+      "amount": 1200000,
+      "description": "Depósito inicial",
+      "date": "2026-12-02T13:02:00.000Z",
+      "balanceAfter": 1200000,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "id": "4",
+      "accountId": 4,
+      "type": "deposit",
+      "amount": 300000,
+      "description": "Depósito anterior al bloqueo",
+      "date": "2026-12-02T13:03:00.000Z",
+      "balanceAfter": 300000,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "id": "5",
+      "accountId": 5,
+      "type": "deposit",
+      "amount": 900000,
+      "description": "Depósito inicial",
+      "date": "2026-12-02T13:04:00.000Z",
+      "balanceAfter": 900000,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "id": "6",
+      "accountId": 1,
+      "type": "withdrawal",
+      "amount": 100000,
+      "description": "Retiro en efectivo",
+      "date": "2026-12-02T13:05:00.000Z",
+      "balanceAfter": 1400000,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "id": "7",
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 200000,
+      "description": "Transferencia enviada",
+      "date": "2026-12-02T13:06:00.000Z",
+      "balanceAfter": 1200000,
+      "transferId": "TRF-001",
+      "relatedAccountId": 2
+    },
+    {
+      "id": "8",
+      "accountId": 2,
+      "type": "transfer_in",
+      "amount": 200000,
+      "description": "Transferencia recibida",
+      "date": "2026-12-02T13:07:00.000Z",
+      "balanceAfter": 700000,
+      "transferId": "TRF-001",
+      "relatedAccountId": 1
+    },
+    {
+      "id": "9",
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 150000,
+      "description": "Transferencia enviada",
+      "date": "2026-12-02T13:08:00.000Z",
+      "balanceAfter": 1050000,
+      "transferId": "TRF-002",
+      "relatedAccountId": 3
+    },
+    {
+      "id": "10",
+      "accountId": 3,
+      "type": "transfer_in",
+      "amount": 150000,
+      "description": "Transferencia recibida",
+      "date": "2026-12-02T13:09:00.000Z",
+      "balanceAfter": 1350000,
+      "transferId": "TRF-002",
+      "relatedAccountId": 1
+    },
+    {
+      "id": "11",
+      "accountId": 3,
+      "type": "withdrawal",
+      "amount": 50000,
+      "description": "Retiro en efectivo",
+      "date": "2026-12-02T13:10:00.000Z",
+      "balanceAfter": 1300000,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "id": "12",
+      "accountId": 5,
+      "type": "deposit",
+      "amount": 250000,
+      "description": "Depósito en efectivo",
+      "date": "2026-12-02T13:11:00.000Z",
+      "balanceAfter": 1150000,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "id": "13",
+      "accountId": 5,
+      "type": "transfer_out",
+      "amount": 75000,
+      "description": "Transferencia enviada",
+      "date": "2026-12-02T13:12:00.000Z",
+      "balanceAfter": 1075000,
+      "transferId": "TRF-003",
+      "relatedAccountId": 1
+    },
+    {
+      "id": "14",
+      "accountId": 1,
+      "type": "transfer_in",
+      "amount": 75000,
+      "description": "Transferencia recibida",
+      "date": "2026-12-02T13:13:00.000Z",
+      "balanceAfter": 1125000,
+      "transferId": "TRF-003",
+      "relatedAccountId": 5
+    },
+    {
+      "id": "15",
+      "accountId": 2,
+      "type": "withdrawal",
+      "amount": 25000,
+      "description": "Retiro en efectivo",
+      "date": "2026-12-02T13:14:00.000Z",
+      "balanceAfter": 675000,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "id": "16",
+      "accountId": 1,
+      "type": "deposit",
+      "amount": 125000.5,
+      "description": "Depósito con centavos",
+      "date": "2026-12-02T13:15:00.000Z",
+      "balanceAfter": 1250000.5,
+      "transferId": null,
+      "relatedAccountId": null
+    },
+    {
+      "accountId": "2",
+      "type": "withdrawal",
+      "amount": 50000,
+      "description": "si",
+      "balanceAfter": 625000,
+      "transferId": null,
+      "relatedAccountId": null,
+      "date": "2026-12-13T19:15:45.320Z",
+      "id": "554bAEMJ-Fs"
+    },
+    {
+      "accountId": "2",
+      "type": "withdrawal",
+      "amount": 100000,
+      "description": "si",
+      "balanceAfter": 525000,
+      "transferId": null,
+      "relatedAccountId": null,
+      "date": "2026-12-13T19:16:09.977Z",
+      "id": "YluahFjcVVQ"
+    },
+    {
+      "accountId": "2",
+      "type": "transfer_out",
+      "amount": 12000,
+      "description": "Transferencia entre cuentas propias -> 383449193142",
+      "relatedAccountId": "-jqdvpRWd4U",
+      "date": "2026-12-14T21:35:52.386Z",
+      "id": "-Z-4FOyL_nA"
+    },
+    {
+      "accountId": "-jqdvpRWd4U",
+      "type": "transfer_in",
+      "amount": 12000,
+      "description": "Transferencia entre cuentas propias <- 10000000002",
+      "relatedAccountId": "2",
+      "date": "2026-12-14T21:35:52.386Z",
+      "id": "Fi3qD1ybD_8"
+    },
+    {
+      "accountId": "1",
+      "type": "transfer_out",
+      "amount": 10000,
+      "description": "Transferencia entre cuentas propias -> 383449193142",
+      "relatedAccountId": "-jqdvpRWd4U",
+      "date": "2026-12-14T21:37:34.580Z",
+      "id": "7QuXG3O3S3E"
+    },
+    {
+      "accountId": "-jqdvpRWd4U",
+      "type": "transfer_in",
+      "amount": 10000,
+      "description": "Transferencia entre cuentas propias <- 10000000001",
+      "relatedAccountId": "1",
+      "date": "2026-12-14T21:37:34.580Z",
+      "id": "iIJ9o18flM8"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
