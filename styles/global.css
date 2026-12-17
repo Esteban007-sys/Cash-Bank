@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Neo Nu — Estilos globales y tokens de diseño (Tailwind CSS v4 CLI)
+   Cash Bank — Estilos globales y tokens de diseño (Tailwind CSS v4 CLI)
    Fuente:  styles/global.css
    Salida:  styles/output.css (generado con `npm run css:build`)
    ========================================================================== */
@@ -17,7 +17,7 @@
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --font-system: system-ui, sans-serif;
 
-  /* Paleta de marca Neo Nu (bdb) */
+  /* Paleta de marca Cash Bank (bdb) */
   --color-bdb-azul: #0040A8;
   --color-bdb-azulOscuro: #002C76;
   --color-bdb-naranja: #FF5A00;
