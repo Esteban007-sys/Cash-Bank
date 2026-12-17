@@ -75,24 +75,28 @@ export const API_URL =
 ## 4. Configuración en Render y Vercel
 
 ### A. Servicio Backend en Render
-Puedes crearlo de dos formas en **https://dashboard.render.com/**:
+El servicio **`cash-bank-api`** quedó creado en Render:
+- **URL pública de la API:** `https://cash-bank-api.onrender.com`
+- **Panel de Render:** `https://dashboard.render.com/web/srv-dchk0eijnfac73b5cj60`
+
+Configuración aplicada (también definida en `render.yaml`):
 
 1. **Opción rápida (Blueprint con `render.yaml`):**
    - **New + → Blueprint** → selecciona el repositorio **`Esteban007-sys/Cash-Bank`** (rama **`develop`**).
    - Render detectará `render.yaml` automáticamente y creará el servicio **`cash-bank-api`**.
-2. **Opción manual (Web Service):**
-   - **New + → Web Service** → conecta **`Esteban007-sys/Cash-Bank`**.
+2. **Configuración del Web Service:**
+   - **Repositorio:** `Esteban007-sys/Cash-Bank`
    - **Branch:** `develop`
    - **Root Directory:** `render`
    - **Runtime:** `Node`
    - **Build Command:** `npm install`
    - **Start Command:** `npm start`
+   - **Health Check Path:** `/health`
    - **Instance Type:** `Free`
    - **Environment Variables:**
      - `NODE_ENV` = `production`
      - `ALLOWED_ORIGIN` = `https://cash-bank-app.vercel.app`
-
-> Si Render asigna una URL distinta a `https://cash-bank-api.onrender.com` (por ejemplo `https://cash-bank-api-xxxx.onrender.com`), actualiza `PRODUCTION_API_URL` en `src/config/config.js` en la rama `develop` y haz push; Vercel redesplegará automáticamente.
+   - **Auto-Deploy:** activado en cada push a `develop`.
 
 ### B. Proyecto Frontend en Vercel
 - **Proyecto:** `cash-bank` (`https://cash-bank-app.vercel.app/`)
