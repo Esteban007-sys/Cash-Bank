@@ -1,3 +1,9 @@
 // URL base compartida por los módulos de src/api/.
-// Ajustar el puerto si el backend se configura en otra dirección.
-export const API_URL = "http://localhost:3000";
+// En desarrollo local usa http://localhost:3000; en producción (Vercel) apunta al backend en Render.
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", ""]);
+const PRODUCTION_API_URL = "https://cash-bank-api.onrender.com";
+
+export const API_URL =
+  typeof window !== "undefined" && !LOCAL_HOSTS.has(window.location.hostname)
+    ? PRODUCTION_API_URL
+    : "http://localhost:3000";
