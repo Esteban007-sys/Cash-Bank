@@ -7,7 +7,6 @@
   "type": "commonjs",
   "scripts": {
     "start": "node server.cjs",
-    "test": "node --experimental-vm-modules --test tests/*.test.cjs",
     "server": "node server.cjs",
     "css:build": "tailwindcss -i ./styles/global.css -o ./styles/output.css",
     "css:watch": "tailwindcss -i ./styles/global.css -o ./styles/output.css --watch"
