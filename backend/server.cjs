@@ -56,7 +56,7 @@ async function createApp({ database = path.join(__dirname, 'db.json'), now = Dat
     next();
   });
 
-  // Endpoints de estado para health check de Render.
+  // Endpoints de estado para health check del servicio.
   app.get('/', (req, res) => {
     res.json({ status: 'ok', service: 'cash-bank-api' });
   });

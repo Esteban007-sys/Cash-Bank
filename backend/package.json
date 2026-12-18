@@ -2,7 +2,7 @@
   "name": "cash-bank-api",
   "version": "1.0.0",
   "private": true,
-  "description": "Backend API de Cash Bank para despliegue en Render (json-server + autenticación)",
+  "description": "Backend API de Cash Bank para despliegue en Oracle Cloud (json-server + autenticación)",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"
